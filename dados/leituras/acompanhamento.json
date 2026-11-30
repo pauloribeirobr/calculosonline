@@ -27,14 +27,14 @@
       "medir": "Estado na inspeção de URL e impressões no GSC de /calculadora/ferias-e-decimo-terceiro, /calculadora/tesouro-reserva, /blog, /blog/13-salario-proporcional-como-calcular, /blog/acerto-trabalhista-o-que-entra-e-quando-recebo",
       "base": "5 fora do índice; 0 impressões (27/11)",
       "leitura": "2026-12-04",
-      "status": "aguardando o Paulo pedir a indexação"
+      "status": "resolvido em 27/11: as 5 \"Enviada e indexada\", rastreadas entre 19:54 e 20:50 (depois do pedido do Paulo); 47 de 47 no índice. Falta ver as impressões no GSC"
     },
     {
-      "entrega": "Links internos para as páginas fora do índice (v0.46.2, falta subir)",
+      "entrega": "Links internos para as páginas fora do índice (v0.46.2, no ar em 27/11)",
       "medir": "Estado na inspeção; sessões da ferias-e-decimo-terceiro no Bing não podem cair",
       "base": "rodapé sem as duas; home só na grade (1 link cada); relacionadas: 2 (férias + 13º) e 1 (Tesouro Reserva); post do 13º proporcional não aparecia na férias + 13º; 50 sessões/semana na férias + 13º (GA4) e 38 cliques no Bing",
       "leitura": "2026-12-11",
-      "status": "feito: rodapé, relacionadas (5 e 3) e o post na férias + 13º; falta subir"
+      "status": "no ar e conferido; IndexNow das 47 URLs em 27/11. As 5 páginas já entraram no índice no mesmo dia; medir se a posição/impressão no Google aparece e se o Bing não cai"
     },
     {
       "entrega": "F84 — taxas em porcentagem (CDB, Tesouro Direto, poupança), no ar em 27/11",
@@ -55,7 +55,7 @@
       "medir": "Impressões no GSC e sessões no GA4 de /calculadora/tesouro-reserva",
       "base": "0 impressões (não reconhecida pelo Google em 27/11); 2 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "esperando o Google indexar"
+      "status": "indexada no Google em 27/11 (rastreada às 19:54); esperando impressões"
     },
     {
       "entrega": "Canal: V1 (Tesouro Reserva), publicada em 25/11",
