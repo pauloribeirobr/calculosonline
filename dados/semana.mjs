@@ -13,6 +13,7 @@
 //   --cwv = mede a velocidade (PageSpeed) mesmo que o mês já tenha medição; sem ele, mede só a 1ª vez no mês.
 // Saída: docs/semanas/<fim>.md, versionado (é a série que mostra tendência), com a seção "Leitura e propostas" para escrever.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { get as httpsGet } from 'node:https'
 import { join } from 'node:path'
 import { argumentos, env, exigir, hojeBrasilia, pastaSaida, RAIZ_DADOS, RAIZ_REPO, SITE, somarDias as dia } from './lib/config.mjs'
 import * as clarity from './lib/clarity.mjs'
@@ -225,10 +226,22 @@ if (vids.length) {
       [R0, { startDate: desde, endDate: R0.endDate, name: 'tudo' }],
     ),
   )
+  // https.get e não fetch: desde 12/2026 o YouTube manda ~18 KB de cabeçalho, acima dos 16 KB do fetch do Node
+  // (UND_ERR_HEADERS_OVERFLOW), e a coluna saía "—".
+  const pagina = (url) =>
+    new Promise((ok, falha) => {
+      const req = httpsGet(url, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'pt-BR' }, maxHeaderSize: 65536, timeout: 30000 }, (res) => {
+        let corpo = ''
+        res.setEncoding('utf8')
+        res.on('data', (c) => (corpo += c))
+        res.on('end', () => ok(corpo))
+      })
+      req.on('timeout', () => req.destroy(new Error('timeout')))
+      req.on('error', falha)
+    })
   const views = async (id) => {
     try {
-      const h = await (await fetch(`https://www.youtube.com/watch?v=${id}`, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'pt-BR' } })).text()
-      const m = h.match(/"viewCount":"(\d+)"/)
+      const m = (await pagina(`https://www.youtube.com/watch?v=${id}`)).match(/"viewCount":"(\d+)"/)
       return m ? Number(m[1]) : null
     } catch {
       return null
@@ -573,7 +586,7 @@ add('## 9. Calendário (próximas 6 semanas)', '')
   )
 }
 
-add('## 10. Leitura e propostas da semana', '', '_(escrita na sessão: o que os números dizem, até 3 mudanças — hipótese, métrica, linha de base e data de leitura —, a manutenção da vez e 1 a 3 possibilidades novas)_', '')
+add('## 10. Leitura e propostas da semana', '', '_(escrita na sessão: o que os números dizem, o que os concorrentes acima fazem bem, até 5 mudanças — hipótese, métrica, linha de base e data de leitura —, a manutenção da vez e 1 a 5 possibilidades novas)_', '')
 
 const pasta = join(RAIZ_REPO, 'docs', 'semanas')
 mkdirSync(pasta, { recursive: true })

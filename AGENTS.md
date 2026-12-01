@@ -68,6 +68,13 @@ calculosonline/
   trabalho; basta dizer que o working tree está pronto.
 - **Quem roda os testes é o Paulo** (2026-11-18: *"deixe registrado que os
   testes sou eu quem roda"*). Detalhe em "Regras de trabalho" abaixo.
+- **Vídeo pronto: TODAS as informações de publicação vão na resposta do chat**
+  (2026-12-01: *"deixe registrado SEMPRE coloque TODA as infos dos videos aqui"*).
+  Nunca só "está no roteiro". Para o normal e para o Short, colar prontos para
+  copiar: caminho do arquivo e da thumbnail, título, descrição **completa** (já
+  com os capítulos do corte final e o link com UTM), tags, categoria/público/
+  "Uso de IA", início da tela final no Studio, comentário fixado, vídeo
+  relacionado e a ordem de publicação. O roteiro continua guardando tudo também.
 - **Código:** identificadores e comentários em inglês quando técnicos; comentários de domínio (regras CLT, INSS, IRRF) podem ficar em pt-BR.
 
 ## Regras de trabalho para assistentes (memória de IA)
@@ -188,10 +195,12 @@ Raio-X semanal e execute"*). Pedido como "faça o Raio-X" (ou "avaliação seman
    (`dados/leituras/calendario.json`); (10) leitura e propostas, escrita na sessão.
 2. Ler junto o que for manual: Desempenho de IA do BWT e mapa de calor do Clarity em
    `gsc/`. Faltando, pedir ao Paulo com o passo a passo (está no próprio boletim).
-3. Escrever a seção 10: o que os números dizem, **até 3 mudanças** (hipótese,
-   métrica, linha de base, data de leitura), a manutenção da vez e 1 a 3
+3. Entrar nos concorrentes que estão acima (seção 6) para entender o que fazem
+   bem, validar e pensar em melhorias (pedido do Paulo, 01/12/2026).
+4. Escrever a seção 10: o que os números dizem, **até 5 mudanças** (hipótese,
+   métrica, linha de base, data de leitura), a manutenção da vez e 1 a 5
    possibilidades novas. Mudança aprovada entra em `acompanhamento.json`.
-4. Registrar no Diário do `MEMORY.md` **com os números brutos** e uma linha no
+5. Registrar no Diário do `MEMORY.md` **com os números brutos** e uma linha no
    "Ao voltar". Descontar as gravações e testes em produção listados no `MEMORY.md`.
 O prompt para replicar o Raio-X nos outros projetos está em
 [`docs/raio-x-semanal-prompt.md`](docs/raio-x-semanal-prompt.md).

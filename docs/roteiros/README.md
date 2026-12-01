@@ -8,7 +8,7 @@ e 6 Shorts com esta estrutura. Tudo o que vale lá vale aqui, salvo o que está 
 |---|---|---|---|---|
 | V1 | Tesouro Reserva: quanto rende e quando o IOF morde | `/calculadora/tesouro-reserva` | [completo](v1-tesouro-reserva.md) (25/11/2026) | ✅ publicado em 25/11: [normal](https://youtu.be/kSFT8qBrfqA) · [Short](https://youtube.com/shorts/MDrxj1Vdkaw) |
 | V2 | Por que a 2ª parcela do 13º vem menor | `/calculadora/decimo-terceiro` | [completo](v2-segunda-parcela-13.md) (25/11/2026) | ✅ publicado em 27/11: [normal](https://youtu.be/3GV6z9MdQig) · [Short](https://youtube.com/shorts/mFvF4lDTv88) |
-| V3 | Férias e 13º juntos em dezembro: quanto cai na conta | `/calculadora/ferias-e-decimo-terceiro` | [completo](v3-ferias-e-13.md) (27/11/2026) | ⏳ texto para aprovar; sai em 29/11 |
+| V3 | Férias e 13º juntos em dezembro: quanto cai na conta | `/calculadora/ferias-e-decimo-terceiro` | [completo](v3-ferias-e-13.md) (27/11/2026) | ✅ publicado em 01/12 (previsto para 29/11): [normal](https://youtu.be/7Zc5sA6v814) · [Short](https://youtube.com/shorts/WqudZ2u4ris) |
 
 ## Formato (o do Recibo Fácil, não mais o de slides)
 
@@ -100,6 +100,11 @@ com o normal no campo "Vídeo relacionado" do Studio (link em Short não é clic
 comentário fixado. **Leitura em 28 dias:** visualizações no Studio e sessões da campanha no GA4
 (`Campanha da sessão` = `vN-…`), na origem `youtube` do boletim (`dados/semana.mjs`).
 
+**Entrega ao Paulo (regra de 01/12/2026):** quando o vídeo fica pronto, **todas** as informações de publicação vão
+coladas na resposta do chat, prontas para copiar: arquivos, título, descrição completa (com capítulos e link),
+tags, categoria/público/IA, início da tela final, comentário fixado e vídeo relacionado, do normal e do Short.
+Nunca só "está no roteiro".
+
 **Ferramentas:** portar de `../recibofacil/docs/roteiros/ferramentas/` (`narrar.py`, `mixar.py`,
 `short-voz.py`, `shorts/`) para `docs/roteiros/ferramentas/` na V1; os `gravar-*.cjs` são por vídeo e nascem
 do da V6 do RF. Vídeos, WAV e quadros ficam fora do repositório (`~/Vídeos/calculosonline-vN/`).
@@ -128,7 +133,7 @@ a cada 3 dias, até um por semana"*. Calendário da pauta aprovada, a cada 2 dia
 
 | V1 | V2 | V3 | V4 | V5 | V6 | V7 | V8 | V9 | V10 |
 |---|---|---|---|---|---|---|---|---|---|
-| 25/11 ✅ | 27/11 ✅ | 29/11 | 01/12 | 03/12 | 05/12 | 07/12 | 09/12 | 11/12 | 13/12 |
+| 25/11 ✅ | 27/11 ✅ | 29/11 → 01/12 ✅ | 01/12 | 03/12 | 05/12 | 07/12 | 09/12 | 11/12 | 13/12 |
 
 - **A V10 (IRPF 2027) sai cedo demais em 13/12** (a declaração começa em março): proposta de trocá-la por outro tema e
   levar o IRPF para fevereiro, já no ritmo semanal. **A pauta V11+** (para o ritmo de 3 dias, a partir de ~16/12) precisa

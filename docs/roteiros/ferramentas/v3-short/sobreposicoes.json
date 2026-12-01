@@ -1,0 +1,13 @@
+{
+ "gancho": "FÉRIAS + 13º|QUANTO CAI?",
+ "rotulos": {
+  "salario": "R$ 3.000",
+  "ferias": "FÉRIAS",
+  "decimo": "13º",
+  "total": "TOTAL",
+  "atencao": "ATENÇÃO"
+ },
+ "cta": {
+  "pagina": "/calculadora/ferias-e-decimo-terceiro"
+ }
+}

@@ -2,7 +2,7 @@
 
 **Página:** https://calculosonline.com.br/calculadora/ferias-e-decimo-terceiro
 **Feature:** F91. Pauta V1–V10 aprovada pelo Paulo em 25/11; ritmo de um vídeo a cada 2 dias, então a V3 sai em **29/11**.
-**Escrito em:** 27/11/2026, no molde da V2 | **Status:** ⏳ **texto para o Paulo aprovar**
+**Escrito em:** 27/11/2026, no molde da V2 | **Status:** ✅ **texto aprovado pelo Paulo em 30/11/2026** (com a troca "a primeira parcela já caiu", porque sai em dezembro)
 
 Duas versões: **vídeo normal** (horizontal, ~1:40 + 10 s de tela final) e **Short** (vertical, ~30 s), que também vira
 Reel. O público é quem vai tirar férias no fim do ano e quer saber quanto entra no total. A página do 13º e esta foram as
@@ -56,7 +56,7 @@ usa o atalho `+10` do stepper do abono. O aviso do salário do mês é destacado
 
 ### Os três pagamentos  ·  37 palavras ≈ 13 s
 **Tela:** rolagem até "Quando cada dinheiro cai"; destaque em cada linha da tabela, na ordem da fala.
-> "O recibo de férias sai até dois dias antes de você sair. A primeira parcela do décimo terceiro, até trinta de novembro, sem desconto. E a segunda, até vinte de dezembro, com os descontos."
+> "O recibo de férias sai até dois dias antes de você sair. A primeira parcela do décimo terceiro já caiu, até trinta de novembro, sem desconto. E a segunda vem até vinte de dezembro, com os descontos."
 
 ### Preencher  ·  33 palavras ≈ 11,5 s
 **Tela:** volta ao formulário; o cursor passa por salário, mês de admissão e dias vendidos; salário `3000`; **Calcular Férias + 13º**.
@@ -130,7 +130,13 @@ Celular emulado, como o da V2: resultado logo abaixo da pílula e da legenda, na
   tabelas de 2026. Vendendo 10 dias (abono), o valor vendido é isento de INSS e IRRF.
   A calculadora do site usa sempre a tabela do ano.
 
-  [capítulos pelo corte final]
+  0:00 Férias e 13º em dezembro
+  0:10 Os três pagamentos e os prazos
+  0:24 Preenchendo a calculadora
+  0:35 O recibo de férias e o 13º
+  0:52 O total e o salário do mês
+  1:13 Vendendo 10 dias de férias
+  1:24 Confira o seu
 
   Fontes:
   Férias e abono (CLT, arts. 129 a 145): https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm
@@ -145,6 +151,7 @@ Celular emulado, como o da V2: resultado logo abaixo da pílula e da legenda, na
 - **Tags:** `férias e 13º`, `férias em dezembro`, `calcular férias`, `13º salário`, `vender férias`, `abono pecuniário`, `salário depois das férias`
 - **Thumbnail:** fundo escuro, `FÉRIAS + 13º: QUANTO CAI?`, recorte do resultado com o "Total líquido" destacado; selo `SALÁRIO VEM MENOR`.
 - **Categoria:** Educação. **Uso de IA:** Não. **Público:** não é para crianças.
+- **Tela final no Studio:** a partir de 1:37 (a cena da tela final começa em 96,96 s; o vídeo tem 1:47).
 
 ### Short
 - **Título:** `Férias e 13º em dezembro: quanto cai? #ferias #13salario`
@@ -158,3 +165,51 @@ Celular emulado, como o da V2: resultado logo abaixo da pílula e da legenda, na
 
 - 27/11: roteiro escrito; números conferidos em produção (só leitura). **Falta:** aprovação do texto → voz (com o ok do
   crédito; ~1.360 caracteres no normal e ~270 no Short) → gravação → montagem → thumbnail.
+
+## Andamento (30/11/2026): normal e Short prontos
+
+- **Texto aprovado** pelo Paulo (*"aprovado"*), com uma troca no bloco "Os três pagamentos", porque o vídeo sai em
+  dezembro: *"A primeira parcela do décimo terceiro **já caiu**, até trinta de novembro, sem desconto. E a segunda **vem**
+  até vinte de dezembro, com os descontos."*
+- **Voz** (`voz/v3.json`, `voz/v3-short.json`): normal 1.370 caracteres, 10 falas, 88 s de fala; Short 266 caracteres, 7
+  falas, com o fecho `10-cta` da V1 reaproveitado (sem crédito). Contador 19.385 → ~21.021 de 40.000. **O Paulo ainda não
+  ouviu.** A fala "Este é o total." do Short dura 0,7 s: conferir se não soou corrida.
+- **Pasta nova:** os vídeos do canal agora ficam em `~/Vídeos/calculosonline/` (o Paulo reorganizou em 30/11). A trilha
+  está em `~/Vídeos/calculosonline/calculosonline-musica/`; o `short-voz.py` e o `montar-v3.py` já apontam para lá (os
+  scripts da V1 e da V2 continuam com o caminho antigo, como registro).
+- **Página conferida em produção (só leitura):** `#salarioBruto`, `#mesAdmissao`, `#diasAbono` (o `+10` dele tem `title`
+  "Adicionar 10"; o das faltas é "Adicionar 10 dias"), botão "Calcular Férias + 13º"; resultado e abono iguais à tabela de
+  números acima (R$ 6.382,80 e R$ 6.535,71). O aviso do salário do mês fica na caixa âmbar **entre** o total e o
+  detalhamento, não abaixo.
+- **Gravação em produção** (analytics bloqueados): normal `ferramentas/v3/gravar-v3.cjs`, 1 tomada (30/11, 18:25–18:27),
+  sem atraso em nenhuma cena; Short `ferramentas/v3-short/gravar-v3-short.cjs`, 1 tomada (18:42). Sondas da página
+  entre 18:10 e 18:20.
+- **Normal:** `ferramentas/v3/montar-v3.py` + `mixar.py` → **`~/Vídeos/calculosonline/calculosonline-v3/v3-final-voz.mp4`**
+  (1920×1080, **1:47,2** com a tela final; voz −14 LUFS, final −16,0 LUFS, pico −3,9 dBTP).
+- **Short:** `ferramentas/v3-short/` (`short.json`, `sobreposicoes.json`) + `montar-short.py` + `short-voz.py` →
+  **`~/Vídeos/calculosonline/calculosonline-v3-short/v3-short-final-voz.mp4`** (1080×1920, **24,5 s**, 9 legendas
+  queimadas, −15,7 LUFS, pico −3,6 dBTP).
+- **Thumbnail:** `ferramentas/v3/thumbnail-v3.cjs` → `~/Vídeos/calculosonline/calculosonline-v3/v3-thumbnail.png`
+  ("DEZEMBRO", "FÉRIAS + 13º: QUANTO CAI?", recorte do resultado com o "Total líquido" destacado, selo "SALÁRIO VEM MENOR").
+- **Link com UTM** conferido em 30/11: 200, `canonical` limpo.
+- **Capítulos** (do `cenas-voz.json`, cada um com ≥ 10 s):
+  ```
+  0:00 Férias e 13º em dezembro
+  0:10 Os três pagamentos e os prazos
+  0:24 Preenchendo a calculadora
+  0:35 O recibo de férias e o 13º
+  0:52 O total e o salário do mês
+  1:13 Vendendo 10 dias de férias
+  1:24 Confira o seu
+  ```
+- **Falta:** o Paulo ouvir e publicar o normal e, depois, o Short (com a V3 normal em "Vídeo relacionado" e o comentário
+  fixado); depois, os IDs em `dados/leituras/videos.json` e uma linha em `acompanhamento.json` (campanha
+  `v3-ferias-e-13`).
+
+## Publicado (01/12/2026)
+
+- **Normal:** https://youtu.be/7Zc5sA6v814 · **Short:** https://youtube.com/shorts/WqudZ2u4ris (os dois públicos,
+  conferidos pelo oEmbed em 01/12).
+- **Título do normal no ar, visto pelo oEmbed:** `Calculos OnlineFérias e 13º em dezembro: …`, com o nome do canal grudado no
+  começo. Avisado ao Paulo para corrigir no Studio. O Short subiu com `#decimoterceiro` a mais no título.
+- IDs em `dados/leituras/videos.json`; campanha `v3-ferias-e-13` em `acompanhamento.json`, leitura em 29/12.

@@ -1,0 +1,16 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v3/voz",
+ "nota": "Texto do roteiro v3-ferias-e-13.md, aprovado pelo Paulo em 30/11/2026 (com a troca 'a primeira parcela já caiu'). Pronúncia: Cálculos com acento; a voz NÃO fala INSS nem IRRF (regra de 27/11): diz o desconto da Previdência e o imposto de renda, e a tela mostra as siglas. Voz só com o ok do crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Vai tirar férias em dezembro? São três pagamentos em semanas diferentes, e o salário do mês vem menor. Vamos fazer a conta inteira."},
+  {"id": "02-pagamentos", "texto": "O recibo de férias sai até dois dias antes de você sair. A primeira parcela do décimo terceiro já caiu, até trinta de novembro, sem desconto. E a segunda vem até vinte de dezembro, com os descontos."},
+  {"id": "03-preencher", "texto": "Aqui no Cálculos Online, você põe o salário, o mês em que entrou na empresa e os dias de férias vendidos, se for o caso. Três mil reais, ano inteiro, trinta dias."},
+  {"id": "04-ferias", "texto": "As férias vêm com um terço a mais e já saem com o desconto da Previdência e o imposto de renda. Esse é o recibo de férias."},
+  {"id": "05-decimo", "texto": "No décimo terceiro, a primeira parcela vem sem desconto. Os descontos do décimo terceiro inteiro saem de uma vez, na segunda."},
+  {"id": "06-total", "texto": "Somando tudo, este é o total que entra: férias mais décimo terceiro, cada um com os seus descontos, calculados em separado."},
+  {"id": "07-salario-mes", "texto": "Mas atenção: esse total não inclui o salário do mês. Quem sai de férias recebe o salário daquele mês menor, porque os dias de férias já foram pagos antes, no recibo."},
+  {"id": "08-vender", "texto": "E se você vender dez dias de férias? O valor vendido não tem desconto da Previdência nem imposto de renda, por isso o total sobe. Em troca, você trabalha esses dias."},
+  {"id": "09-compartilhar", "texto": "O botão do WhatsApp manda essa conta pronta para quem você quiser."},
+  {"id": "10-fechamento", "texto": "Então, antes de sair de férias, faça a sua conta aqui. É grátis, sem cadastro. O link está na descrição."}
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "nome": "v3-short",
+ "sobreposicoes": "sobreposicoes",
+ "voz_antes": true,
+ "guia_cabecalho": "# Short da V3 — linha do tempo de `v3-short-tela-montada.mp4`\n\nTela gravada em **produção** num celular emulado de 360 × 640 com escala 3 (1080 × 1920), seguindo `docs/roteiros/v3-ferias-e-13.md` §2 (texto aprovado em 30/11/2026). Voz antes da tela (`voz/v3-short.json`); o fecho é o `10-cta` do Short da V1.\n\n- **{TOTAL}**, 30 fps, sem abertura e sem tela final. Gancho, rótulos e cartão final na imagem.\n- GA4, Clarity, AdSense e Vercel Analytics bloqueados; nada salvo.\n",
+ "guia_rodape": "## Saídas\n\n`v3-short-final-voz.mp4` (voz, trilha e legenda queimada) sai do `short-voz.py`.",
+ "blocos": [
+  {"id": "gancho", "origem": "bruta", "de": "01-gancho", "ate": "02-salario", "duracao": 4.1,
+   "tela": "O formulário no celular · texto `FÉRIAS + 13º QUANTO CAI?`",
+   "fala": "Férias e décimo terceiro em dezembro? Quanto cai na conta?", "rotulos": [["gancho.png", null, null]]},
+  {"id": "salario", "origem": "bruta", "de": "02-salario", "ate": "03-ferias", "duracao": 2.0,
+   "tela": "R$ 3.000, Calcular (acelerado)", "fala": "Três mil reais de salário.",
+   "rotulos": [["rotulo-salario.png", null, null]]},
+  {"id": "ferias", "origem": "bruta", "de": "03-ferias", "ate": "04-decimo", "duracao": 2.7,
+   "tela": "A linha \"Recibo de férias, líquido\" destacada", "fala": "As férias vêm com um terço a mais.",
+   "rotulos": [["rotulo-ferias.png", null, null]]},
+  {"id": "decimo", "origem": "bruta", "de": "04-decimo", "ate": "05-total", "duracao": 2.7,
+   "tela": "As duas parcelas do 13º destacadas", "fala": "O décimo terceiro, em duas parcelas.",
+   "rotulos": [["rotulo-decimo.png", null, null]]},
+  {"id": "total", "origem": "bruta", "de": "05-total", "ate": "06-atencao", "duracao": 1.4,
+   "tela": "\"Total líquido (férias + 13º)\" destacado", "fala": "Este é o total.",
+   "rotulos": [["rotulo-total.png", null, null]]},
+  {"id": "atencao", "origem": "bruta", "de": "06-atencao", "ate": "07-fecho", "duracao": 4.3,
+   "tela": "O aviso âmbar do salário do mês destacado", "fala": "Mas o salário do mês vem menor: as férias foram pagas antes.",
+   "rotulos": [["rotulo-atencao.png", null, null]]},
+  {"id": "fecho", "origem": "bruta", "de": "07-fecho", "ate": "fim", "duracao": 2.6,
+   "tela": "O total destacado", "fala": "Faça a sua conta antes de sair."},
+  {"id": "cta", "origem": "cta", "duracao": 4.7,
+   "tela": "Cartão final: logo, calculosonline.com.br, /calculadora/ferias-e-decimo-terceiro e \"Link fixado nos comentários\"",
+   "fala": "Cálculos Online ponto com ponto bê-érre. Link fixado nos comentários."}
+ ]
+}

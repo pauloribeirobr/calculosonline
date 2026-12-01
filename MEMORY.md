@@ -16,14 +16,34 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **01/12/2026 — Raio-X de 24–30/11 (1 dia depois do anterior):** segunda, 30/11, foi o **maior dia do site, 71 sessões**
+  (recorde anterior 42). Semana: 164 de gente (120), 88 com cálculo. **Tesouro Reserva sustentado no Google: 146/267/242
+  impressões/dia, posição ~6,2, 8 cliques em 4 dias**: falta o deploy da v0.46.3 (e corrigir o H1 "Simulador … Gratuita").
+  Concorrentes: o conteúdo empata ou ganha; falta exemplo completo na rescisão e autoridade. Robô bateu em URLs antigas do
+  domínio (404). Propostas: exemplo de rescisão, Short com link, nada no 13º até 18/12. Raio-X corrigido (vídeos e palavra
+  "tesouro reserva"). Detalhe no Diário de 01/12 e em `docs/semanas/2026-12-01.md`.
+
+- **30/11/2026 — Raio-X de 23–29/11:** 147 sessões de gente (103), 87 com cálculo (45), pico antes do prazo da 1ª parcela.
+  Bing 109 cliques (73). Google 2.736 impressões @ 14,2, mas 1.698 são consultas de conta (datas, porcentagem, margem de
+  lucro); sem elas, 1.038 (556). **Tesouro Reserva: 146 impressões @ 6,9 em 28/11**, um dia depois de indexado. Home +520% é
+  robô. **Proposta 1 feita em 01/12 (v0.46.3, Tesouro Reserva "quanto rende R$ 10 mil / R$ 100 mil por mês"), falta
+  o deploy e depois o IndexNow (`pnpm --filter web indexnow tesouro-reserva`); leitura em 14/12**. 2 e 3 aguardando o Paulo.
+  Detalhe no Diário de 30/11 e em `docs/semanas/2026-11-30.md`.
+- **01/12/2026 — V3 do canal (férias e 13º juntos) publicada**, 2 dias depois do previsto (29/11):
+  [normal](https://youtu.be/7Zc5sA6v814) (1:47) e [Short](https://youtube.com/shorts/WqudZ2u4ris) (24,5 s). Campanha
+  `v3-ferias-e-13`, leitura em 29/12. O título do normal subiu como "Calculos OnlineFérias…" (avisado ao Paulo).
+  Detalhes em `docs/roteiros/v3-ferias-e-13.md`. Vídeos do canal agora em `~/Vídeos/calculosonline/`. Regra nova no
+  AGENTS.md: vídeo pronto, todas as informações de publicação vão coladas no chat. V4 (CDB ou Tesouro Selic) estava
+  marcada para 01/12 e o roteiro ainda não foi escrito.
 - **27/11/2026 — Leitura semanal (20–26/11): 5 URLs fora do índice do Google**,
   entre elas a `ferias-e-decimo-terceiro` (maior página do site no Bing, 0
   impressões no Google em 90 dias) e o post do 13º proporcional. Achado pela
-  inspeção de URL da API. **Pendente do Paulo:** pedir indexação das 5 no GSC. **No ar em 27/11:** v0.45.2 (JSON-LD), v0.46.0
+  inspeção de URL da API. **Resolvido no mesmo dia: as 5 entraram no índice** (rastreadas
+  19:54–20:50, depois do pedido do Paulo no GSC; 47 de 47). **No ar em 27/11:** v0.45.2 (JSON-LD), v0.46.0
   (sem o `<Suspense>` que pulava; `/feriados` com "amanhã é feriado?") e v0.46.1
   (Inter pelo `next/font`). Velocidade depois: notas 97–100, LCP 0,9 s e CLS 0 nas
   6 maiores páginas (o post do 13º proporcional saiu de 75–98 para 99–100).
-  Links internos feitos (v0.46.2, falta subir). Bing pela API: 87 cliques/semana
+  v0.46.2 (links internos) no ar, IndexNow das 47 URLs. Bing pela API: 87 cliques/semana
   (Google: 2). Google:
   posição média 28 → 17,6, 0 de 29 palavras no top 10. Direct do exterior (35
   de 41) é robô. Detalhe no Diário de 27/11 e em `docs/semanas/2026-11-27.md`.
@@ -1368,6 +1388,103 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-01 — Raio-X de 24 a 30/11: segunda foi o maior dia do site, e o Tesouro Reserva se sustenta no Google
+
+Pedido do Paulo ("faça o Raio-X"), 1 dia depois do de 30/11: 6 dos 7 dias se repetem; o dado novo é 30/11 (GA4), 28/11
+(GSC), 23–29/11 (Bing) e os dias não finais do GSC. Boletim em `docs/semanas/2026-12-01.md` (`node dados/semana.mjs
+--serp`, 29 créditos do Serper na 1ª rodada; a 2ª, depois da correção dos vídeos, reaproveitou o cache). Primeiro Raio-X
+com o passo novo do ritual (entrar nos concorrentes acima) e com até 5 mudanças / 1 a 5 possibilidades (pedido do Paulo
+em 01/12). Desempenho de IA do BWT e mapa de calor do Clarity não entraram.
+
+**Correções no Raio-X.** (1) Visualizações dos vídeos saíam "—": o YouTube manda ~18 KB de cabeçalho, acima dos 16 KB do
+`fetch` do Node (`UND_ERR_HEADERS_OVERFLOW`); `dados/semana.mjs` passou a usar `https.get` com `maxHeaderSize`. (2) A fixa
+"tesouro reserva" apontava para `/calculadora/tesouro-direto`; agora para `/calculadora/tesouro-reserva`
+(`palavras-chave.json` e `FIXAS_INICIAIS`). (3) `acompanhamento.json`: status atualizados; saiu a linha da indexação das 5
+URLs (lida em 27/11, mantida por duas rodadas).
+
+**Números brutos.** GA4 24–30/11: 209 sessões (145; média 4 sem. 106), 191 usuários, 139 engajadas, 88 com cálculo (56),
+198 cálculos (125), 3 compartilhamentos, 17 `result_copied` (2), 1 erro de formulário, 1 exception, 2 resource_error.
+Cálculo ÷ sessões 42,1%. Por dia (ter → seg): 25, 34, 28, 25, 10, 16, **71**. **30/11 é o recorde** (antes: 42 em 10 e
+11/11): busca 47, Direct 23 (~18 robô do exterior), IA 1. Canais da semana: Organic Search 144 (119 engajadas), Direct 51
+(11), Organic Video 7, AI Assistant 6, Referral 1. Origens: `bing` 101, Direct 51, `br.search.yahoo.com` 30, `google` 10,
+`chatgpt.com` 6, `youtube` 6. Direct do exterior 45 → **164 sessões de gente** (120). Entradas: `ferias-e-decimo-terceiro`
+60, home 30 (robô), post do 13º proporcional 28, hub 12, Tesouro Reserva 12, FGTS 7. **Robô de Singapura em 30/11 bateu
+em URLs que não são deste site** (`/atualizacao-monetaria`, `/rescisao-de-contrato-de-trabalho`,
+`/calculo-inss-ir-sobre-salario`, `/juros-sobre-valores`, `/calculo-de-inicial-trabalhista`, `/servicos-personalizados`,
+`/sobre-nos`, `/variacao-de-indice`, `/emprestimo-pessoal`, `/calculo-trabalhista-completo`): todas 404 (conferido).
+GSC 22–28/11: 6 cliques (2), 3.036 impressões (939), posição 14,1; sem `datas` 989, `porcentagem` 540 e `margem-lucro`
+258: 1.249 (567). Rescisão 425 @ 38,6; 13º 115 @ 11,3; CDB 58 @ 9,9; hub 23 @ 7,3. **Tesouro Reserva por dia: 3, 146,
+267, 242, 50 (27/11 → 01/12, os três últimos não finais), posição 6,2–6,9, 8 cliques de 28/11 a 01/12**; "quanto rende
+100 mil … por mês" 6 @ 10,2, "quanto rende 100 mil no tesouro reserva" 6 @ 9,8, "… 10 mil … por mês" 3 @ 7, "tesouro
+reserva simulador" 11 @ 8. Site em 30/11 (não final): 875 impressões, 5 cliques. Indexação 47 de 47. BWT 23–29/11: 112
+cliques (71), 3.935 impressões (4.157), CTR 2,8%; "calculo fgts" 59 impressões (13). Bingbot: 886 páginas, 13 4xx (10).
+Serper: 0 de 29 no top 10. Vídeos: V1 16 + 176, V2 **65** + 434, V3 1 + **264** (dia 1); 6 sessões das campanhas.
+Clarity: 163 sessões, clique morto 22,1%, férias + 13º no PC 35,8% (amostra 53), rolagem 35,7%, tempo 155 s. PageSpeed
+mensal (celular): 100, 100, 99, 100, 93 (Tesouro Reserva, TBT 270 ms), LCP 0,9 s, CLS 0.
+
+**Concorrentes (top 3 baixado e comparado).** Em conteúdo e estrutura, empatamos ou ganhamos (mais FAQ, exemplos, JSON-LD,
+PageSpeed). Diferenças que dá para copiar: calculoexato (1º em rescisão) mostra 2 **exemplos completos verba a verba**, e a
+nossa rescisão não tem nenhum de ponta a ponta; quarkrh (1º no 13º) foi modificada em 16/11 (o nosso selo diz 13/09, e o
+WebPage não tem `dateModified`); mobills liga a calculadora às notícias da semana. A cabeça "tesouro reserva" é de artigo
+(timesbrasil/CNBC, YouTube, VIP). O resto é marca e domínio antigo (inferência; o Raio-X não lê backlinks). Erro achado:
+H1 "Simulador do Tesouro Reserva Online e Gratuit**a**" (`buildCalculatorH1` sempre no feminino).
+
+**Propostas (aguardando o Paulo):** (1) rescisão com exemplo completo de ponta a ponta, leitura 29/12; (2) Short com link no
+comentário fixado (`utm_medium=short`), leitura 15/12; (3) reafirmada: nada no 13º e férias + 13º até 18/12. Manutenção:
+H1 do Tesouro Reserva no mesmo deploy da v0.46.3; Raio-X com "sem a cauda de conta" e "perto da página 1" com corte 5.
+Possibilidades: 301 das URLs antigas (se tiverem backlinks), artigo para a cabeça "tesouro reserva", `dateModified`,
+revisitar o plano de backlinks.
+
+### 2026-12-01 — V3 publicada e Tesouro Reserva "quanto rende por mês" (v0.46.3)
+
+- **V3 no ar:** [normal](https://youtu.be/7Zc5sA6v814) e [Short](https://youtube.com/shorts/WqudZ2u4ris), públicos
+  pelo oEmbed. O título do normal subiu como "Calculos OnlineFérias e 13º…" (nome do canal grudado); o Paulo foi avisado
+  para corrigir no Studio. Regra nova no AGENTS.md: vídeo pronto, todas as informações de publicação vão no chat.
+- **Proposta 1 do Raio-X de 30/11:** Selic 13,75% (série 432) e CDI 13,65% (série 4389) reconferidos no Banco Central
+  em 01/12, sem mudança desde 26/10. Números do motor: R$ 10.000 rendem R$ 83,65 no 1º mês e, em média, R$ 94,53/mês
+  em 12 meses e R$ 104,09/mês em 24; R$ 100.000 rendem R$ 821,53 no 1º mês (bruto 1.079,39, IR 242,86, custódia
+  15,00), R$ 930,31/mês em 12 e R$ 1.025,92/mês em 24. Linha de R$ 100.000: 100.821,53 / 105.232,92 / 111.163,75 /
+  124.622,04. Página: linha na tabela, H2 "Quanto rende por mês" e 2 perguntas no FAQ; testes no motor. Base para a
+  leitura de 14/12: consultas "por mês" 3 @ 10,3 (100 mil) e 2 @ 10 (10 mil) em 28/11.
+
+### 2026-11-30 — Raio-X de 23 a 29/11: semana do prazo da 1ª parcela, e o Tesouro Reserva aparece no Google em 6,9
+
+Pedido do Paulo ("faça o raio-x"). Boletim em `docs/semanas/2026-11-30.md` (`node dados/semana.mjs --serp`, 29 créditos do
+Serper). Leituras avulsas: GA4 (home por país/origem, sessões por dia, `ferias-e-decimo-terceiro` por dia/origem), GSC
+(consultas de datas/porcentagem/margem-lucro; Tesouro Reserva e férias + 13º por dia), 2 rodadas extras do PageSpeed.
+Desempenho de IA do BWT e mapa de calor do Clarity não entraram (`gsc/` só tem os exports de 25/10).
+
+**Números brutos.** GA4 23–29/11: 179 sessões (126; média 4 sem. 99), 164 usuários, 128 engajadas, 87 com cálculo (45),
+211 cálculos (80), 3 compartilhamentos, 16 `result_copied` (2), 1 erro de formulário, 1 exception, 1 resource_error.
+Cálculo ÷ sessões 48,6% (35,7%). Por dia: 41, 25, 34, 28, 25, 10, 16 (seg → dom). Canais: Organic Search 127 (106
+engajadas), Direct 36 (11), AI Assistant 8 (7), Organic Video 7 (3), Referral 1. Origens: `bing` 96, Direct 36,
+`br.search.yahoo.com` 22, `chatgpt.com` 8, `google` 7, `youtube` 6. Direct do exterior 32 (23) → **147 sessões de gente**
+(103); Direct do Brasil 4, que incluem as gravações de 26–27/11. **Home: 31 entradas (5), 29 delas Direct do exterior em
+computador: robô.** Entradas: `ferias-e-decimo-terceiro` 62 (40; 13 na segunda, 3 no fim de semana), home 31, post do 13º
+proporcional 21 (20), hub 12 (6), Tesouro Reserva 7 (0), FGTS 6. Por calculadora (na página / com cálculo):
+férias + 13º 62/43, 13º 14/12, hub 12/9, férias 12/8, rescisão 8/6, FGTS 7/6, Tesouro Reserva 7/4.
+GSC 21–27/11: 5 cliques (2), 2.736 impressões (867), CTR 0,18%, posição 14,2 (29). `datas` 963 @ 8,6 (177), `porcentagem`
+503 @ 8,8 (82), `margem-lucro` 232 @ 7,1 (52): 1.698 impressões e 1 clique, consultas de conta ("4000*0,03", "2024 menos
+2008"); **sem as três, 1.038 contra 556**. Rescisão 411 @ 38 (55), 2 cliques; Tesouro Direto 157 @ 16,6 (30,9); 13º 111 @ 12
+(48,4); CDB 51 @ 10,3 (38,4); hub 24 @ 7,4 (31,7); férias 22 @ 10,6 (27). **Tesouro Reserva: 146 impressões @ 6,9 e 1 clique
+só em 28/11** (0 antes); "quanto rende 100 mil … por mês" 3 @ 10,3 e "… 10 mil … por mês" 2 @ 10, que a página não responde
+(tabela sem R$ 100 mil e sem "por mês"). `ferias-e-decimo-terceiro` 10 impressões em 27–28/11 @ 18,6. Indexação: 47 de 47
+(`/blog` entrou). BWT 22–28/11: 109 cliques (73), 3.682 impressões (4.346), CTR 3,0% (1,7%); férias + 13º 40 cliques / 725 @
+5; `/feriados` 0 / 527 (1.036); post do 13º proporcional 17 / 426; hub 10 / 119; hora extra 1 / 211 (452); 13º 1 / 112
+(267). Bingbot: 883 páginas, 14 respostas 4xx (11). Serper: 0 de 29 no top 10 (igual a 27/11). Vídeos: V1 15 + 176 (Short),
+5 sessões; V2 Short 425, 1 sessão. Clarity: 150 sessões, clique morto 24,0% (20,0%), férias + 13º no PC 40,4% (amostra 52),
+rolagem 33,2%, tempo ativo 158 s. PageSpeed (celular): férias + 13º 100, home 98, post do 13º proporcional 92 (extras 100 e
+94), hub 98, Tesouro Reserva 88 (extras 96 e 99); LCP 0,9–1,0 s e CLS 0 em todas.
+
+**Leitura.** O pico do 13º veio antes do prazo e caiu no fim de semana. O Bing deu mais cliques com menos impressões (sai o
+`/feriados` da semana do feriado). No Google, metade do salto de impressões é a cauda de conta das três calculadoras simples,
+que o Google responde sozinho: não perseguir. O ganho real é posição nas trabalhistas e financeiras, e o Tesouro Reserva entrou
+na página 1 no dia seguinte ao da indexação.
+
+**Propostas (aguardando o Paulo):** (1) Tesouro Reserva responde "quanto rende R$ 10 mil e R$ 100 mil por mês" (linha de
+R$ 100 mil e pergunta no FAQ, números do motor), leitura 14/12; (2) nada nas páginas de 13º e férias + 13º até 18/12, leitura
+21/12; (3) manutenção: total do GSC "sem a cauda de conta" na seção 3 do Raio-X.
 
 ### 2026-11-27 — Leitura semanal de 20 a 26/11: 5 URLs fora do índice do Google, e são as que vão bem no Bing
 
