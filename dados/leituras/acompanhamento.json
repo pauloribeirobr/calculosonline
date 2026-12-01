@@ -23,13 +23,6 @@
       "status": "no ar e conferido; IndexNow enviado em 27/11; o próximo feriado nacional é 25/12"
     },
     {
-      "entrega": "Indexação das 5 URLs fora do índice (pedido manual no GSC)",
-      "medir": "Estado na inspeção de URL e impressões no GSC de /calculadora/ferias-e-decimo-terceiro, /calculadora/tesouro-reserva, /blog, /blog/13-salario-proporcional-como-calcular, /blog/acerto-trabalhista-o-que-entra-e-quando-recebo",
-      "base": "5 fora do índice; 0 impressões (27/11)",
-      "leitura": "2026-12-04",
-      "status": "resolvido em 27/11: as 5 \"Enviada e indexada\", rastreadas entre 19:54 e 20:50 (depois do pedido do Paulo); 47 de 47 no índice. Raio-X de 30/11: 47 de 47 seguem no índice; impressões até 28/11: tesouro-reserva 149 (146 só em 28/11, @ 6,9, 1 clique), ferias-e-decimo-terceiro 10 (@ 18,6), acerto-trabalhista 1, 13-salario-proporcional 0"
-    },
-    {
       "entrega": "Links internos para as páginas fora do índice (v0.46.2, no ar em 27/11)",
       "medir": "Estado na inspeção; sessões da ferias-e-decimo-terceiro no Bing não podem cair",
       "base": "rodapé sem as duas; home só na grade (1 link cada); relacionadas: 2 (férias + 13º) e 1 (Tesouro Reserva); post do 13º proporcional não aparecia na férias + 13º; 50 sessões/semana na férias + 13º (GA4) e 38 cliques no Bing",
@@ -48,35 +41,42 @@
       "medir": "Clique morto da ferias-e-decimo-terceiro no PC (Clarity) e result_copied (GA4)",
       "base": "62,5% em 17/11 → 31,7% em 25/11 → 34,9% em 27/11",
       "leitura": "2026-12-20",
-      "status": "passou; o resto é <select> nativo, decidir depois de 20/12. 40,4% em 23–29/11 (amostra 52), na semana de mais uso; result_copied 16 (2)"
+      "status": "passou; o resto é <select> nativo, decidir depois de 20/12. 40,4% em 23–29/11 (amostra 52), na semana de mais uso; result_copied 16 (2); 01/12: 35,8% em 24–30/11 (amostra 53); result_copied 17 (2)"
     },
     {
       "entrega": "F83 — simulador do Tesouro Reserva, no ar em 25/11",
       "medir": "Impressões no GSC e sessões no GA4 de /calculadora/tesouro-reserva",
       "base": "0 impressões (não reconhecida pelo Google em 27/11); 2 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "indexada no Google em 27/11 (rastreada às 19:54); 146 impressões @ 6,9 e 1 clique em 28/11; 7 sessões em 23–29/11 (4 com cálculo)"
+      "status": "indexada no Google em 27/11 (rastreada às 19:54); 146 impressões @ 6,9 e 1 clique em 28/11; 7 sessões em 23–29/11 (4 com cálculo); Raio-X de 01/12: 146, 267 e 242 impressões em 28, 29 e 30/11 (os dois últimos ainda não finais), posição 6,2–6,9, 8 cliques de 28/11 a 01/12; 12 sessões na página em 24–30/11 (8 com cálculo)"
     },
     {
       "entrega": "Canal: V1 (Tesouro Reserva), publicada em 25/11",
       "medir": "Visualizações e sessões da campanha v1-tesouro-reserva",
       "base": "27/11: normal 12 visualizações, Short 167 (o print de 159 e 7 VPH era o Short); 3 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "em andamento; 30/11: normal 15, Short 176; 5 sessões em 23–29/11"
+      "status": "em andamento; 30/11: normal 15, Short 176; 5 sessões em 23–29/11; 01/12: normal 16, Short 176; 5 sessões em 24–30/11"
     },
     {
       "entrega": "Canal: V2 (2ª parcela do 13º), publicada em 27/11",
       "medir": "Visualizações e sessões da campanha v2-segunda-parcela-13",
       "base": "0 (publicada em 27/11)",
       "leitura": "2026-12-25",
-      "status": "em andamento; 30/11: Short 425 visualizações, 1 sessão"
+      "status": "em andamento; 30/11: Short 425 visualizações, 1 sessão; 01/12: normal 65, Short 434; 1 sessão"
+    },
+    {
+      "entrega": "Tesouro Reserva responde \"quanto rende R$ 10 mil e R$ 100 mil por mês\" (v0.46.3, Raio-X de 30/11, proposta 1)",
+      "medir": "Impressões e posição no GSC das consultas \"quanto rende 10 mil/100 mil … por mês\" e da página /calculadora/tesouro-reserva",
+      "base": "28/11 (1º dia no índice): página 146 impressões @ 6,9; \"quanto rende 100 mil no tesouro reserva por mês\" 3 @ 10,3; \"quanto rende 10 mil no tesouro reserva por mês\" 2 @ 10; \"simulador tesouro reserva\" 7 @ 8,6",
+      "leitura": "2026-12-14",
+      "status": "pronto no working tree em 01/12; falta o deploy e o IndexNow. 01/12 (28/11–01/12, com dias não finais): \"quanto rende 100 mil … por mês\" 6 @ 10,2; \"quanto rende 100 mil no tesouro reserva\" 6 @ 9,8; \"… 10 mil … por mês\" 3 @ 7; \"tesouro reserva simulador\" 11 @ 8"
     },
     {
       "entrega": "Canal: V3 (férias e 13º juntos), publicada em 01/12",
       "medir": "Visualizações e sessões da campanha v3-ferias-e-13",
       "base": "0 (publicada em 01/12)",
       "leitura": "2026-12-29",
-      "status": "em andamento"
+      "status": "em andamento; 01/12 (dia da publicação): normal 1, Short 264"
     }
   ]
 }

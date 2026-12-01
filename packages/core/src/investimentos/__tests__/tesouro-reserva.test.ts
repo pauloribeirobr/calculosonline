@@ -68,8 +68,34 @@ describe('calcularTesouroReserva', () => {
       [10000, 6, 10532.29],
       [10000, 12, 11134.37],
       [10000, 24, 12498.2],
+      // Linha de R$ 100.000 (01/12/2026), já com a custódia sobre os R$ 90.000 excedentes.
+      [100000, 1, 100821.53],
+      [100000, 6, 105232.92],
+      [100000, 12, 111163.75],
+      [100000, 24, 124622.04],
     ])('R$ %d por %d meses: R$ %d', (valor, meses, esperado) => {
       expect(dados({ valorInicial: valor, prazo: meses, unidade: 'meses' }).montanteLiquido).toBe(esperado)
+    })
+
+    // "Quanto rende por mês" (01/12/2026): o 1º mês e a média por mês em 12 e 24 meses.
+    it.each([
+      [10000, 1, 83.65],
+      [10000, 12, 1134.37],
+      [10000, 24, 2498.2],
+      [100000, 1, 821.53],
+      [100000, 12, 11163.75],
+      [100000, 24, 24622.04],
+    ])('R$ %d por %d meses: rendimento líquido R$ %d', (valor, meses, esperado) => {
+      expect(dados({ valorInicial: valor, prazo: meses, unidade: 'meses' }).rendimentoLiquido).toBe(esperado)
+    })
+
+    it('R$ 100.000 por 1 mês: bruto R$ 1.079,39, IR R$ 242,86, custódia R$ 15,00', () => {
+      const d = dados({ valorInicial: 100000, prazo: 1, unidade: 'meses' })
+      expect(d.rendimentoBruto).toBe(1079.39)
+      expect(d.ir).toBe(242.86)
+      expect(d.aliquotaIR).toBe(0.225)
+      expect(d.custodia).toBe(15)
+      expect(d.custodiaIsenta).toBe(false)
     })
 
     it.each([

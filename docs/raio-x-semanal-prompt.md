@@ -65,11 +65,12 @@ seções e o mesmo ritual do projeto Calculos Online. O modelo completo (código
 
 1. Rodar `node dados/semana.mjs --serp`.
 2. Ler junto o que é manual (Desempenho de IA do BWT, mapa de calor do Clarity). Faltando, me pedir com o passo a passo.
-3. Escrever a seção 10: o que os números dizem (números absolutos junto das porcentagens: volume pequeno engana), até 3
-   mudanças com hipótese, métrica, linha de base e data de leitura, a manutenção da vez e 1 a 3 possibilidades novas.
+3. Entrar nos concorrentes que estão acima (seção 6) para entender o que fazem bem, validar e pensar em melhorias.
+4. Escrever a seção 10: o que os números dizem (números absolutos junto das porcentagens: volume pequeno engana), até 5
+   mudanças com hipótese, métrica, linha de base e data de leitura, a manutenção da vez e 1 a 5 possibilidades novas.
    Mudança aprovada entra em `acompanhamento.json`.
-4. Registrar no diário do projeto (MEMORY.md ou equivalente) com os números brutos, e uma linha no resumo de retorno.
-5. Me entregar: o achado principal, um resumo por fonte, as propostas e o que preciso fazer (pedidos manuais, exports).
+5. Registrar no diário do projeto (MEMORY.md ou equivalente) com os números brutos, e uma linha no resumo de retorno.
+6. Me entregar: o achado principal, um resumo por fonte, as propostas e o que preciso fazer (pedidos manuais, exports).
 
 Regras: não fazer commit nem push (eu faço); não rodar suíte de testes (eu rodo); não expor chaves; descontar das leituras
 os acessos de teste e as gravações feitas em produção. Registre este ritual no AGENTS.md deste projeto com o nome

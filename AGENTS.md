@@ -195,10 +195,12 @@ Raio-X semanal e execute"*). Pedido como "faça o Raio-X" (ou "avaliação seman
    (`dados/leituras/calendario.json`); (10) leitura e propostas, escrita na sessão.
 2. Ler junto o que for manual: Desempenho de IA do BWT e mapa de calor do Clarity em
    `gsc/`. Faltando, pedir ao Paulo com o passo a passo (está no próprio boletim).
-3. Escrever a seção 10: o que os números dizem, **até 3 mudanças** (hipótese,
-   métrica, linha de base, data de leitura), a manutenção da vez e 1 a 3
+3. Entrar nos concorrentes que estão acima (seção 6) para entender o que fazem
+   bem, validar e pensar em melhorias (pedido do Paulo, 01/12/2026).
+4. Escrever a seção 10: o que os números dizem, **até 5 mudanças** (hipótese,
+   métrica, linha de base, data de leitura), a manutenção da vez e 1 a 5
    possibilidades novas. Mudança aprovada entra em `acompanhamento.json`.
-4. Registrar no Diário do `MEMORY.md` **com os números brutos** e uma linha no
+5. Registrar no Diário do `MEMORY.md` **com os números brutos** e uma linha no
    "Ao voltar". Descontar as gravações e testes em produção listados no `MEMORY.md`.
 O prompt para replicar o Raio-X nos outros projetos está em
 [`docs/raio-x-semanal-prompt.md`](docs/raio-x-semanal-prompt.md).

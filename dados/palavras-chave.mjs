@@ -31,7 +31,7 @@ const [de, ate] = [dia(DIAS + 2), dia(3)] // dias fechados (o GSC atrasa 2 a 3 d
 // Primeira geração (17/11/2026): a cabeça de busca de cada calculadora com tráfego possível, e o foco em investimentos
 // (Semrush, 26/10/2026: tesouro reserva 49.500/mês, simulador tesouro direto 14.800, calculadora cdb 8.100).
 const FIXAS_INICIAIS = [
-  ['tesouro reserva', '/calculadora/tesouro-direto'],
+  ['tesouro reserva', '/calculadora/tesouro-reserva'],
   ['simulador tesouro direto', '/calculadora/tesouro-direto'],
   ['calculadora cdb', '/calculadora/cdb'],
   ['calculadora poupança', '/calculadora/poupanca'],
