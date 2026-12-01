@@ -1,0 +1,13 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v3-short/voz",
+ "nota": "Short da V3, texto aprovado em 30/11/2026. Sem o CTA: reaproveita o 10-cta do Short da V1, sem crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Férias e décimo terceiro em dezembro? Quanto cai na conta?"},
+  {"id": "02-salario", "texto": "Três mil reais de salário."},
+  {"id": "03-ferias", "texto": "As férias vêm com um terço a mais."},
+  {"id": "04-decimo", "texto": "O décimo terceiro, em duas parcelas."},
+  {"id": "05-total", "texto": "Este é o total."},
+  {"id": "06-atencao", "texto": "Mas o salário do mês vem menor: as férias foram pagas antes."},
+  {"id": "07-fecho", "texto": "Faça a sua conta antes de sair."}
+ ]
+}

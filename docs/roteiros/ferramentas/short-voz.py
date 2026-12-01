@@ -20,7 +20,7 @@ import glob, json, os, re, subprocess, sys
 
 REPO = '/home/paulo/projects/next/calculosonline'
 FERR = f'{REPO}/docs/roteiros/ferramentas'
-MUSICA = '/home/paulo/Vídeos/calculosonline-musica/calculosonline-trilha.mp3'
+MUSICA = '/home/paulo/Vídeos/calculosonline/calculosonline-musica/calculosonline-trilha.mp3'
 nome = os.path.basename(glob.glob('*-tela-montada.mp4')[0]).replace('-tela-montada.mp4', '')
 total = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                        f'{nome}-tela-montada.mp4']).decode())

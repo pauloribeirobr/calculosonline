@@ -68,6 +68,13 @@ calculosonline/
   trabalho; basta dizer que o working tree está pronto.
 - **Quem roda os testes é o Paulo** (2026-11-18: *"deixe registrado que os
   testes sou eu quem roda"*). Detalhe em "Regras de trabalho" abaixo.
+- **Vídeo pronto: TODAS as informações de publicação vão na resposta do chat**
+  (2026-12-01: *"deixe registrado SEMPRE coloque TODA as infos dos videos aqui"*).
+  Nunca só "está no roteiro". Para o normal e para o Short, colar prontos para
+  copiar: caminho do arquivo e da thumbnail, título, descrição **completa** (já
+  com os capítulos do corte final e o link com UTM), tags, categoria/público/
+  "Uso de IA", início da tela final no Studio, comentário fixado, vídeo
+  relacionado e a ordem de publicação. O roteiro continua guardando tudo também.
 - **Código:** identificadores e comentários em inglês quando técnicos; comentários de domínio (regras CLT, INSS, IRRF) podem ficar em pt-BR.
 
 ## Regras de trabalho para assistentes (memória de IA)
