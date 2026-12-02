@@ -16,7 +16,11 @@ const CONTENT_DIR = path.join(process.cwd(), 'content/calculadoras')
  */
 const HUB_DIR = path.join(process.cwd(), 'content/hub')
 
-/** Remove marcação MDX (bold, listas, fences) e normaliza para texto corrido. */
+/**
+ * Remove marcação MDX (bold, links, listas, fences) e normaliza para texto
+ * corrido. Links viram só o texto (F92, 01/12/2026): até então
+ * "[Lei 4.090/1962](https://…)" ia cru para o `FAQPage` em 7 páginas.
+ */
 function stripMarkdown(raw: string): string {
   const lines = raw
     .replace(/```/g, '')
@@ -26,6 +30,7 @@ function stripMarkdown(raw: string): string {
 
   return lines
     .join(' ')
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\s{2,}/g, ' ')
     .trim()

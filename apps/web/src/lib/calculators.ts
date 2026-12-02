@@ -108,8 +108,9 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'Calcule o acerto trabalhista de qualquer demissão: sem justa causa, pedido de demissão, acordo mútuo, rescisão indireta ou justa causa. Verbas rescisórias completas pela CLT 2026.',
     categoria: 'trabalhista',
     icone: 'rescisao',
-    fonteJuridica: 'CLT arts. 477–487 | Lei 12.506/2011 | Lei 8.036/1990',
-    dataAtualizacao: '2026-11-27',
+    fonteJuridica:
+      'CLT arts. 146 e 477–487 | Lei 4.090/1962 | Lei 12.506/2011 | Lei 8.036/1990 | Decreto 3.048/1999 | Lei 8.134/1990',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: [
       'rescisão trabalhista',
       'calcular rescisão',

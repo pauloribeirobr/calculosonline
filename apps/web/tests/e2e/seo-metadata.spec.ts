@@ -95,9 +95,9 @@ test.describe('metadata das páginas de calculadora', () => {
     expect(questions).toContain('Qual é uma boa margem de lucro?')
     expect(questions.length).toBeGreaterThanOrEqual(4)
 
-    // Nenhuma resposta deve conter marcação MDX residual (bold/fences).
+    // Nenhuma resposta deve conter marcação MDX residual (bold/fences/links).
     for (const q of faqSchema.mainEntity) {
-      expect(q.acceptedAnswer.text).not.toMatch(/\*\*|```/)
+      expect(q.acceptedAnswer.text).not.toMatch(/\*\*|```|\]\(/)
     }
   })
 

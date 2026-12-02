@@ -303,7 +303,7 @@ export function PanoramaTrabalhistaClient() {
             type: 'stepper',
             min: 0,
             max: 2,
-            hint: '0, 1 ou 2 períodos completos não gozados',
+            hint: 'Períodos completos não gozados. O que fecha no dia da saída (ou até 14 dias antes) já entra sozinho',
           },
           numeroDependentesIRRF: {
             label: 'Dependentes (IRRF)',

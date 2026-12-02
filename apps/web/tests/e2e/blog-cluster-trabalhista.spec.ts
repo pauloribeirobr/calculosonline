@@ -145,11 +145,11 @@ test.describe('cluster trabalhista — os números vêm do motor', () => {
       ACORDO,
       [
         // salário 3.000, contrato 01/03/2021 → 30/09/2026, acordo mútuo
-        'R$ 11.787,35', // líquido do acordo
-        'R$ 18.449,66', // líquido da demissão sem justa causa
-        'R$ 6.623,96', // líquido do pedido de demissão
+        'R$ 12.433,38', // líquido do acordo
+        'R$ 18.649,38', // líquido da demissão sem justa causa
+        'R$ 7.156,54', // líquido do pedido de demissão
         'R$ 3.216,00', // multa de 20% do FGTS
-        'R$ 12.549,33', // total bruto
+        'R$ 12.882,67', // total bruto
         // F40 — as duas leituras do aviso prévio, 10 anos de casa
         'R$ 3.000,00',
         'R$ 1.500,00',
@@ -159,9 +159,9 @@ test.describe('cluster trabalhista — os números vêm do motor', () => {
       ACERTO,
       [
         // salário 2.500, 10/05/2023 → 15/09/2026, 1 férias vencida
-        'R$ 14.678,07', // líquido sem justa causa
-        'R$ 10.616,95', // líquido acordo mútuo
-        'R$ 7.305,84', // líquido pedido de demissão
+        'R$ 14.526,40', // líquido sem justa causa
+        'R$ 10.459,03', // líquido acordo mútuo
+        'R$ 7.331,25', // líquido pedido de demissão
         'R$ 4.489,58', // líquido justa causa — não é zero
         'R$ 3.250,00', // aviso proporcional de 39 dias
       ],
@@ -185,8 +185,8 @@ test.describe('cluster trabalhista — os números vêm do motor', () => {
       DIREITOS,
       [
         // panorama do F58: salário 3.000, 5 anos
-        'R$ 15.777,66', // o que a pessoa recebe de fato
-        'R$ 36.929,06', // a soma ingênua, que não existe
+        'R$ 19.977,38', // o que a pessoa recebe de fato
+        'R$ 41.128,78', // a soma ingênua, que não existe
         'R$ 2.751,40',
         'R$ 4.000,00',
         'R$ 14.400,00',
@@ -213,7 +213,7 @@ test.describe('cluster trabalhista — os números vêm do motor', () => {
     const artigo = page.locator('article')
 
     const aviso = artigo.getByRole('heading', { name: /O erro de somar/i }).first()
-    const soma = artigo.getByText('R$ 36.929,06').first()
+    const soma = artigo.getByText('R$ 41.128,78').first()
     await expect(aviso).toBeVisible()
     await expect(soma).toBeVisible()
 

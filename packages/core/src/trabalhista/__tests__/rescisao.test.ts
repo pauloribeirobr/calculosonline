@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { calcularRescisao } from '../rescisao'
+import { calcularINSSProgressivo, calcularIRRFMensal } from '../../tabelas'
 import { arredondar } from '../../utils'
 
 describe('calcularRescisao', () => {
@@ -323,6 +324,7 @@ describe('calcularRescisao', () => {
           d.saldoSalario +
           d.avisoPrevio +
           d.feriasVencidas +
+          d.feriasPeriodoFechado +
           d.feriasProporcionais +
           d.decimoTerceiroProporcional +
           d.multaFGTS
@@ -369,8 +371,8 @@ describe('calcularRescisao', () => {
         expect(r.dados.dados.descontoINSS).toBe(0)
         expect(r.dados.dados.descontoIRRF).toBe(0)
         const desc = r.dados.detalhamento.map((d) => d.descricao)
-        expect(desc).not.toContain('(-) INSS')
-        expect(desc).not.toContain('(-) IRRF')
+        expect(desc.some((d) => d.startsWith('(-) INSS'))).toBe(false)
+        expect(desc.some((d) => d.startsWith('(-) IRRF'))).toBe(false)
       }
     })
   })
@@ -387,11 +389,12 @@ describe('calcularRescisao', () => {
       expect(r.sucesso).toBe(true)
     })
 
-    it('contrato curto com aviso trabalhado: zero meses no período aquisitivo', () => {
+    it('contrato curto, até 14 dias: zero avo de férias', () => {
+      // 15/01 → 25/01 = 11 dias, abaixo da "fração superior a 14 dias" do art. 146.
       const r = calcularRescisao({
         salarioBruto: 3000,
         dataAdmissao: '2026-01-15',
-        dataRescisao: '2026-01-31',
+        dataRescisao: '2026-01-25',
         saldoFGTS: 0,
         motivoRescisao: 'pedido_demissao',
         avisoPrevisTrabalhado: true,
@@ -402,9 +405,43 @@ describe('calcularRescisao', () => {
       }
     })
 
-    it('exatamente 12 meses projetados → férias proporcionais cheias', () => {
-      // Admissão e rescisão na mesma data do mês 1 ano depois, com aviso trabalhado
-      // → mesesProjetados = 12, restando 12/12 dentro do ciclo aquisitivo.
+    it('contrato curto, 17 dias: 1/12 de férias (F92; antes saía zero)', () => {
+      // 15/01 → 31/01 = 17 dias > 14 → 1/12 (CLT art. 146, parágrafo único).
+      const r = calcularRescisao({
+        salarioBruto: 3000,
+        dataAdmissao: '2026-01-15',
+        dataRescisao: '2026-01-31',
+        saldoFGTS: 0,
+        motivoRescisao: 'pedido_demissao',
+        avisoPrevisTrabalhado: true,
+      })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) {
+        expect(r.dados.dados.feriasProporcionais).toBe(333.33)
+      }
+    })
+
+    it('exatamente 12 meses → férias do período inteiro', () => {
+      // 15/01/2025 → 14/01/2026: o último dia trabalhado fecha o período.
+      const r = calcularRescisao({
+        salarioBruto: 3000,
+        dataAdmissao: '2025-01-15',
+        dataRescisao: '2026-01-14',
+        saldoFGTS: 3000,
+        motivoRescisao: 'sem_justa_causa',
+        avisoPrevisTrabalhado: true,
+      })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) {
+        expect(r.dados.dados.feriasPeriodoFechado).toBe(4000)
+        expect(r.dados.dados.feriasProporcionais).toBe(0)
+      }
+    })
+
+    it('saída no aniversário do contrato → férias do período que acabou de fechar', () => {
+      // 15/01/2025 → 15/01/2026: 1 dia no período novo (0/12). O período que
+      // fechou em 14/01 ainda não pode ter sido gozado: entra inteiro, numa
+      // linha própria (ver `periodoRecemFechado`).
       const r = calcularRescisao({
         salarioBruto: 3000,
         dataAdmissao: '2025-01-15',
@@ -415,9 +452,240 @@ describe('calcularRescisao', () => {
       })
       expect(r.sucesso).toBe(true)
       if (r.sucesso) {
-        // 3000 / 12 * 12 * 1.333... = 4000
-        expect(r.dados.dados.feriasProporcionais).toBeCloseTo(4000, 0)
+        expect(r.dados.dados.feriasPeriodoFechado).toBe(4000) // 3.000 + 1/3
+        expect(r.dados.dados.feriasProporcionais).toBe(0)
+        const linha = r.dados.detalhamento.find((l) => l.descricao === 'Férias do Período Completo + 1/3')
+        expect(linha?.formula).toContain('de 15/01/2025 a 14/01/2026')
+        expect(linha?.formula).toContain('não o conte de novo em férias vencidas')
       }
+    })
+  })
+
+  // F92 (01/12/2026): o motor somava saldo de salário e 13º numa base só para
+  // INSS e IRRF e projetava o aviso indenizado em meses arredondados para
+  // cima. As duas coisas são por lei separadas/por dias.
+  describe('F92 — tributação em separado do 13º', () => {
+    const CASO = {
+      salarioBruto: 5000,
+      dataAdmissao: '2023-03-01',
+      dataRescisao: '2026-06-30',
+      saldoFGTS: 0,
+      motivoRescisao: 'sem_justa_causa' as const,
+    }
+
+    it('INSS do saldo e do 13º em contas separadas (Decreto 3.048, art. 214, §7º)', () => {
+      const r = calcularRescisao(CASO)
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      const d = r.dados.dados
+      const separado = arredondar(
+        calcularINSSProgressivo(d.saldoSalario).valorINSS +
+          calcularINSSProgressivo(d.decimoTerceiroProporcional).valorINSS,
+      )
+      expect(d.descontoINSS).toBe(separado)
+      expect(d.descontoINSS).toBe(740.11) // 501,51 + 238,60; somados numa base só davam 968,18
+    })
+
+    it('IRRF do 13º separado, com o redutor de 2026 sobre cada parte (Lei 8.134/1990, art. 16, III)', () => {
+      const r = calcularRescisao(CASO)
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      // Saldo de R$ 5.000 e 13º de R$ 2.916,67: os dois ficam na faixa do redutor.
+      // Na base somada (R$ 7.916,67) o imposto era R$ 1.116,69.
+      expect(r.dados.dados.descontoIRRF).toBe(0)
+      expect(r.dados.dados.totalLiquido).toBe(16454.34)
+    })
+
+    it('IRRF do 13º igual ao da tabela mensal aplicada só ao 13º', () => {
+      const r = calcularRescisao({ ...CASO, salarioBruto: 8000, numeroDependentesIRRF: 1 })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      const d = r.dados.dados
+      const inss13 = calcularINSSProgressivo(d.decimoTerceiroProporcional).valorINSS
+      const irrf13 = calcularIRRFMensal({
+        salarioBruto: d.decimoTerceiroProporcional,
+        inss: inss13,
+        numeroDependentes: 1,
+      }).valorIRRF
+      const inssSaldo = calcularINSSProgressivo(d.saldoSalario).valorINSS
+      const irrfSaldo = calcularIRRFMensal({
+        salarioBruto: d.saldoSalario,
+        inss: inssSaldo,
+        numeroDependentes: 1,
+      }).valorIRRF
+      expect(d.descontoIRRF).toBe(arredondar(irrfSaldo + irrf13))
+      expect(d.descontoIRRF).toBe(985.72) // só o saldo de R$ 8.000 paga; o 13º de R$ 4.666,67 fica no redutor
+    })
+
+    it('detalhamento mostra as duas contas, cada uma na sua linha', () => {
+      const r = calcularRescisao({ ...CASO, salarioBruto: 8000 })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      const desc = r.dados.detalhamento.map((l) => l.descricao)
+      expect(desc).toContain('(-) INSS sobre o saldo de salário')
+      expect(desc).toContain('(-) INSS sobre o 13º (em separado)')
+      expect(desc).toContain('(-) IRRF sobre o saldo de salário')
+    })
+  })
+
+  describe('F92 — avos pela regra dos 15 dias, com o aviso projetado em dias', () => {
+    const base = { salarioBruto: 3000, dataAdmissao: '2023-03-01', saldoFGTS: 0 }
+
+    it('aviso de 39 dias a partir de 30/06 vai até 08/08: 13º de 7/12, não 8/12', () => {
+      const r = calcularRescisao({ ...base, dataRescisao: '2026-06-30', motivoRescisao: 'sem_justa_causa' })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      expect(r.dados.dados.decimoTerceiroProporcional).toBe(1750)
+      expect(r.dados.dados.feriasProporcionais).toBe(1666.67) // 5/12: agosto tem só 8 dias
+      const aviso = r.dados.detalhamento.find((l) => l.descricao.startsWith('Aviso Prévio'))
+      expect(aviso?.formula).toContain('até 08/08/2026')
+    })
+
+    it('13º: 14 dias no mês não contam, 15 contam (Lei 4.090/1962, art. 1º, §2º)', () => {
+      const r14 = calcularRescisao({ ...base, dataRescisao: '2026-07-14', motivoRescisao: 'pedido_demissao' })
+      const r15 = calcularRescisao({ ...base, dataRescisao: '2026-07-15', motivoRescisao: 'pedido_demissao' })
+      expect(r14.sucesso && r15.sucesso).toBe(true)
+      if (!r14.sucesso || !r15.sucesso) return
+      expect(r14.dados.dados.decimoTerceiroProporcional).toBe(1500) // 6/12
+      expect(r15.dados.dados.decimoTerceiroProporcional).toBe(1750) // 7/12
+    })
+
+    it('admissão no próprio ano: o 13º começa na admissão, não em janeiro', () => {
+      const r = calcularRescisao({
+        ...base,
+        dataAdmissao: '2026-05-01',
+        dataRescisao: '2026-06-30',
+        motivoRescisao: 'pedido_demissao',
+      })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) expect(r.dados.dados.decimoTerceiroProporcional).toBe(500) // 2/12; antes 6/12
+    })
+
+    it('aviso que entra no ano seguinte soma o avo do 13º de lá', () => {
+      // 15/12/2026 + 39 dias = 23/01/2027: 12/12 de 2026 + 1/12 de 2027.
+      const r = calcularRescisao({
+        ...base,
+        dataAdmissao: '2023-01-01',
+        dataRescisao: '2026-12-15',
+        motivoRescisao: 'sem_justa_causa',
+      })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) expect(r.dados.dados.decimoTerceiroProporcional).toBe(3250)
+    })
+
+    it('exemplo da página: R$ 3.000, 01/03/2023 → 30/06/2026, FGTS R$ 9.600', () => {
+      // Travado: a seção "Exemplo completo" do MDX da rescisão usa estes números.
+      const r = calcularRescisao({ ...base, saldoFGTS: 9600, dataRescisao: '2026-06-30', motivoRescisao: 'sem_justa_causa' })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      const d = r.dados.dados
+      expect(d.saldoSalario).toBe(3000)
+      expect(d.diasAvisoPrevio).toBe(39)
+      expect(d.avisoPrevio).toBe(3900)
+      expect(d.feriasProporcionais).toBe(1666.67)
+      expect(d.decimoTerceiroProporcional).toBe(1750)
+      expect(d.multaFGTS).toBe(3840)
+      expect(d.totalBruto).toBe(14156.67)
+      expect(d.descontoINSS).toBe(381.79) // 248,60 + 133,19
+      expect(d.descontoIRRF).toBe(0)
+      expect(d.totalLiquido).toBe(13774.88)
+    })
+  })
+
+  // Decisão do Paulo (01/12/2026): o período que fecha na saída é pago em
+  // todos os motivos. Antes, na dispensa no aniversário do contrato, o aviso
+  // empurrava o fim para o período novo e essas férias sumiam.
+  describe('F92 — período aquisitivo que fecha na saída', () => {
+    const aniversario = {
+      salarioBruto: 3000,
+      dataAdmissao: '2021-09-30',
+      dataRescisao: '2026-09-30',
+      saldoFGTS: 14400,
+    }
+
+    it('dispensa sem justa causa: período fechado + proporcionais do período novo', () => {
+      const r = calcularRescisao({ ...aniversario, motivoRescisao: 'sem_justa_causa' })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      expect(r.dados.dados.feriasPeriodoFechado).toBe(4000)
+      // aviso de 45 dias até 14/11: 30/09–29/10 completo + 16 dias → 2/12
+      expect(r.dados.dados.feriasProporcionais).toBe(666.67)
+      expect(r.dados.dados.totalLiquido).toBe(19977.38)
+    })
+
+    it('pedido de demissão: o mesmo período fechado, sem proporcionais', () => {
+      const r = calcularRescisao({ ...aniversario, motivoRescisao: 'pedido_demissao' })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      expect(r.dados.dados.feriasPeriodoFechado).toBe(4000)
+      expect(r.dados.dados.feriasProporcionais).toBe(0)
+      expect(r.dados.dados.totalLiquido).toBe(8823.21)
+    })
+
+    it('justa causa também recebe o período fechado (direito já adquirido, CLT art. 146)', () => {
+      const r = calcularRescisao({ ...aniversario, motivoRescisao: 'justa_causa' })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      expect(r.dados.dados.feriasPeriodoFechado).toBe(4000)
+      expect(r.dados.dados.feriasProporcionais).toBe(0)
+      expect(r.dados.dados.totalLiquido).toBe(6751.4)
+    })
+
+    it('acordo mútuo paga o período fechado inteiro, não pela metade', () => {
+      const r = calcularRescisao({ ...aniversario, motivoRescisao: 'acordo_mutuo' })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) expect(r.dados.dados.feriasPeriodoFechado).toBe(4000)
+    })
+
+    it('saída 15 dias ou mais depois do aniversário: fora da janela, nada automático', () => {
+      // 15/10/2026 = 16º dia do período novo: o período fechado pode ter sido
+      // gozado; se não foi, a pessoa informa em férias vencidas.
+      const r = calcularRescisao({ ...aniversario, dataRescisao: '2026-10-15', motivoRescisao: 'pedido_demissao' })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      expect(r.dados.dados.feriasPeriodoFechado).toBe(0)
+      expect(r.dados.dados.feriasProporcionais).toBe(333.33) // 16 dias > 14 → 1/12
+    })
+
+    it('contrato de menos de 1 ano não tem período fechado', () => {
+      const r = calcularRescisao({
+        ...aniversario,
+        dataAdmissao: '2026-01-10',
+        dataRescisao: '2026-09-30',
+        motivoRescisao: 'pedido_demissao',
+      })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) expect(r.dados.dados.feriasPeriodoFechado).toBe(0)
+    })
+  })
+
+  describe('F92 — saldo de salário no mês da admissão', () => {
+    it('admitido em 15/01 e demitido em 31/01: 17 dias, não 31', () => {
+      const r = calcularRescisao({
+        salarioBruto: 3000,
+        dataAdmissao: '2026-01-15',
+        dataRescisao: '2026-01-31',
+        saldoFGTS: 0,
+        motivoRescisao: 'pedido_demissao',
+        avisoPrevisTrabalhado: true,
+      })
+      expect(r.sucesso).toBe(true)
+      if (!r.sucesso) return
+      expect(r.dados.dados.saldoSalario).toBe(1645.16) // 3.000 ÷ 31 × 17
+      expect(r.dados.detalhamento[0]?.descricao).toBe('Saldo de Salário (17 dias)')
+    })
+
+    it('diasTrabalhados informado continua valendo', () => {
+      const r = calcularRescisao({
+        salarioBruto: 3000,
+        dataAdmissao: '2026-01-15',
+        dataRescisao: '2026-01-31',
+        saldoFGTS: 0,
+        motivoRescisao: 'pedido_demissao',
+        diasTrabalhados: 10,
+      })
+      expect(r.sucesso).toBe(true)
+      if (r.sucesso) expect(r.dados.detalhamento[0]?.descricao).toBe('Saldo de Salário (10 dias)')
     })
   })
 })
