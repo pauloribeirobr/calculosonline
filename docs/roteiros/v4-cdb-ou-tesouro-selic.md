@@ -2,7 +2,7 @@
 
 **Páginas:** https://calculosonline.com.br/calculadora/tesouro-direto e https://calculosonline.com.br/calculadora/cdb
 **Feature:** F91. Pauta V1–V10 aprovada pelo Paulo em 25/11; a V4 estava marcada para 01/12.
-**Escrito em:** 01/12/2026, no molde da V3 | **Status:** aguardando a aprovação do texto
+**Escrito em:** 01/12/2026, no molde da V3 | **Status:** ✅ texto aprovado pelo Paulo em 01/12/2026; normal e Short prontos
 
 Duas versões: **vídeo normal** (horizontal, ~1:45 + 10 s de tela final) e **Short** (vertical, ~30 s), que também vira
 Reel. O público é quem tem dinheiro parado e está escolhendo entre os dois investimentos mais comuns de renda fixa.
@@ -149,7 +149,13 @@ Celular emulado, como o da V3: resultado logo abaixo da pílula e da legenda, na
   Garantia: o Tesouro Selic é garantido pelo Tesouro Nacional; o CDB, pelo FGC, até
   R$ 250 mil por CPF e por instituição.
 
-  [capítulos do corte final]
+  0:00 CDB ou Tesouro Selic?
+  0:11 Tesouro Selic com R$ 10 mil
+  0:24 CDB de 100% do CDI com R$ 10 mil
+  0:36 Com R$ 50 mil: a custódia e a virada
+  0:56 O percentual do CDI pesa mais
+  1:07 A garantia e a liquidez
+  1:19 Simule o seu
 
   Fontes:
   Taxa de custódia (B3): https://www.b3.com.br/pt_br/produtos-e-servicos/tarifas/tarifas-de-tesouro-direto/
@@ -162,7 +168,7 @@ Celular emulado, como o da V3: resultado logo abaixo da pílula e da legenda, na
 - **Tags:** `cdb ou tesouro selic`, `tesouro selic`, `cdb 100% do cdi`, `taxa de custódia`, `renda fixa`, `onde investir`, `reserva de emergência`
 - **Thumbnail:** fundo escuro, `CDB OU TESOURO SELIC?`, os dois "Montante Líquido" de R$ 50 mil lado a lado; selo `A CUSTÓDIA DECIDE`.
 - **Categoria:** Educação. **Uso de IA:** Não. **Público:** não é para crianças.
-- **Tela final no Studio:** a partir do início da cena da tela final (sai do corte).
+- **Tela final no Studio:** a partir de 1:29 (a cena da tela final começa em 88,7 s; o vídeo tem 1:38,9).
 
 ### Short
 - **Título:** `CDB ou Tesouro Selic? Depende do valor #cdb #tesourodireto`
@@ -176,3 +182,28 @@ Celular emulado, como o da V3: resultado logo abaixo da pílula e da legenda, na
 
 - 01/12: roteiro escrito; números do motor e regra da custódia conferidos (B3 e SGS). **Falta:** aprovação do texto →
   voz (~1.430 + ~260 caracteres; saldo 19.961 de 40.000) → gravação → montagem → thumbnail.
+
+## Andamento (01/12/2026): normal e Short prontos
+
+- **Texto aprovado** pelo Paulo (*"aprovado e faça o opcional tbm"*). O opcional virou a v0.47.1 (bloco "Onde a conta vira"
+  na página do Tesouro Direto e parágrafo na do CDB), publicada antes da gravação para a tela já mostrar o texto novo.
+- **Voz** (`voz/v4.json`, `voz/v4-short.json`): normal 1.303 caracteres, 8 falas, ~82 s de fala; Short 300 caracteres, 5
+  falas, com o fecho `10-cta` da V1 reaproveitado. Contador 20.039 → ~21.640 de 40.000. **O Paulo ainda não ouviu.**
+  Siglas na grafia da V1 ("cê dê bê", "cê dê í", "bê três"); a legenda do Short converte para CDB, CDI e B3 (`GRAFIA` do
+  `short-voz.py` ganhou "Cê dê bê", com maiúscula, para o começo de frase).
+- **Gravação em produção** (analytics bloqueados): sondas e tomadas de teste 21:57–22:13 (antes do deploy da v0.47.1);
+  normal `ferramentas/v4/gravar-v4.cjs`, tomada final 22:46–22:48; Short `ferramentas/v4-short/gravar-v4-short.cjs`,
+  23:02–23:03. A troca entre as duas calculadoras usa `window.next.router.push` (sem recarregar). Atrasos de até 1,4 s
+  em três ações do normal (CDB com R$ 10 mil e com R$ 50 mil), dentro da fala de cada cena.
+- **Normal:** `ferramentas/v4/montar-v4.py` + `mixar.py` → **`~/Vídeos/calculosonline/calculosonline-v4/v4-final-voz.mp4`**
+  (1920×1080, **1:38,9** com a tela final; voz −14 LUFS, final −15,6 LUFS, pico −3,7 dBTP).
+- **Short:** `ferramentas/v4-short/` (`short.json`, `sobreposicoes.json`) + `montar-short.py` + `short-voz.py` →
+  **`~/Vídeos/calculosonline/calculosonline-v4-short/v4-short-final-voz.mp4`** (1080×1920, **25,7 s**, 10 legendas, −15,0 LUFS).
+- **Thumbnail:** `ferramentas/v4/thumbnail-v4.cjs` → `~/Vídeos/calculosonline/calculosonline-v4/v4-thumbnail.png`.
+- **Links com UTM** conferidos em 01/12: 200, `canonical` limpo.
+
+## Publicado (01/12/2026)
+
+- **Normal:** https://youtu.be/UkTZi0jeLqY · **Short:** https://youtube.com/shorts/0S5-nrmfx6k (os dois públicos, títulos
+  conferidos pelo oEmbed em 01/12, sem o nome do canal grudado).
+- IDs em `dados/leituras/videos.json`; campanha `v4-cdb-ou-tesouro-selic` em `acompanhamento.json`, leitura em 29/12.

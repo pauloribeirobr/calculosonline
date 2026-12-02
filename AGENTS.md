@@ -75,6 +75,12 @@ calculosonline/
   com os capítulos do corte final e o link com UTM), tags, categoria/público/
   "Uso de IA", início da tela final no Studio, comentário fixado, vídeo
   relacionado e a ordem de publicação. O roteiro continua guardando tudo também.
+- **Todo vídeo tem um post associado no site** (2026-12-01: *"Pensando em sempre
+  ter um post associado ao vídeo"*): um post que já responde à mesma pergunta
+  ou um novo. O roteiro nomeia o post no cabeçalho; no dia da publicação, o
+  vídeo entra no post com `<VideoYouTube id="…" />` (F93) e no registro
+  `apps/web/src/lib/videos.ts`. Post novo não repete a calculadora: responde à
+  pergunta do vídeo e linka a calculadora.
 - **Código:** identificadores e comentários em inglês quando técnicos; comentários de domínio (regras CLT, INSS, IRRF) podem ficar em pt-BR.
 
 ## Regras de trabalho para assistentes (memória de IA)

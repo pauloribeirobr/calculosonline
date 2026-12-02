@@ -83,7 +83,14 @@
       "medir": "Impressões, posição e cliques no GSC de /calculadora/rescisao-trabalhista e das consultas \"cálculo de rescisão\", \"calculo rescisão\", \"calculadora trabalhista\"; sessões com cálculo da rescisão no GA4",
       "base": "GSC 22–28/11: página 425 impressões @ 38,6, 2 cliques; \"cálculo de rescisão\" 18 @ 76,6; \"calculo rescisão\" 9 @ 64,9; \"calculadora trabalhista\" 21 @ 49,4. GA4 24–30/11: 9 sessões na página, 6 com cálculo",
       "leitura": "2026-12-29",
-      "status": "pronto no working tree em 01/12; falta o deploy e o IndexNow (rescisão, hub e os 3 posts)"
+      "status": "no ar em 01/12 (408 e2e verdes); falta o IndexNow (rescisão, hub e os 3 posts)"
+    },
+    {
+      "entrega": "Canal: V4 (CDB ou Tesouro Selic), publicada em 01/12; v0.47.1 (virada perto de R$ 20 mil nas páginas do Tesouro Direto e do CDB) no ar no mesmo dia",
+      "medir": "Visualizações e sessões da campanha v4-cdb-ou-tesouro-selic; GSC de /calculadora/tesouro-direto e /calculadora/cdb",
+      "base": "0 (publicada em 01/12, ~23h)",
+      "leitura": "2026-12-29",
+      "status": "em andamento; falta o IndexNow da v0.47.1 (tesouro-direto, cdb)"
     }
   ]
 }
