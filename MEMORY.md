@@ -16,11 +16,11 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **01/12/2026 — F92 pronta no working tree (v0.47.0, em cima da v0.46.3 commitada em `0799daa`):** rescisão com exemplo
+- **01/12/2026 — F92 no ar (v0.47.0, junto com a v0.46.3 do Tesouro Reserva):** rescisão com exemplo
   completo e motor corrigido (13º tributado em separado; avos pela regra dos 15 dias, aviso projetado em dias). Mudam os
-  números da calculadora, do hub e de 3 posts. Testes para o Paulo rodar: `pnpm --filter @calculosonline/core test` e
-  `pnpm --filter web exec playwright test tests/e2e/rescisao-exemplo-completo.spec.ts tests/e2e/rescisao-aposentadoria.spec.ts tests/e2e/rescisao-acordo-mutuo.spec.ts tests/e2e/trabalhista-completa.spec.ts tests/e2e/blog-cluster-trabalhista.spec.ts tests/e2e/seo-metadata.spec.ts`.
-  Depois do deploy: `pnpm --filter web indexnow rescisao-trabalhista tesouro-reserva /calculadora-trabalhista-completa /blog/rescisao-por-acordo-mutuo-quanto-voce-recebe /blog/acerto-trabalhista-o-que-entra-e-quando-recebo /blog/direitos-trabalhistas-na-demissao-guia-completo`.
+  números da calculadora, do hub e de 3 posts. Suíte inteira verde (408 e2e). O spec do hub preenchia admissão em
+  01/09/2021 e o texto usa 30/09/2021; desde a F92 as datas dão valores diferentes, e o spec passou a usar a do texto.
+  **Falta o IndexNow:** `pnpm --filter web indexnow rescisao-trabalhista tesouro-reserva /calculadora-trabalhista-completa /blog/rescisao-por-acordo-mutuo-quanto-voce-recebe /blog/acerto-trabalhista-o-que-entra-e-quando-recebo /blog/direitos-trabalhistas-na-demissao-guia-completo`.
   Leitura em 29/12. Inclui o período aquisitivo que fecha na saída (pago em todos os motivos) e o saldo no mês da admissão.
 
 - **01/12/2026 — Raio-X de 24–30/11 (1 dia depois do anterior):** segunda, 30/11, foi o **maior dia do site, 71 sessões**

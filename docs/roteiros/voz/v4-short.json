@@ -1,0 +1,11 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v4-short/voz",
+ "nota": "Short da V4, texto aprovado em 01/12/2026. Sem o CTA: reaproveita o 10-cta do Short da V1, sem crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Cê dê bê ou Tesouro Selic? Depende de quanto você vai aplicar."},
+  {"id": "02-dez", "texto": "Com dez mil reais, o Tesouro Selic leva: não paga custódia."},
+  {"id": "03-cinquenta", "texto": "Com cinquenta mil, entra a custódia, e o cê dê bê de cem por cento do cê dê í passa na frente."},
+  {"id": "04-percentual", "texto": "Mas um cê dê bê de noventa por cento perde nos dois casos."},
+  {"id": "05-fecho", "texto": "Simule com o seu valor."}
+ ]
+}
