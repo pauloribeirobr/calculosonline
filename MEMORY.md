@@ -16,6 +16,17 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **01/12/2026 — F93 pronta no working tree (v0.48.0): vídeo do canal dentro do post.** Regra do Paulo: todo vídeo tem um
+  post associado. V2 no post do 13º e V3 no do salário depois das férias, com `VideoObject` e player só no clique. Teste
+  para o Paulo: `pnpm --filter web exec playwright test tests/e2e/video-posts.spec.ts`. Depois do deploy:
+  `pnpm --filter web indexnow /blog/decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe /blog/salario-depois-das-ferias-por-que-vem-menor`.
+  Próximo: post novo da V4 (CDB ou Tesouro Selic), depois decidir a V1.
+- **01/12/2026 — V4 do canal (CDB ou Tesouro Selic) publicada: [normal](https://youtu.be/UkTZi0jeLqY) e [Short](https://youtube.com/shorts/0S5-nrmfx6k) (campanha `v4-cdb-ou-tesouro-selic`, leitura em 29/12); v0.47.1 no ar.** O gancho da pauta
+  ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a Selic, 0,10 ponto acima do CDI, paga a custódia
+  até **perto de R$ 20 mil**; o percentual do CDI pesa mais (CDB de 90% com R$ 50 mil perde R$ 524,31). A v0.47.1 pôs
+  isso nas páginas do Tesouro Direto e do CDB (IndexNow: `pnpm --filter web indexnow tesouro-direto cdb`). **Gravações
+  em produção (descontar nas leituras): 01/12 21:57–22:13 (sondas e testes), 22:46–22:48 (normal) e 23:02–23:03 (Short).**
+  Arquivos e metadados em `docs/roteiros/v4-cdb-ou-tesouro-selic.md`. V7 (rescisão) adiantada para 13/12.
 - **01/12/2026 — F92 no ar (v0.47.0, junto com a v0.46.3 do Tesouro Reserva):** rescisão com exemplo
   completo e motor corrigido (13º tributado em separado; avos pela regra dos 15 dias, aviso projetado em dias). Mudam os
   números da calculadora, do hub e de 3 posts. Suíte inteira verde (408 e2e). O spec do hub preenchia admissão em

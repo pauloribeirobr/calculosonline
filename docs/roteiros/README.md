@@ -9,7 +9,7 @@ e 6 Shorts com esta estrutura. Tudo o que vale lá vale aqui, salvo o que está 
 | V1 | Tesouro Reserva: quanto rende e quando o IOF morde | `/calculadora/tesouro-reserva` | [completo](v1-tesouro-reserva.md) (25/11/2026) | ✅ publicado em 25/11: [normal](https://youtu.be/kSFT8qBrfqA) · [Short](https://youtube.com/shorts/MDrxj1Vdkaw) |
 | V2 | Por que a 2ª parcela do 13º vem menor | `/calculadora/decimo-terceiro` | [completo](v2-segunda-parcela-13.md) (25/11/2026) | ✅ publicado em 27/11: [normal](https://youtu.be/3GV6z9MdQig) · [Short](https://youtube.com/shorts/mFvF4lDTv88) |
 | V3 | Férias e 13º juntos em dezembro: quanto cai na conta | `/calculadora/ferias-e-decimo-terceiro` | [completo](v3-ferias-e-13.md) (27/11/2026) | ✅ publicado em 01/12 (previsto para 29/11): [normal](https://youtu.be/7Zc5sA6v814) · [Short](https://youtube.com/shorts/WqudZ2u4ris) |
-| V4 | CDB ou Tesouro Selic: qual rende mais com R$ 10 mil e com R$ 50 mil | `/calculadora/tesouro-direto` + `/calculadora/cdb` | [completo](v4-cdb-ou-tesouro-selic.md) (01/12/2026) | aguardando a aprovação do texto. O gancho da pauta ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a virada fica perto de R$ 20 mil |
+| V4 | CDB ou Tesouro Selic: qual rende mais com R$ 10 mil e com R$ 50 mil | `/calculadora/tesouro-direto` + `/calculadora/cdb` | [completo](v4-cdb-ou-tesouro-selic.md) (01/12/2026) | ✅ publicado em 01/12: [normal](https://youtu.be/UkTZi0jeLqY) · [Short](https://youtube.com/shorts/0S5-nrmfx6k). O gancho da pauta ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a virada fica perto de R$ 20 mil |
 
 ## Formato (o do Recibo Fácil, não mais o de slides)
 
@@ -101,6 +101,14 @@ com o normal no campo "Vídeo relacionado" do Studio (link em Short não é clic
 comentário fixado. **Leitura em 28 dias:** visualizações no Studio e sessões da campanha no GA4
 (`Campanha da sessão` = `vN-…`), na origem `youtube` do boletim (`dados/semana.mjs`).
 
+**Post associado (regra de 01/12/2026, F93):** todo vídeo tem um post no site, um que já responde à mesma pergunta ou
+um novo; o roteiro nomeia o post no cabeçalho. Publicado o vídeo, ele entra no registro `apps/web/src/lib/videos.ts`
+(título publicado, descrição, data, duração do arquivo final) e no post com `<VideoYouTube id="…" />`, que publica o
+`VideoObject` e só carrega o player no clique. Mapa até a V4: V1 → sem post (decidir: post novo ou a página do Tesouro
+Reserva); V2 → `decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe` ✅; V3 → `salario-depois-das-ferias-por-que-vem-menor` ✅;
+V4 → post novo "CDB ou Tesouro Selic" (a escrever); V7 → `rescisao-por-acordo-mutuo-quanto-voce-recebe` ou
+`direitos-trabalhistas-na-demissao-guia-completo`.
+
 **Entrega ao Paulo (regra de 01/12/2026):** quando o vídeo fica pronto, **todas** as informações de publicação vão
 coladas na resposta do chat, prontas para copiar: arquivos, título, descrição completa (com capítulos e link),
 tags, categoria/público/IA, início da tela final, comentário fixado e vídeo relacionado, do normal e do Short.
@@ -134,8 +142,11 @@ a cada 3 dias, até um por semana"*. Calendário da pauta aprovada, a cada 2 dia
 
 | V1 | V2 | V3 | V4 | V5 | V6 | V7 | V8 | V9 | V10 |
 |---|---|---|---|---|---|---|---|---|---|
-| 25/11 ✅ | 27/11 ✅ | 29/11 → 01/12 ✅ | 01/12 | 03/12 | 05/12 | 07/12 | 09/12 | 11/12 | 13/12 |
+| 25/11 ✅ | 27/11 ✅ | 29/11 → 01/12 ✅ | 01/12 ✅ | 03/12 | 05/12 | 07/12 | 09/12 | 11/12 | 13/12 |
 
+- **V7 (rescisão) adiantada para 13/12, no lugar da V10** (Paulo, 01/12/2026: *"Fechado"*): a F92 deu o roteiro (hub com
+  os quatro motivos: R$ 19.977,38 / 13.764,04 / 8.823,21 / 6.751,40) e três semanas no ar antes do pico de janeiro. Bom
+  vídeo para testar o Short com link no comentário fixado (`utm_medium=short`, proposta 2 do Raio-X de 01/12).
 - **A V10 (IRPF 2027) sai cedo demais em 13/12** (a declaração começa em março): proposta de trocá-la por outro tema e
   levar o IRPF para fevereiro, já no ritmo semanal. **A pauta V11+** (para o ritmo de 3 dias, a partir de ~16/12) precisa
   estar pronta até ~10/12.

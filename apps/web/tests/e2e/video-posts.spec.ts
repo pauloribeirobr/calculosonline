@@ -1,0 +1,57 @@
+import { test, expect } from '@playwright/test'
+import { VIDEOS } from '../../src/lib/videos'
+
+// Trava o F93: vídeo do canal incorporado no post associado.
+//
+// Regra do canal (Paulo, 01/12/2026): todo vídeo tem um post. O post publica o `VideoObject` (miniatura de vídeo no
+// Google e aba Vídeos) e mostra só a capa; o player do YouTube, que baixa ~1 MB de script, entra no clique.
+
+const POSTS = [
+  { post: 'decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe', video: '3GV6z9MdQig' },
+  { post: 'salario-depois-das-ferias-por-que-vem-menor', video: '7Zc5sA6v814' },
+]
+
+for (const { post, video } of POSTS) {
+  test.describe(`F93 — vídeo no post ${post}`, () => {
+    test('publica VideoObject com os dados de src/lib/videos.ts', async ({ page }) => {
+      await page.goto(`/blog/${post}`)
+      const blocos = await page.locator('script[type="application/ld+json"]').allTextContents()
+      const obj = blocos.map((b) => JSON.parse(b)).find((d) => d['@type'] === 'VideoObject')
+      expect(obj, 'sem VideoObject').toBeTruthy()
+      expect(obj.name).toBe(VIDEOS[video].titulo)
+      expect(obj.uploadDate).toBe(VIDEOS[video].publicado)
+      expect(obj.embedUrl).toBe(`https://www.youtube.com/embed/${video}`)
+      expect(obj.thumbnailUrl[0]).toContain(video)
+      expect(obj.duration).toMatch(/^PT(\d+M)?\d+S$/)
+      expect(obj.description.length).toBeGreaterThan(40)
+    })
+
+    test('o player só carrega depois do clique na capa', async ({ page }) => {
+      const pedidosPlayer: string[] = []
+      page.on('request', (r) => {
+        if (/youtube(-nocookie)?\.com\/(embed|s\/player|iframe_api)/.test(r.url())) pedidosPlayer.push(r.url())
+      })
+      // Sem rede externa no teste: o que importa é se o pedido foi feito, não a resposta.
+      await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, (r) => r.abort())
+
+      await page.goto(`/blog/${post}`)
+      const capa = page.getByRole('button', { name: `Assistir ao vídeo: ${VIDEOS[video].titulo}` })
+      await capa.scrollIntoViewIfNeeded()
+      await expect(capa).toBeVisible()
+      await expect(page.locator('iframe[src*="youtube"]')).toHaveCount(0)
+      expect(pedidosPlayer, 'o player carregou antes do clique').toHaveLength(0)
+
+      await capa.click()
+      const iframe = page.locator('iframe[src*="youtube-nocookie.com/embed/"]')
+      await expect(iframe).toHaveCount(1)
+      await expect(iframe).toHaveAttribute('src', new RegExp(`/embed/${video}\\?`))
+    })
+
+    test('a legenda leva ao vídeo no YouTube', async ({ page }) => {
+      await page.goto(`/blog/${post}`)
+      await expect(
+        page.locator('figure').locator(`a[href="https://www.youtube.com/watch?v=${video}"]`),
+      ).toHaveCount(1)
+    })
+  })
+}

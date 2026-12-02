@@ -45,7 +45,7 @@ QUEBRA_ANTES = {'e', 'que', 'mas', 'ou', 'no', 'na', 'do', 'da', 'com', 'sem', '
 
 
 # A voz escreve a pronúncia; a legenda mostra a grafia (Calculos Online, 25/11/2026: "í ó éfe" na voz, "IOF" na tela).
-GRAFIA = {'í ó éfe': 'IOF', 'í êne ésse ésse': 'INSS', 'í ene ésse ésse': 'INSS', 'cê dê bê': 'CDB', 'cê dê í': 'CDI', 'bê três': 'B3'}
+GRAFIA = {'í ó éfe': 'IOF', 'í êne ésse ésse': 'INSS', 'í ene ésse ésse': 'INSS', 'Cê dê bê': 'CDB', 'cê dê bê': 'CDB', 'cê dê í': 'CDI', 'bê três': 'B3'}
 
 
 def limpar(t):

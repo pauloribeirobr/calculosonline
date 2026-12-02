@@ -1,0 +1,89 @@
+{
+ "nome": "v4-short",
+ "sobreposicoes": "sobreposicoes",
+ "voz_antes": true,
+ "guia_cabecalho": "# Short da V4 — linha do tempo de `v4-short-tela-montada.mp4`\n\nTela gravada em **produção** num celular emulado de 360 × 640 com escala 3 (1080 × 1920), seguindo `docs/roteiros/v4-cdb-ou-tesouro-selic.md` §2 (texto aprovado em 01/12/2026). Voz antes da tela (`voz/v4-short.json`); o fecho é o `10-cta` do Short da V1.\n\n- **{TOTAL}**, 30 fps, sem abertura e sem tela final. Gancho, rótulos e cartão final na imagem.\n- GA4, Clarity, AdSense e Vercel Analytics bloqueados; nada salvo.\n",
+ "guia_rodape": "## Saídas\n\n`v4-short-final-voz.mp4` (voz, trilha e legenda queimada) sai do `short-voz.py`.",
+ "blocos": [
+  {
+   "id": "gancho",
+   "origem": "bruta",
+   "de": "01-gancho",
+   "ate": "02-dez",
+   "duracao": 4.6,
+   "tela": "O formulário do Tesouro no celular · texto `CDB OU TESOURO SELIC?`",
+   "fala": "Cê dê bê ou Tesouro Selic? Depende de quanto você vai aplicar.",
+   "rotulos": [
+    [
+     "gancho.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "dez",
+   "origem": "bruta",
+   "de": "02-dez",
+   "ate": "03-cinquenta",
+   "duracao": 4.4,
+   "tela": "R$ 10.000, 12 meses, Calcular; custódia isenta e Montante Líquido destacados",
+   "fala": "Com dez mil reais, o Tesouro Selic leva: não paga custódia.",
+   "rotulos": [
+    [
+     "rotulo-dez.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "cinquenta",
+   "origem": "bruta",
+   "de": "03-cinquenta",
+   "ate": "04-percentual",
+   "duracao": 6.1,
+   "tela": "R$ 50.000, Calcular; a custódia, depois o Montante Líquido com o rótulo do CDB",
+   "fala": "Com cinquenta mil, entra a custódia, e o cê dê bê de cem por cento do cê dê í passa na frente.",
+   "rotulos": [
+    [
+     "rotulo-cinquenta.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "percentual",
+   "origem": "bruta",
+   "de": "04-percentual",
+   "ate": "05-fecho",
+   "duracao": 4.0,
+   "tela": "CDB, R$ 50.000 a 90% do CDI; Montante Líquido com o rótulo do Tesouro",
+   "fala": "Mas um cê dê bê de noventa por cento perde nos dois casos.",
+   "rotulos": [
+    [
+     "rotulo-percentual.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "fecho",
+   "origem": "bruta",
+   "de": "05-fecho",
+   "ate": "fim",
+   "duracao": 1.8,
+   "tela": "O resultado",
+   "fala": "Simule com o seu valor."
+  },
+  {
+   "id": "cta",
+   "origem": "cta",
+   "duracao": 4.7,
+   "tela": "Cartão final: logo, calculosonline.com.br, /calculadora/tesouro-direto e \"Link fixado nos comentários\"",
+   "fala": "Cálculos Online ponto com ponto bê-érre. Link fixado nos comentários."
+  }
+ ]
+}

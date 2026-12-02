@@ -1,4 +1,5 @@
 import type { MDXComponents } from 'mdx/types'
+import { VideoYouTube } from '@/components/video/VideoYouTube'
 
 /**
  * Componentes globais disponíveis em todos os arquivos MDX.
@@ -56,6 +57,8 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {children}
       </blockquote>
     ),
+    // Vídeo do canal dentro do post (F93): `<VideoYouTube id="…" />`, dados em `src/lib/videos.ts`.
+    VideoYouTube,
     ...components,
   }
 }

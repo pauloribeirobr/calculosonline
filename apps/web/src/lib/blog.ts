@@ -82,7 +82,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'A 2ª parcela vence num domingo em 2026, o que antecipa o pagamento para 18 de dezembro. Veja as datas, a tabela de quanto sobra por faixa de salário e por que a segunda parcela vem bem menor que a primeira.',
     dataPublicacao: '2026-08-30',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: [
       'décimo terceiro 2026',
       '13º salário 2026',
@@ -216,7 +216,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'O contracheque depois das férias vem menor porque parte dele já foi paga adiantada — e somando os dois pagamentos você recebe mais que num mês normal. Veja quanto cai em cada um, por dias de férias e por salário.',
     dataPublicacao: '2026-09-22',
-    dataAtualizacao: '2026-09-22',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: [
       'salário depois das férias',
       'salário do mês das férias',

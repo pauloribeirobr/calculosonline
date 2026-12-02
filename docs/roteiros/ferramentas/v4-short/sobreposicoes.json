@@ -1,0 +1,11 @@
+{
+ "gancho": "CDB OU|TESOURO SELIC?",
+ "rotulos": {
+  "dez": "R$ 10 MIL",
+  "cinquenta": "R$ 50 MIL",
+  "percentual": "% DO CDI"
+ },
+ "cta": {
+  "pagina": "/calculadora/tesouro-direto"
+ }
+}
