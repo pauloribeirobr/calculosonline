@@ -36,8 +36,12 @@ export const HUB_TRABALHISTA = {
   categoria: 'trabalhista' as CategoriaCalc,
   fonteJuridica:
     'CLT arts. 129–153 e 477–487 | Lei 4.090/1962 | Lei 4.749/1965 | Lei 8.036/1990 | Lei 12.506/2011',
-  /** Mesma data das tabelas trabalhistas do registry — o hub não tem tabela própria. */
-  dataAtualizacao: '2026-01-01',
+  /**
+   * Data da última revisão do conteúdo ou do cálculo do hub. Era a das tabelas
+   * de 2026 (01/01) até a F92, que mudou a rescisão por dentro e todos os
+   * números do texto.
+   */
+  dataAtualizacao: '2026-12-01',
   palavrasChave: [
     'calculadora trabalhista completa',
     'cálculo trabalhista completo',

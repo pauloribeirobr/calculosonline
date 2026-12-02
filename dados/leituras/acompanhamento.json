@@ -77,6 +77,13 @@
       "base": "0 (publicada em 01/12)",
       "leitura": "2026-12-29",
       "status": "em andamento; 01/12 (dia da publicação): normal 1, Short 264"
+    },
+    {
+      "entrega": "F92 — rescisão com exemplo completo e motor corrigido (v0.47.0; Raio-X de 01/12, proposta 1)",
+      "medir": "Impressões, posição e cliques no GSC de /calculadora/rescisao-trabalhista e das consultas \"cálculo de rescisão\", \"calculo rescisão\", \"calculadora trabalhista\"; sessões com cálculo da rescisão no GA4",
+      "base": "GSC 22–28/11: página 425 impressões @ 38,6, 2 cliques; \"cálculo de rescisão\" 18 @ 76,6; \"calculo rescisão\" 9 @ 64,9; \"calculadora trabalhista\" 21 @ 49,4. GA4 24–30/11: 9 sessões na página, 6 com cálculo",
+      "leitura": "2026-12-29",
+      "status": "pronto no working tree em 01/12; falta o deploy e o IndexNow (rescisão, hub e os 3 posts)"
     }
   ]
 }

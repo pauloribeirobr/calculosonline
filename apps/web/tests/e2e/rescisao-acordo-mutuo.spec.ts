@@ -37,11 +37,11 @@ test.describe('rescisão por acordo mútuo — as duas leituras do aviso prévio
   test('a linha alternativa não entra na soma do total praticado', async ({ page }) => {
     const detalhamento = await calcular(page, '01/01/2023')
 
-    // R$ 6.553,74 é o líquido pela leitura praticada; R$ 7.003,74 é o da
+    // R$ 6.336,49 é o líquido pela leitura praticada; R$ 6.786,49 é o da
     // alternativa — os dois aparecem, mas o resultado principal é o primeiro.
     const resultado = page.getByRole('region', { name: 'Resultado do cálculo' })
-    await expect(resultado).toContainText('R$ 6.555,28')
-    await expect(detalhamento).toContainText('R$ 7.005,28')
+    await expect(resultado).toContainText('R$ 6.336,49')
+    await expect(detalhamento).toContainText('R$ 6.786,49')
   })
 
   test('até 1 ano de casa as duas leituras coincidem e a alternativa some', async ({ page }) => {

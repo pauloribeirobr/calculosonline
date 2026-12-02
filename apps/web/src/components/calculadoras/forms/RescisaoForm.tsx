@@ -96,7 +96,7 @@ export function RescisaoForm({ onResult, onError, isLoading, sharedData, autoSub
           type: 'stepper',
           min: 0,
           max: 2,
-          hint: '0, 1 ou 2 períodos completos não gozados',
+          hint: 'Períodos completos não gozados. O que fecha no dia da saída (ou até 14 dias antes) já entra sozinho',
           quickAdd: QUICK_ADD_CONTADOR_CURTO,
         },
         numeroDependentesIRRF: {

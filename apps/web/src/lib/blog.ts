@@ -110,7 +110,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'Sair por acordo rende mais que pedir demissão e bem menos que ser mandado embora. Veja a comparação lado a lado, quanto some do FGTS e a divergência do aviso prévio que pode valer R$ 1.500.',
     dataPublicacao: '2026-09-08',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: [
       'rescisão por acordo mútuo',
       'cálculo rescisão comum acordo',
@@ -134,7 +134,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'A empresa tem 10 dias corridos para pagar — e uma multa de um salário inteiro se atrasar. Veja o que entra no acerto em cada tipo de saída, com os valores calculados, e o que conferir antes de dar quitação.',
     dataPublicacao: '2026-09-08',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: [
       'acerto trabalhista',
       'verbas rescisórias',
@@ -189,9 +189,9 @@ export const blogRegistry: PostBlog[] = [
     descricao:
       'Todos os direitos de quem sai da empresa em um lugar só: rescisão, 13º, férias e FGTS, o que muda em cada tipo de saída e por que somar os quatro valores dá um número que não existe.',
     resumo:
-      'Rescisão, 13º, férias e FGTS não são quatro contas independentes — a rescisão já embute três delas. Somar os quatro dá R$ 36.681 onde a pessoa recebe R$ 15.558. Veja o que realmente entra e o que é dupla contagem.',
+      'Rescisão, 13º, férias e FGTS não são quatro contas independentes — a rescisão já embute três delas. Somar os quatro dá R$ 41.129 onde a pessoa recebe R$ 19.977. Veja o que realmente entra e o que é dupla contagem.',
     dataPublicacao: '2026-09-08',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: [
       'direitos trabalhistas na demissão',
       'calculadora trabalhista',

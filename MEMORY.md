@@ -16,6 +16,13 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **01/12/2026 — F92 pronta no working tree (v0.47.0, em cima da v0.46.3 commitada em `0799daa`):** rescisão com exemplo
+  completo e motor corrigido (13º tributado em separado; avos pela regra dos 15 dias, aviso projetado em dias). Mudam os
+  números da calculadora, do hub e de 3 posts. Testes para o Paulo rodar: `pnpm --filter @calculosonline/core test` e
+  `pnpm --filter web exec playwright test tests/e2e/rescisao-exemplo-completo.spec.ts tests/e2e/rescisao-aposentadoria.spec.ts tests/e2e/rescisao-acordo-mutuo.spec.ts tests/e2e/trabalhista-completa.spec.ts tests/e2e/blog-cluster-trabalhista.spec.ts tests/e2e/seo-metadata.spec.ts`.
+  Depois do deploy: `pnpm --filter web indexnow rescisao-trabalhista tesouro-reserva /calculadora-trabalhista-completa /blog/rescisao-por-acordo-mutuo-quanto-voce-recebe /blog/acerto-trabalhista-o-que-entra-e-quando-recebo /blog/direitos-trabalhistas-na-demissao-guia-completo`.
+  Leitura em 29/12. Inclui o período aquisitivo que fecha na saída (pago em todos os motivos) e o saldo no mês da admissão.
+
 - **01/12/2026 — Raio-X de 24–30/11 (1 dia depois do anterior):** segunda, 30/11, foi o **maior dia do site, 71 sessões**
   (recorde anterior 42). Semana: 164 de gente (120), 88 com cálculo. **Tesouro Reserva sustentado no Google: 146/267/242
   impressões/dia, posição ~6,2, 8 cliques em 4 dias**: falta o deploy da v0.46.3 (e corrigir o H1 "Simulador … Gratuita").
@@ -1388,6 +1395,44 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-01 — F92: o exemplo da rescisão expôs o motor somando saldo e 13º, e a projeção do aviso em meses
+
+Pedido do Paulo: "faça a proposta 1" do Raio-X de 01/12 (exemplo completo na rescisão, no molde do calculoexato, 1º em
+"calculadora rescisão trabalhista"). **Ao montar o exemplo, o motor não fechava com a lei**, e o Paulo escolheu corrigir
+antes ("Corrigir os 2 e o exemplo"):
+
+1. **INSS e IRRF sobre saldo + 13º somados.** A lei separa: Decreto 3.048/1999, art. 214, §7º ("aplicação, em separado, da
+   tabela") e Lei 8.134/1990, art. 16, III ("exclusivamente na fonte e separadamente dos demais rendimentos"), conferidos no
+   Planalto (`curl -4 --http1.1 -A 'Mozilla/5.0'`; sem `-4 --http1.1` o Planalto deu reset). A calculadora de 13º já
+   separava; a rescisão não. Efeito: R$ 5.000, 01/03/2023 → 30/06/2026: R$ 968,18 + R$ 1.116,69 → R$ 740,11 + R$ 0. Em
+   R$ 3.000, R$ 84,72 de INSS a menos.
+2. **Avos.** Aviso indenizado somava `Math.ceil(dias/30)` meses (39 dias = 2) e o 13º contava o mês da rescisão inteiro,
+   sempre desde janeiro. Agora: projeção em dias (CLT art. 487, §1º), 13º com 15+ dias no mês (Lei 4.090/1962, art. 1º, §2º)
+   desde janeiro ou da admissão no mesmo ano, férias com fração acima de 14 dias (CLT art. 146, parágrafo único). No caso de
+   R$ 3.000 o 13º caía de 8/12 para 7/12 (R$ 250).
+
+**Armadilha achada no caminho:** saída no aniversário do contrato (30/09/2021 → 30/09/2026) abre um período com 1 dia (0/12),
+e o período que fechou sumiria no pedido de demissão (R$ 8.623,96 → R$ 4.823,21 no hub). O motor antigo pagava 12/12 por
+acidente no pedido, e **nunca** na dispensa (o aviso empurrava o fim do contrato para o período novo). **Decisão do Paulo
+(01/12): pagar o período fechado nos dois casos.** Regra (`periodoRecemFechado`): saída real no último dia de um período ou
+nos 14 dias seguintes → férias inteiras + 1/3 desse período, em qualquer motivo (inclusive justa causa, CLT art. 146,
+caput), numa linha própria ("Férias do Período Completo + 1/3", campo `feriasPeriodoFechado`); as proporcionais passam a ser
+só as do período novo. Fora da janela, nada automático: o período pode ter sido gozado, e quem não gozou informa em férias
+vencidas (hint do campo atualizado nos dois formulários). Hub: dispensa R$ 15.977,38 → R$ 19.977,38, acordo R$ 9.764,04 →
+R$ 13.764,04, justa causa R$ 2.751,40 → R$ 6.751,40; pedido segue R$ 8.823,21.
+
+**Página:** H2 "Exemplo completo: rescisão de quem ganha R$ 3.000" (01/03/2023 → 30/06/2026, FGTS R$ 9.600): aviso 39 dias
+R$ 3.900, 13º 7/12 R$ 1.750, férias 5/12 R$ 1.666,67, multa R$ 3.840, bruto R$ 14.156,67, INSS R$ 248,60 + R$ 133,19, IRRF 0,
+**líquido R$ 13.774,88**; a empresa paga R$ 9.934,88 e o saque do FGTS é R$ 13.440 (multa vai para a conta vinculada, Lei
+8.036, art. 18, §1º). FAQ do IRRF dizia que férias indenizadas pagam IR (são isentas, Súmula 386 do STJ). Hub e 3 posts
+regerados; a frase "em 2025 levava de R$ 34 a R$ 89 de IRRF" (acerto) e "sem o redutor, mais que o dobro" (acordo) saíram:
+eram artefato da base somada. Os exemplos da Ana e do Bruno (post do acordo) e a descrição do post de direitos já estavam
+defasados antes da F92. `faq.ts` tirava negrito mas não link: 7 páginas publicavam `[texto](url)` no `FAQPage`.
+
+**Saldo no mês da admissão** (pedido do Paulo, na mesma entrega): admitido e demitido no mesmo mês recebia o mês inteiro
+(15/01 → 31/01 dava 31 dias), porque o saldo usava o dia da rescisão sem olhar a admissão. Agora conta da admissão (17 dias,
+R$ 1.645,16 em R$ 3.000; a divisão segue pelos dias do mês, como o motor sempre fez).
 
 ### 2026-12-01 — Raio-X de 24 a 30/11: segunda foi o maior dia do site, e o Tesouro Reserva se sustenta no Google
 

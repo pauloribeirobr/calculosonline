@@ -8,11 +8,12 @@ import { test, expect, type Page } from '@playwright/test'
 // próprio trabalhador (→ sem multa).
 //
 // Com R$ 3.000 de salário, 9.000 de FGTS e 3 anos de casa, a diferença entre
-// as duas leituras é de **R$ 8.621,66** no líquido — todos os valores abaixo
-// saíram de execuções do core (disciplina do F47/F49).
+// as duas leituras é de **R$ 8.064,58** no líquido — todos os valores abaixo
+// saíram de execuções do core (disciplina do F47/F49). Refeitos na F92
+// (13º e INSS em contas separadas; avos pela regra dos 15 dias).
 
-const LIQUIDO_A_PEDIDO = 'R$ 2.694,45'
-const LIQUIDO_DISPENSA = 'R$ 11.316,11'
+const LIQUIDO_A_PEDIDO = 'R$ 3.036,49'
+const LIQUIDO_DISPENSA = 'R$ 11.101,07'
 
 async function calcular(page: Page, motivo: string) {
   await page.goto('/calculadora/rescisao-trabalhista')

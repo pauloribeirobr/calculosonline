@@ -13,15 +13,19 @@ import { calculatorRegistry } from '../../src/lib/calculators'
 const HUB = HUB_TRABALHISTA.path
 
 /**
- * Preenchimento canônico: salário R$ 3.000, contrato de 01/09/2021 a
+ * Preenchimento canônico: salário R$ 3.000, contrato de 30/09/2021 a
  * 30/09/2026 (60 meses, 5 anos completos), sem justa causa, saldo de FGTS
- * igual ao estimado do contrato. É o mesmo caso das tabelas do MDX, então os
- * números da página e os do texto têm de bater.
+ * igual ao estimado do contrato. É o mesmo caso das tabelas do MDX e do post
+ * de direitos na demissão, então os números da página e os do texto têm de
+ * bater. A data importa desde o F92: a saída cai no aniversário do contrato,
+ * então o período aquisitivo que fecha ali entra inteiro (R$ 4.000). Com
+ * admissão em 01/09/2021 esse período teria fechado 30 dias antes e a
+ * rescisão daria R$ 15.977,38.
  */
 async function preencher(page: import('@playwright/test').Page) {
   await page.goto(HUB)
   await page.getByLabel('Salário Bruto').fill('300000')
-  await page.getByLabel('Data de Admissão').fill('01/09/2021')
+  await page.getByLabel('Data de Admissão').fill('30/09/2021')
   await page.getByLabel('Data de Saída').fill('30/09/2026')
   await page.getByLabel('Motivo da Saída').selectOption('sem_justa_causa')
   await page.getByLabel('Saldo do FGTS').fill('1440000')
@@ -59,7 +63,7 @@ test.describe('hub trabalhista — o fluxo único', () => {
     // Os quatro valores saíram de `calcularPanoramaTrabalhista`, não de conta à
     // mão — mesma disciplina do F47. Se uma regra de INSS, IRRF, aviso prévio
     // ou 13º mudar, este teste quebra antes de a página passar a mentir.
-    await expect(bloco(page, 'Rescisão')).toContainText('R$ 15.777,66')
+    await expect(bloco(page, 'Rescisão')).toContainText('R$ 19.977,38')
     await expect(bloco(page, '13º salário')).toContainText('R$ 2.751,40')
     await expect(bloco(page, 'Férias')).toContainText('R$ 4.000,00')
     await expect(bloco(page, 'FGTS')).toContainText('R$ 14.400,00')
@@ -85,14 +89,14 @@ test.describe('hub trabalhista — o fluxo único', () => {
   test('a página não oferece um "total geral" somando os blocos', async ({ page }) => {
     await preencher(page)
 
-    // R$ 36.929,06 é a soma ingênua dos quatro blocos — mais que o dobro do
+    // R$ 41.128,78 é a soma ingênua dos quatro blocos — mais que o dobro do
     // que a pessoa realmente recebe. Ele só pode aparecer no texto editorial,
     // como contraexemplo, nunca como um resultado do cálculo.
     const resultado = page.getByRole('heading', { name: 'Seu panorama trabalhista' })
     await expect(resultado).toBeVisible()
 
     const secaoDeResultado = page.locator('section[aria-label="Calculadora trabalhista completa"]')
-    await expect(secaoDeResultado).not.toContainText('R$ 36.929,06')
+    await expect(secaoDeResultado).not.toContainText('R$ 41.128,78')
     await expect(secaoDeResultado).not.toContainText(/Total geral/i)
   })
 
@@ -211,11 +215,11 @@ test.describe('hub trabalhista — os números do texto vêm do motor (trava do 
     // Todos gerados rodando o próprio core, não escritos à mão. O primeiro é o
     // contraexemplo da soma indevida, e é o número que dá o tamanho do erro.
     for (const valor of [
-      'R$ 36.929,06', // soma ingênua dos quatro blocos
-      'R$ 15.777,66', // rescisão real no mesmo caso
-      'R$ 9.451,35', // acordo mútuo
-      'R$ 8.623,96', // pedido de demissão
-      'R$ 2.751,40', // justa causa (só o 13º proporcional)
+      'R$ 41.128,78', // soma ingênua dos quatro blocos
+      'R$ 19.977,38', // rescisão real no mesmo caso
+      'R$ 13.764,04', // acordo mútuo
+      'R$ 8.823,21', // pedido de demissão
+      'R$ 6.751,40', // justa causa: saldo + férias do período que fechou no aniversário (F92)
       'R$ 7.780,80', // FGTS de 60 meses no salário mínimo
     ]) {
       await expect(artigo, `${valor} sumiu do conteúdo`).toContainText(valor)
