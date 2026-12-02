@@ -1,0 +1,14 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v4/voz",
+ "nota": "Texto do roteiro v4-cdb-ou-tesouro-selic.md, aprovado pelo Paulo em 01/12/2026. Pronúncia: Cálculos com acento; CDB, CDI e B3 escritos como se falam (como na V1); FGC por extenso. Voz só com o ok do crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Cê dê bê ou Tesouro Selic? Os dois rendem quase a mesma coisa. Quem decide é quanto você vai aplicar e o percentual do cê dê í. Vamos fazer a conta."},
+  {"id": "02-tesouro-10", "texto": "Aqui no Cálculos Online, primeiro o Tesouro Selic: dez mil reais, doze meses. Até dez mil reais, não tem taxa de custódia. Sai só o imposto de renda, e este é o valor líquido."},
+  {"id": "03-cdb-10", "texto": "Agora um cê dê bê de cem por cento do cê dê í, com o mesmo valor e o mesmo prazo. O imposto é o mesmo. E o Tesouro Selic sai um pouco na frente, porque a Selic fica um pouco acima do cê dê í."},
+  {"id": "04-cinquenta", "texto": "Com cinquenta mil reais, a conta vira. No Tesouro Selic, a bê três cobra a taxa de custódia sobre o que passa de dez mil. E aí o cê dê bê de cem por cento passa na frente."},
+  {"id": "05-virada", "texto": "A virada fica perto de vinte mil reais. Abaixo disso, o Tesouro Selic leva. Acima, o cê dê bê de cem por cento do cê dê í."},
+  {"id": "06-percentual", "texto": "Mas o que pesa mais é o percentual. Um cê dê bê de noventa por cento do cê dê í perde para o Tesouro Selic, mesmo com cinquenta mil. Por isso, compare sempre o percentual."},
+  {"id": "07-garantia", "texto": "E tem a garantia. O Tesouro Selic é garantido pelo Tesouro Nacional. O cê dê bê, pelo Fundo Garantidor de Créditos, até um limite por banco. Para a reserva de emergência, só com liquidez diária."},
+  {"id": "08-fechamento", "texto": "Então, antes de escolher, simule os dois com o seu valor e o seu prazo. É grátis, sem cadastro. Os links estão na descrição."}
+ ]
+}

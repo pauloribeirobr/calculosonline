@@ -580,7 +580,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'investimentos',
     icone: 'cdb',
     fonteJuridica: 'Lei 11.033/2004 | Decreto 6.306/2007',
-    dataAtualizacao: '2026-11-27',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: ['calcular CDB', 'rendimento CDB', 'CDB CDI', 'CDB prefixado'],
     sinonimos: [
       'simulador de CDB',
@@ -625,7 +625,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'investimentos',
     icone: 'tesouroDireto',
     fonteJuridica: 'Lei 11.033/2004 | Resolução B3 — taxa de custódia',
-    dataAtualizacao: '2026-11-27',
+    dataAtualizacao: '2026-12-01',
     palavrasChave: ['tesouro direto', 'tesouro selic', 'tesouro prefixado', 'tesouro IPCA'],
     sinonimos: [
       'simulador de tesouro direto',
