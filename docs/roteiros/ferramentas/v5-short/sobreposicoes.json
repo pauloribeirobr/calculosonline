@@ -1,0 +1,11 @@
+{
+ "gancho": "R$ 10 MIL|NA POUPANÇA",
+ "rotulos": {
+  "poupanca": "POUPANÇA",
+  "tesouro": "TESOURO SELIC",
+  "cdb": "CDB 70%"
+ },
+ "cta": {
+  "pagina": "/calculadora/poupanca"
+ }
+}

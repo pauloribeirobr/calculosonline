@@ -1,9 +1,9 @@
 # Roteiro de gravação — V5 R$ 10 mil parados na poupança
 
 **Páginas:** https://calculosonline.com.br/calculadora/poupanca, `/calculadora/tesouro-direto` e `/calculadora/cdb`
-**Post associado (regra F93):** `quanto-rende-10-mil-na-poupanca` (F95, escrito em 02/12); o vídeo entra nele depois de publicado
+**Post associado (regra F93):** `quanto-rende-10-mil-na-poupanca` (F95, escrito em 02/12); vídeo no post na v0.49.2
 **Feature:** F91, pauta aprovada em 25/11/2026. Marcada para 03/12.
-**Escrito em:** 02/12/2026, no molde da V4 | **Status:** ✅ texto aprovado em 02/12/2026; v0.49.0 no ar e voz gerada em 03/12; falta o Paulo ouvir a voz
+**Escrito em:** 02/12/2026, no molde da V4 | **Status:** ✅ texto aprovado em 02/12/2026; publicado em 03/12: [normal](https://youtu.be/Ec3WmirIR6o) · [Short](https://youtube.com/shorts/a1b_4DFpsj0)
 
 Duas versões: **vídeo normal** (horizontal, ~1:30 + 10 s de tela final) e **Short** (vertical, ~30 s).
 O público é quem deixa o dinheiro na poupança e nunca fez a conta.
@@ -162,4 +162,13 @@ seco, sem rolar por esses trechos.
 - 03/12: v0.49.0 no ar. **Voz** (`voz/v5.json`, `voz/v5-short.json`): normal 1.139 caracteres, 8 falas, ~75 s; Short 5 falas,
   ~19 s, com o fecho `10-cta` da V1. Duas falas do Short (02 e 03) saíram na 1ª geração com o texto da coluna "Tela" (o
   script de extração pegou a coluna errada) e foram refeitas avulsas, +103 caracteres; ficaram mais lentas que as vizinhas.
-  Conferir o JSON contra o roteiro antes de gerar. **Falta o Paulo ouvir.**
+  Conferir o JSON contra o roteiro antes de gerar. Voz aprovada pelo Paulo (*"voz aprovada, no ar em prd, pode gravar"*).
+- 03/12, **gravação em produção** (v0.49.1, analytics bloqueados): sonda 13:04, normal 13:06–13:09 (2 tomadas), Short 14:24–14:25.
+  - **Normal:** `ferramentas/v5/` → `~/Vídeos/calculosonline/calculosonline-v5/v5-final-voz.mp4` (1920×1080, **1:31**, −15,6 LUFS).
+    Tela final a partir de **1:21**. A cena da garantia termina na linha "Quem garante" da página do Tesouro.
+  - **Short:** `ferramentas/v5-short/` → `~/Vídeos/calculosonline/calculosonline-v5-short/v5-short-final-voz.mp4` (1080×1920, **26,6 s**, 10 legendas).
+  - **Thumbnail:** `~/Vídeos/calculosonline/calculosonline-v5/v5-thumbnail.png`.
+  - **Capítulos:** 0:00 R$ 10 mil na poupança · 0:19 Tesouro Selic · 0:29 CDB de 100% e de 70% do CDI · 0:50 A data de
+    aniversário · 1:00 A garantia · 1:12 Simule com o seu valor.
+  - Quadros conferidos: valores iguais aos do roteiro, nenhum nome de banco. Links com UTM: 200 e `canonical` limpo.
+- 03/12, ~18h45: **publicados** [normal](https://youtu.be/Ec3WmirIR6o) e [Short](https://youtube.com/shorts/a1b_4DFpsj0); título, descrição e links conferidos na página pública. Vídeo no post na v0.49.2.

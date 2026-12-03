@@ -105,6 +105,13 @@
       "base": "GSC 18–24/11: poupança 18 @ 22; post: 0 (novo)",
       "leitura": "2026-12-30",
       "status": "no ar em 03/12 (post 200 e R$ 10.836,11 na página da poupança, conferidos); IndexNow a confirmar com o Paulo"
+    },
+    {
+      "entrega": "Canal: V5 (R$ 10 mil na poupança), publicada em 03/12; vídeo no post na v0.49.2",
+      "medir": "Visualizações e sessões da campanha v5-poupanca-10-mil; impressões do post com vídeo no GSC",
+      "base": "0 (publicada em 03/12, ~18h45)",
+      "leitura": "2026-12-31",
+      "status": "em andamento; v0.49.2 pronta no working tree em 03/12, falta o deploy e o IndexNow do post"
     }
   ]
 }

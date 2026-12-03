@@ -29,17 +29,17 @@ que não cabe em nenhum dos outros três.
   3. **V1 (Tesouro Reserva):** decidir entre post novo ou o vídeo na própria página da calculadora.
   4. **Canal:** V5 (R$ 10 mil parados na poupança) marcada para 03/12, **texto aprovado em 02/12** (`docs/roteiros/v5-poupanca-10-mil.md`). **F94
      (TR na poupança: R$ 10 mil em 12 meses, de R$ 10.616,78 para R$ 10.836,11) e F95 (post `quanto-rende-10-mil-na-poupanca`)
-     no ar em 03/12 (v0.49.0).** Gravar depois que o Paulo ouvir a voz; publicado o vídeo, pôr no post. IndexNow depois do deploy:
+     no ar em 03/12 (v0.49.0).** IndexNow depois do deploy:
      `pnpm --filter web indexnow poupanca tesouro-reserva cdb tesouro-direto juros-compostos /blog/quanto-rende-10-mil-na-poupanca`.
-     **03/12: v0.49.0 no ar (Paulo) e conferida; IPCA de 4,63% (out/2026) na v0.49.1, pronta no working tree; voz da V5 e do
-     Short gerada, falta o Paulo ouvir.** V6 em 05/12; **V7 (rescisão)
+     **03/12: v0.49.0 e v0.49.1 (IPCA de 4,63%) no ar; V5 publicada: [normal](https://youtu.be/Ec3WmirIR6o) e [Short](https://youtube.com/shorts/a1b_4DFpsj0)
+     (leitura em 31/12). Vídeo no post na v0.49.2, falta o deploy e o IndexNow (`/blog/quanto-rende-10-mil-na-poupanca`). Gravações em produção (descontar): 03/12 13:04–13:09 e 14:24–14:25.** V6 em 05/12; **V7 (rescisão)
      adiantada para 13/12** (post: acordo mútuo ou direitos na demissão; testar Short com link no comentário fixado,
      `utm_medium=short`); pauta V11+ pronta até ~10/12.
   5. **Raio-X de 01/12, ainda em aberto:** (2) Short com link no comentário fixado (vai na V7); (3) nada no 13º e
      férias + 13º até 18/12; manutenção: H1 do Tesouro Reserva ("Simulador … Gratuita"); ajustes do Raio-X (sem a cauda
      de conta; limiar perto da página 1 de 15 → 5); possibilidades: 301 das URLs antigas do domínio, artigo do Tesouro
      Reserva, `dateModified`, backlinks.
-  6. **Leituras:** Tesouro Reserva 14/12; V1 23/12; V2 25/12; F92, V3, V4 e v0.47.1 em 29/12.
+  6. **Leituras:** Tesouro Reserva 14/12; V1 23/12; V2 25/12; F92, V3, V4 e v0.47.1 em 29/12; F94/F95 30/12; V5 31/12.
 - **01/12/2026 — V4 do canal (CDB ou Tesouro Selic) publicada: [normal](https://youtu.be/UkTZi0jeLqY) e [Short](https://youtube.com/shorts/0S5-nrmfx6k) (campanha `v4-cdb-ou-tesouro-selic`, leitura em 29/12); v0.47.1 no ar.** O gancho da pauta
   ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a Selic, 0,10 ponto acima do CDI, paga a custódia
   até **perto de R$ 20 mil**; o percentual do CDI pesa mais (CDB de 90% com R$ 50 mil perde R$ 524,31). A v0.47.1 pôs
@@ -1430,7 +1430,7 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
 
 O roteiro da V5 expôs o motor da poupança com TR zero (R$ 10 mil em 12 meses: R$ 10.616,78, o certo é R$ 10.836,11) e a
 isenção citada na lei errada (Lei 11.033/2004; a certa é a 8.981/1995, art. 68, III). Paulo: *"sim, faça agora"*, e pediu o
-post com o vídeo depois. v0.49.0 no ar em 03/12; IPCA de 4,58% para 4,63% na v0.49.1 (*"ajuste a inflação e gere a voz"*).
+post com o vídeo depois. v0.49.0 e v0.49.1 no ar em 03/12; IPCA de 4,58% para 4,63% na v0.49.1 (*"ajuste a inflação e gere a voz"*).
 Na V1, já publicada, a tela mostra o valor antigo da poupança; a frase falada continua certa.
 
 ### 2026-12-01 — F92: o exemplo da rescisão expôs o motor somando saldo e 13º, e a projeção do aviso em meses
