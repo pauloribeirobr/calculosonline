@@ -1,0 +1,14 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v5/voz",
+ "nota": "Texto do roteiro v5-poupanca-10-mil.md, aprovado pelo Paulo em 02/12/2026. Pronúncia: Cálculos com acento; CDB e CDI escritos como se falam; FGC por extenso. Crédito autorizado em 03/12/2026.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Dez mil reais parados na poupança. Quanto você deixa de ganhar em um ano? Vamos fazer a conta."},
+  {"id": "02-poupanca", "texto": "Aqui no Cálculos Online, dez mil reais, doze meses, sem nenhum depósito novo. A poupança não paga imposto de renda. Então, este é o valor que fica com você."},
+  {"id": "03-tesouro", "texto": "Agora, o mesmo dinheiro no Tesouro Selic, pelo mesmo tempo. Aqui tem imposto de renda. E mesmo depois do imposto, sobra mais do que na poupança."},
+  {"id": "04-cdb-100", "texto": "Num cê dê bê de cem por cento do cê dê í, o resultado fica bem perto do Tesouro Selic. E também passa na frente da poupança."},
+  {"id": "05-cdb-70", "texto": "Mas cuidado: nem todo cê dê bê ganha. Com os juros de hoje, um cê dê bê de setenta por cento do cê dê í rende menos que a poupança, porque paga imposto. Confira sempre o percentual."},
+  {"id": "06-aniversario", "texto": "E tem mais um detalhe. A poupança rende uma vez por mês, na data de aniversário. Quem saca um dia antes perde o rendimento daquele mês."},
+  {"id": "07-garantia", "texto": "E a segurança? O cê dê bê e a poupança têm a mesma proteção, do Fundo Garantidor de Créditos, até um limite por pessoa em cada banco. O Tesouro Selic é garantido pelo Tesouro Nacional."},
+  {"id": "08-fechamento", "texto": "Antes de deixar parado, simule com o seu valor e o seu prazo. É grátis, sem cadastro. Os links estão na descrição."}
+ ]
+}
