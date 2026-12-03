@@ -31,9 +31,13 @@ export const REFERENCIAS_PERCENTUAL = {
   selic: paraPercentual(REFERENCIAS_MERCADO.selicAnual),
   cdi: paraPercentual(REFERENCIAS_MERCADO.cdiAnual),
   ipca: paraPercentual(REFERENCIAS_MERCADO.ipcaAnual),
+  /** TR do mês (4 casas, como o Banco Central publica). */
+  tr: paraPercentual(REFERENCIAS_MERCADO.trMensal),
 } as const
 
 const DATA_REFERENCIA = REFERENCIAS_MERCADO.dataConsulta.split('-').reverse().join('/')
+
+const DATA_TR = REFERENCIAS_MERCADO.trDataConsulta.split('-').reverse().join('/')
 
 const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 
@@ -43,6 +47,7 @@ export const DICA_REFERENCIA = {
   cdi: `CDI do Banco Central em ${DATA_REFERENCIA}: ${fmt(REFERENCIAS_PERCENTUAL.cdi)}%. Troque para simular outro cenário.`,
   // A série 13522 do SGS é o IPCA acumulado em 12 meses até o último mês publicado (ver referencias.ts).
   ipca: `IPCA de 12 meses no Banco Central em ${DATA_REFERENCIA}: ${fmt(REFERENCIAS_PERCENTUAL.ipca)}%. Troque para simular outro cenário.`,
+  tr: `TR do mês no Banco Central em ${DATA_TR}: ${REFERENCIAS_PERCENTUAL.tr.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}%. Ela muda todo mês e cai quando a Selic cai.`,
 } as const
 
 type Dados = Record<string, unknown> | undefined

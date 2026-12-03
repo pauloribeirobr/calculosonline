@@ -7,7 +7,7 @@ compara o resultado com a poupança e com um CDB de 100% do CDI no mesmo prazo.
 **Exemplo rápido:** R$ 1.000 no Tesouro Reserva por 12 meses, com a Selic a 13,75% ao ano,
 rendem R$ 137,50 brutos. Saem R$ 24,06 de IR (17,5%, porque 12 meses passam de 360 dias) e
 nada de custódia, porque até R$ 10.000 não se paga. Você resgata **R$ 1.113,44**. Na
-poupança, o mesmo dinheiro viraria R$ 1.061,68.
+poupança, o mesmo dinheiro viraria R$ 1.083,61.
 
 A simulação usa a meta Selic do Copom em 26/10/2026, 13,75% ao ano
 ([Banco Central](https://www.bcb.gov.br/controleinflacao/historicotaxasjuros)). Ela muda a
@@ -65,13 +65,14 @@ O mesmo valor no mesmo prazo, com a Selic a 13,75% e o CDI a 13,65% ao ano:
 
 | R$ 10.000 por | Tesouro Reserva | Poupança | CDB 100% do CDI |
 |---|:---:|:---:|:---:|
-| 1 mês | R$ 10.083,65 | R$ 10.050,00 | R$ 10.083,08 |
-| 6 meses | R$ 10.532,29 | R$ 10.303,78 | R$ 10.528,54 |
-| 12 meses | R$ 11.134,37 | R$ 10.616,78 | R$ 11.126,12 |
-| 24 meses | R$ 12.498,20 | R$ 11.271,60 | R$ 12.478,87 |
+| 1 mês | R$ 10.083,65 | R$ 10.067,14 | R$ 10.083,08 |
+| 6 meses | R$ 10.532,29 | R$ 10.409,66 | R$ 10.528,54 |
+| 12 meses | R$ 11.134,37 | R$ 10.836,11 | R$ 11.126,12 |
+| 24 meses | R$ 12.498,20 | R$ 11.742,12 | R$ 12.478,87 |
 
-- **Contra a poupança:** com a Selic acima de 8,5%, a poupança paga 0,5% ao mês e não tem
-  IR. Mesmo assim, o Tesouro Reserva ganha em todos os prazos da tabela. A poupança também
+- **Contra a poupança:** com a Selic acima de 8,5%, a poupança paga 0,5% ao mês mais a TR
+  (0,6714% ao mês com a [TR do Banco Central](https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca)
+  em 02/12/2026) e não tem IR. Mesmo assim, o Tesouro Reserva ganha em todos os prazos da tabela. A poupança também
   só rende no aniversário: quem resgata no 29º dia não leva nada de rendimento.
 - **Contra o CDB de 100% do CDI:** fica quase empatado, porque Selic e CDI andam juntos.
   O CDB ganha quando paga mais de 100% do CDI. O Tesouro Reserva ganha no resgate a
@@ -174,13 +175,13 @@ rendimento é proporcional ao valor.
 
 Para a reserva de emergência, ele junta três coisas: rende a Selic, o resgate cai na hora
 e o saldo não oscila. Com R$ 10.000 por 12 meses, devolve R$ 11.134,37, contra
-R$ 10.616,78 da poupança. O custo é o IOF de quem resgata antes de 30 dias e o IR, que a
+R$ 10.836,11 da poupança. O custo é o IOF de quem resgata antes de 30 dias e o IR, que a
 poupança não tem.
 
 **Tesouro Reserva ou poupança: qual rende mais?**
 
 Com a Selic acima de 8,5%, o Tesouro Reserva rende mais mesmo pagando IR. Em 6 meses,
-R$ 1.000 viram R$ 1.053,23 no Tesouro Reserva e R$ 1.030,38 na poupança.
+R$ 1.000 viram R$ 1.053,23 no Tesouro Reserva e R$ 1.040,97 na poupança.
 
 **Posso resgatar o Tesouro Reserva a qualquer hora?**
 

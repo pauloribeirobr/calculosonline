@@ -16,7 +16,7 @@ const paginas = [
   // (corrigido no F57) devolvia como R$ 2.666,80. Serve de trava dupla.
   { slug: 'ferias', tabela: 'Quanto você recebe de férias', valor: 'R$ 2.666,67' },
   { slug: 'fgts', tabela: 'Quanto entra no seu FGTS por mês', valor: 'R$ 14.400,00' },
-  { slug: 'poupanca', tabela: 'Quanto rende a poupança', valor: 'R$ 1.061,68' },
+  { slug: 'poupanca', tabela: 'Quanto rende a poupança', valor: 'R$ 1.083,61' },
   { slug: 'financiamento', tabela: 'Parcela por valor financiado', valor: 'R$ 1.965,34' },
 ]
 
