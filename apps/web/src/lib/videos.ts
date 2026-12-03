@@ -37,6 +37,14 @@ export const VIDEOS: Record<string, VideoCanal> = {
     publicado: '2026-12-01',
     duracaoSeg: 107,
   },
+  Ec3WmirIR6o: {
+    id: 'Ec3WmirIR6o',
+    titulo: 'R$ 10 mil na poupança: quanto você deixa de ganhar em 1 ano',
+    descricao:
+      'R$ 10 mil por 12 meses na poupança, no Tesouro Selic e no CDB, já sem o imposto: quanto sobra em cada um e quando a poupança ganha do CDB.',
+    publicado: '2026-12-03',
+    duracaoSeg: 91,
+  },
 }
 
 export function findVideo(id: string): VideoCanal | undefined {

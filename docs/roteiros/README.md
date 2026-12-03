@@ -10,7 +10,7 @@ e 6 Shorts com esta estrutura. Tudo o que vale lá vale aqui, salvo o que está 
 | V2 | Por que a 2ª parcela do 13º vem menor | `/calculadora/decimo-terceiro` | [completo](v2-segunda-parcela-13.md) (25/11/2026) | ✅ publicado em 27/11: [normal](https://youtu.be/3GV6z9MdQig) · [Short](https://youtube.com/shorts/mFvF4lDTv88) |
 | V3 | Férias e 13º juntos em dezembro: quanto cai na conta | `/calculadora/ferias-e-decimo-terceiro` | [completo](v3-ferias-e-13.md) (27/11/2026) | ✅ publicado em 01/12 (previsto para 29/11): [normal](https://youtu.be/7Zc5sA6v814) · [Short](https://youtube.com/shorts/WqudZ2u4ris) |
 | V4 | CDB ou Tesouro Selic: qual rende mais com R$ 10 mil e com R$ 50 mil | `/calculadora/tesouro-direto` + `/calculadora/cdb` | [completo](v4-cdb-ou-tesouro-selic.md) (01/12/2026) | ✅ publicado em 01/12: [normal](https://youtu.be/UkTZi0jeLqY) · [Short](https://youtube.com/shorts/0S5-nrmfx6k). O gancho da pauta ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a virada fica perto de R$ 20 mil |
-| V5 | R$ 10 mil na poupança: quanto se deixa de ganhar em 1 ano | `/calculadora/poupanca` + `/calculadora/tesouro-direto` + `/calculadora/cdb` | [escrito](v5-poupanca-10-mil.md) (02/12/2026) | ⏳ texto aprovado em 02/12; v0.49.0 no ar e voz gerada em 03/12, falta o Paulo ouvir. Post: `quanto-rende-10-mil-na-poupanca` |
+| V5 | R$ 10 mil na poupança: quanto se deixa de ganhar em 1 ano | `/calculadora/poupanca` + `/calculadora/tesouro-direto` + `/calculadora/cdb` | [escrito](v5-poupanca-10-mil.md) (02/12/2026) | ✅ publicado em 03/12: [normal](https://youtu.be/Ec3WmirIR6o) · [Short](https://youtube.com/shorts/a1b_4DFpsj0). Post: `quanto-rende-10-mil-na-poupanca` |
 
 ## Formato (o do Recibo Fácil, não mais o de slides)
 
@@ -143,7 +143,7 @@ a cada 3 dias, até um por semana"*. Calendário da pauta aprovada, a cada 2 dia
 
 | V1 | V2 | V3 | V4 | V5 | V6 | V7 | V8 | V9 | V10 |
 |---|---|---|---|---|---|---|---|---|---|
-| 25/11 ✅ | 27/11 ✅ | 29/11 → 01/12 ✅ | 01/12 ✅ | 03/12 | 05/12 | 07/12 | 09/12 | 11/12 | 13/12 |
+| 25/11 ✅ | 27/11 ✅ | 29/11 → 01/12 ✅ | 01/12 ✅ | 03/12 ✅ | 05/12 | 07/12 | 09/12 | 11/12 | 13/12 |
 
 - **V7 (rescisão) adiantada para 13/12, no lugar da V10** (Paulo, 01/12/2026: *"Fechado"*): a F92 deu o roteiro (hub com
   os quatro motivos: R$ 19.977,38 / 13.764,04 / 8.823,21 / 6.751,40) e três semanas no ar antes do pico de janeiro. Bom

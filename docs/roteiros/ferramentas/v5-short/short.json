@@ -1,0 +1,89 @@
+{
+ "nome": "v5-short",
+ "sobreposicoes": "sobreposicoes",
+ "voz_antes": true,
+ "guia_cabecalho": "# Short da V5 — linha do tempo de `v5-short-tela-montada.mp4`\n\nTela gravada em **produção** num celular emulado de 360 × 640 com escala 3 (1080 × 1920), seguindo `docs/roteiros/v5-poupanca-10-mil.md` §2 (texto aprovado em 02/12/2026). Voz antes da tela (`voz/v5-short.json`); o fecho é o `10-cta` do Short da V1.\n\n- **{TOTAL}**, 30 fps, sem abertura e sem tela final. Gancho, rótulos e cartão final na imagem.\n- GA4, Clarity, AdSense e Vercel Analytics bloqueados; nada salvo.\n",
+ "guia_rodape": "## Saídas\n\n`v5-short-final-voz.mp4` (voz, trilha e legenda queimada) sai do `short-voz.py`.",
+ "blocos": [
+  {
+   "id": "gancho",
+   "origem": "bruta",
+   "de": "01-gancho",
+   "ate": "02-poupanca",
+   "duracao": 4.6,
+   "tela": "O formulário da poupança · texto `R$ 10 MIL NA POUPANÇA`",
+   "fala": "Dez mil reais na poupança. Quanto você deixa de ganhar em um ano?",
+   "rotulos": [
+    [
+     "gancho.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "poupanca",
+   "origem": "bruta",
+   "de": "02-poupanca",
+   "ate": "03-tesouro",
+   "duracao": 4.4,
+   "tela": "R$ 10.000, 12 meses, Calcular; Montante Final",
+   "fala": "Na poupança, sem imposto, você fica com este valor.",
+   "rotulos": [
+    [
+     "rotulo-poupanca.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "tesouro",
+   "origem": "bruta",
+   "de": "03-tesouro",
+   "ate": "04-cdb",
+   "duracao": 4.5,
+   "tela": "Tesouro Selic, R$ 10.000; Montante Líquido com o rótulo da poupança",
+   "fala": "No Tesouro Selic, mesmo pagando imposto, sobra mais.",
+   "rotulos": [
+    [
+     "rotulo-tesouro.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "cdb",
+   "origem": "bruta",
+   "de": "04-cdb",
+   "ate": "05-fecho",
+   "duracao": 6.4,
+   "tela": "CDB de 70%, R$ 10.000; Montante Líquido com o rótulo da poupança",
+   "fala": "Mas, com os juros de hoje, um cê dê bê de setenta por cento do cê dê í perde da poupança.",
+   "rotulos": [
+    [
+     "rotulo-cdb.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "fecho",
+   "origem": "bruta",
+   "de": "05-fecho",
+   "ate": "fim",
+   "duracao": 1.9,
+   "tela": "O resultado",
+   "fala": "Simule com o seu valor."
+  },
+  {
+   "id": "cta",
+   "origem": "cta",
+   "duracao": 4.7,
+   "tela": "Cartão final: logo, calculosonline.com.br, /calculadora/poupanca e \"Link fixado nos comentários\"",
+   "fala": "Cálculos Online ponto com ponto bê-érre. Link fixado nos comentários."
+  }
+ ]
+}

@@ -236,7 +236,7 @@ export const blogRegistry: PostBlog[] = [
     tempoLeituraMin: 7,
   },
   {
-    // F95: post associado à V5 do canal. O vídeo entra depois de publicado (`VideoYouTube`).
+    // F95: post associado à V5 do canal (vídeo no texto desde 03/12/2026).
     slug: 'quanto-rende-10-mil-na-poupanca',
     titulo: 'Quanto rendem R$ 10 mil na poupança e quanto você deixa de ganhar',
     tituloSeo: 'Quanto Rendem R$ 10 Mil na Poupança em 2026',
@@ -245,7 +245,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'Em 1 ano, R$ 10 mil viram R$ 10.836,11 na poupança e R$ 11.134,37 no Tesouro Selic. Mas um CDB de 70% do CDI perde da poupança. Veja a conta de cada um.',
     dataPublicacao: '2026-12-02',
-    dataAtualizacao: '2026-12-02',
+    dataAtualizacao: '2026-12-03',
     palavrasChave: [
       'quanto rende 10 mil na poupança',
       'quanto rende 10 mil na poupança por mês',

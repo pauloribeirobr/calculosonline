@@ -9,6 +9,7 @@ import { VIDEOS } from '../../src/lib/videos'
 const POSTS = [
   { post: 'decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe', video: '3GV6z9MdQig' },
   { post: 'salario-depois-das-ferias-por-que-vem-menor', video: '7Zc5sA6v814' },
+  { post: 'quanto-rende-10-mil-na-poupanca', video: 'Ec3WmirIR6o' },
 ]
 
 for (const { post, video } of POSTS) {
