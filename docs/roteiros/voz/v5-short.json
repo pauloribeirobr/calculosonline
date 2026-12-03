@@ -1,0 +1,11 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v5-short/voz",
+ "nota": "Short da V5, texto aprovado em 02/12/2026. Sem o CTA: reaproveita o 10-cta do Short da V1, sem crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Dez mil reais na poupança. Quanto você deixa de ganhar em um ano?"},
+  {"id": "02-poupanca", "texto": "Na poupança, sem imposto, você fica com este valor."},
+  {"id": "03-tesouro", "texto": "No Tesouro Selic, mesmo pagando imposto, sobra mais."},
+  {"id": "04-cdb", "texto": "Mas, com os juros de hoje, um cê dê bê de setenta por cento do cê dê í perde da poupança."},
+  {"id": "05-fecho", "texto": "Simule com o seu valor."}
+ ]
+}

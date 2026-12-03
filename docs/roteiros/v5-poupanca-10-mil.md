@@ -3,7 +3,7 @@
 **Páginas:** https://calculosonline.com.br/calculadora/poupanca, `/calculadora/tesouro-direto` e `/calculadora/cdb`
 **Post associado (regra F93):** `quanto-rende-10-mil-na-poupanca` (F95, escrito em 02/12); o vídeo entra nele depois de publicado
 **Feature:** F91, pauta aprovada em 25/11/2026. Marcada para 03/12.
-**Escrito em:** 02/12/2026, no molde da V4 | **Status:** ✅ texto aprovado pelo Paulo em 02/12/2026; falta o deploy da v0.49.0 para gravar
+**Escrito em:** 02/12/2026, no molde da V4 | **Status:** ✅ texto aprovado em 02/12/2026; v0.49.0 no ar e voz gerada em 03/12; falta o Paulo ouvir a voz
 
 Duas versões: **vídeo normal** (horizontal, ~1:30 + 10 s de tela final) e **Short** (vertical, ~30 s).
 O público é quem deixa o dinheiro na poupança e nunca fez a conta.
@@ -159,3 +159,7 @@ seco, sem rolar por esses trechos.
 
 - 02/12: texto aprovado (*"sim"*); calculadora corrigida (F94) e post escrito (F95). **Falta:** testes, commit e deploy (Paulo) →
   voz (com ok do crédito) → gravação → montagem → thumbnail → publicar → vídeo no post e em `src/lib/videos.ts`.
+- 03/12: v0.49.0 no ar. **Voz** (`voz/v5.json`, `voz/v5-short.json`): normal 1.139 caracteres, 8 falas, ~75 s; Short 5 falas,
+  ~19 s, com o fecho `10-cta` da V1. Duas falas do Short (02 e 03) saíram na 1ª geração com o texto da coluna "Tela" (o
+  script de extração pegou a coluna errada) e foram refeitas avulsas, +103 caracteres; ficaram mais lentas que as vizinhas.
+  Conferir o JSON contra o roteiro antes de gerar. **Falta o Paulo ouvir.**

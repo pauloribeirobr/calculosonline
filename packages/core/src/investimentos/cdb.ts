@@ -65,9 +65,9 @@ export interface CDBParams {
   taxaAnual: number
   tipo: TipoCDB
   prazoMeses: number
-  /** CDI anualizado (default: 10,65% — referência 2026) */
+  /** CDI anualizado (default: `REFERENCIAS_MERCADO.cdiAnual`) */
   cdiAnual?: number
-  /** IPCA acumulado em 12 meses (default: 4,50% — referência 2026) */
+  /** IPCA acumulado em 12 meses (default: `REFERENCIAS_MERCADO.ipcaAnual`) */
   ipcaAnual?: number
 }
 

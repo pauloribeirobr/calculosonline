@@ -11,7 +11,7 @@ import { encodeShareData } from '../../src/lib/shareLink'
 // são desse formato e seguem passando.
 //
 // Valores: os mesmos do motor (conferidos em 27/11/2026, referências de
-// 26/10/2026: CDI 13,65%, Selic 13,75%). Se `referencias.ts` mudar, os que
+// 03/12/2026: CDI 13,65%, Selic 13,75%). Se `referencias.ts` mudar, os que
 // usam a referência mudam junto.
 
 const resultado = (page: Page) => page.getByRole('region', { name: 'Resultado do cálculo' })
@@ -23,7 +23,7 @@ test.describe('F84 — CDB em porcentagem', () => {
     await page.goto('/calculadora/cdb')
     await expect(page.getByLabel('Percentual do CDI')).toHaveValue('100')
     await expect(page.getByLabel('CDI ao ano')).toHaveValue('13.65')
-    await expect(page.locator('#cdi-hint')).toContainText('CDI do Banco Central em 26/10/2026')
+    await expect(page.locator('#cdi-hint')).toContainText('CDI do Banco Central em 03/12/2026')
   })
 
   test('R$ 10.000 por 12 meses a 100% do CDI digitado em %: R$ 11.126,12', async ({ page }) => {
@@ -55,7 +55,7 @@ test.describe('F84 — CDB em porcentagem', () => {
     await page.goto('/calculadora/cdb')
     await page.getByLabel('Tipo de remuneração').selectOption('ipca_mais')
     await expect(page.getByLabel('Taxa acima do IPCA')).toBeVisible()
-    await expect(page.getByLabel('IPCA ao ano')).toHaveValue('4.58')
+    await expect(page.getByLabel('IPCA ao ano')).toHaveValue('4.63')
   })
 
   test('link antigo em decimal (110% = 1.1) abre convertido para 110', async ({ page }) => {

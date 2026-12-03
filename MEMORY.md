@@ -29,9 +29,10 @@ que não cabe em nenhum dos outros três.
   3. **V1 (Tesouro Reserva):** decidir entre post novo ou o vídeo na própria página da calculadora.
   4. **Canal:** V5 (R$ 10 mil parados na poupança) marcada para 03/12, **texto aprovado em 02/12** (`docs/roteiros/v5-poupanca-10-mil.md`). **F94
      (TR na poupança: R$ 10 mil em 12 meses, de R$ 10.616,78 para R$ 10.836,11) e F95 (post `quanto-rende-10-mil-na-poupanca`)
-     prontas no working tree (v0.49.0).** Gravar depois do deploy; publicado o vídeo, pôr no post. IndexNow depois do deploy:
+     no ar em 03/12 (v0.49.0).** Gravar depois que o Paulo ouvir a voz; publicado o vídeo, pôr no post. IndexNow depois do deploy:
      `pnpm --filter web indexnow poupanca tesouro-reserva cdb tesouro-direto juros-compostos /blog/quanto-rende-10-mil-na-poupanca`.
-     Em `referencias.ts`, o IPCA está em 4,58% (set/2026) e o Banco Central já tem 4,63% (out/2026): atualizar; V6 em 05/12; **V7 (rescisão)
+     **03/12: v0.49.0 no ar (Paulo) e conferida; IPCA de 4,63% (out/2026) na v0.49.1, pronta no working tree; voz da V5 e do
+     Short gerada, falta o Paulo ouvir.** V6 em 05/12; **V7 (rescisão)
      adiantada para 13/12** (post: acordo mútuo ou direitos na demissão; testar Short com link no comentário fixado,
      `utm_medium=short`); pauta V11+ pronta até ~10/12.
   5. **Raio-X de 01/12, ainda em aberto:** (2) Short com link no comentário fixado (vai na V7); (3) nada no 13º e
@@ -1424,6 +1425,13 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-03 — F94 e F95 no ar, IPCA atualizado e voz da V5
+
+O roteiro da V5 expôs o motor da poupança com TR zero (R$ 10 mil em 12 meses: R$ 10.616,78, o certo é R$ 10.836,11) e a
+isenção citada na lei errada (Lei 11.033/2004; a certa é a 8.981/1995, art. 68, III). Paulo: *"sim, faça agora"*, e pediu o
+post com o vídeo depois. v0.49.0 no ar em 03/12; IPCA de 4,58% para 4,63% na v0.49.1 (*"ajuste a inflação e gere a voz"*).
+Na V1, já publicada, a tela mostra o valor antigo da poupança; a frase falada continua certa.
 
 ### 2026-12-01 — F92: o exemplo da rescisão expôs o motor somando saldo e 13º, e a projeção do aviso em meses
 
