@@ -10,8 +10,10 @@
  *  - 432:   meta Selic definida pelo Copom (% a.a.)
  *  - 4389:  CDI anualizado base 252 (% a.a.)
  *  - 13522: IPCA acumulado em 12 meses (%)
+ *  - 226:   TR (% no período; usar a que vai do dia 1º ao dia 1º do mês seguinte)
+ *  - 195:   rendimento da poupança (% ao mês), para conferir a conta da TR
  *
- * Para atualizar: consultar as três séries com `/dados/ultimos/1?formato=json`,
+ * Para atualizar: consultar as séries com `/dados/ultimos/1?formato=json`,
  * trocar os valores e a data abaixo, e regerar os exemplos dos MDX de CDB,
  * poupança e Tesouro Direto pelo motor (disciplina do F47).
  */
@@ -21,4 +23,10 @@ export const REFERENCIAS_MERCADO = {
   cdiAnual: 0.1365,
   /** IPCA de 12 meses até set/2026, o último publicado na data da consulta. */
   ipcaAnual: 0.0458,
+  /**
+   * TR do período de 01/12/2026 a 01/01/2027 (série 226: 0,1705%). Com ela, a
+   * poupança rende 0,6714% ao mês, igual à série 195 do mesmo período (F94).
+   */
+  trMensal: 0.001705,
+  trDataConsulta: '2026-12-02',
 } as const

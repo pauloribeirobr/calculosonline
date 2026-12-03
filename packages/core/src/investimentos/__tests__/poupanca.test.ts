@@ -24,12 +24,14 @@ describe('calcularPoupanca', () => {
   })
 
   describe('regra antiga (SELIC > 8,5%)', () => {
-    it('aplica 0,5%/mês com a Selic de referência (default, acima de 8,5%)', () => {
+    it('aplica 0,5%/mês + TR de referência com a Selic acima de 8,5%', () => {
       const r = calcularPoupanca({ valorInicial: 10000, prazoMeses: 12 })
       if (r.sucesso) {
         expect(r.dados.dados.regraAplicada).toBe('antiga')
-        // 10000 * 1.005^12 ≈ 10616.78
-        expect(r.dados.dados.montanteFinal).toBeCloseTo(10616.78, 0)
+        // F94: 1,005 × 1,001705 − 1 = 0,6714% ao mês, a série 195 do Banco Central
+        // no período de 01/12/2026 a 01/01/2027.
+        expect(r.dados.dados.taxaMensalEfetiva).toBe(0.006714)
+        expect(r.dados.dados.montanteFinal).toBe(10836.11)
       }
     })
 
@@ -75,7 +77,7 @@ describe('calcularPoupanca', () => {
     })
 
     it('TR > 0 aumenta a taxa mensal', () => {
-      const semTR = calcularPoupanca({ valorInicial: 1000, prazoMeses: 12 })
+      const semTR = calcularPoupanca({ valorInicial: 1000, prazoMeses: 12, trMensal: 0 })
       const comTR = calcularPoupanca({
         valorInicial: 1000,
         prazoMeses: 12,
@@ -89,16 +91,37 @@ describe('calcularPoupanca', () => {
     })
   })
 
+  describe('TR (F94)', () => {
+    it('sem TR, fica só o 0,5% ao mês', () => {
+      const r = calcularPoupanca({ valorInicial: 10000, prazoMeses: 12, trMensal: 0 })
+      if (!r.sucesso) throw new Error('cálculo falhou')
+      expect(r.dados.dados.montanteFinal).toBe(10616.78)
+    })
+
+    it('rejeita TR negativa', () => {
+      expect(calcularPoupanca({ valorInicial: 1000, prazoMeses: 12, trMensal: -0.001 }).sucesso).toBe(
+        false,
+      )
+    })
+
+    it('mostra a taxa do mês em porcentagem, não em reais', () => {
+      const r = calcularPoupanca({ valorInicial: 1000, prazoMeses: 12 })
+      if (!r.sucesso) throw new Error('cálculo falhou')
+      const linha = r.dados.detalhamento.find((d) => d.descricao === 'Rendimento ao mês')
+      expect(linha?.valorTexto).toBe('0,6714%')
+    })
+  })
+
   describe('evolução e metadata', () => {
     it('evolução contém uma entrada por mês', () => {
       const r = calcularPoupanca({ valorInicial: 1000, prazoMeses: 6 })
       if (r.sucesso) expect(r.dados.dados.evolucao.length).toBe(6)
     })
 
-    it('é isenta de IR (fonte jurídica menciona Lei 11.033)', () => {
+    it('é isenta de IR (fonte jurídica menciona a Lei 8.981)', () => {
       const r = calcularPoupanca({ valorInicial: 1000, prazoMeses: 12 })
       if (r.sucesso) {
-        expect(r.dados.fonteJuridica).toContain('11.033/2004')
+        expect(r.dados.fonteJuridica).toContain('8.981/1995')
       }
     })
   })

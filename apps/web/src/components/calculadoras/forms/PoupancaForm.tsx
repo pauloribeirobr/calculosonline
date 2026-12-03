@@ -19,6 +19,8 @@ const schema = z.object({
   prazoMeses: z.number().positive('Prazo deve ser positivo').default(0),
   aporteMensal: z.number().min(0).default(0),
   selic: z.number().min(0, 'Não pode ser negativa').default(REFERENCIAS_PERCENTUAL.selic),
+  // F94: antes a TR era zero e não aparecia no formulário.
+  tr: z.number().min(0, 'Não pode ser negativa').default(REFERENCIAS_PERCENTUAL.tr),
 })
 
 type Dados = z.infer<typeof schema>
@@ -32,6 +34,7 @@ export function PoupancaForm({ onResult, onError, isLoading, sharedData, autoSub
       prazoMeses: data.prazoMeses,
       aporteMensal: data.aporteMensal,
       selicAnual: paraDecimal(data.selic),
+      trMensal: paraDecimal(data.tr),
     })
     if (r.sucesso) onResult(r.dados, data)
     else onError?.(r.erros)
@@ -79,6 +82,20 @@ export function PoupancaForm({ onResult, onError, isLoading, sharedData, autoSub
               modo: 'definir',
               titulo: 'Selic em 8,5%: a poupança passa a render 70% da Selic',
             },
+          ],
+        },
+        tr: {
+          label: 'TR ao mês',
+          suffix: '% a.m.',
+          hint: DICA_REFERENCIA.tr,
+          quickAdd: [
+            {
+              label: `${REFERENCIAS_PERCENTUAL.tr.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}% (atual)`,
+              value: REFERENCIAS_PERCENTUAL.tr,
+              modo: 'definir',
+              titulo: 'TR do mês no Banco Central',
+            },
+            { label: '0%', value: 0, modo: 'definir', titulo: 'Sem TR' },
           ],
         },
       }}

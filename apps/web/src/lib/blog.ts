@@ -235,6 +235,29 @@ export const blogRegistry: PostBlog[] = [
     },
     tempoLeituraMin: 7,
   },
+  {
+    // F95: post associado à V5 do canal. O vídeo entra depois de publicado (`VideoYouTube`).
+    slug: 'quanto-rende-10-mil-na-poupanca',
+    titulo: 'Quanto rendem R$ 10 mil na poupança e quanto você deixa de ganhar',
+    tituloSeo: 'Quanto Rendem R$ 10 Mil na Poupança em 2026',
+    descricao:
+      'Quanto rendem R$ 10 mil na poupança em 1, 6, 12 e 24 meses, com a TR atual, e a comparação com Tesouro Selic e CDB já sem o imposto. Veja quando a poupança ganha.',
+    resumo:
+      'Em 1 ano, R$ 10 mil viram R$ 10.836,11 na poupança e R$ 11.134,37 no Tesouro Selic. Mas um CDB de 70% do CDI perde da poupança. Veja a conta de cada um.',
+    dataPublicacao: '2026-12-02',
+    dataAtualizacao: '2026-12-02',
+    palavrasChave: [
+      'quanto rende 10 mil na poupança',
+      'quanto rende 10 mil na poupança por mês',
+      'quanto rende 10 mil na poupança em 1 ano',
+      'poupança ou tesouro selic',
+      'poupança ou cdb',
+      'rendimento da poupança 2026',
+    ],
+    calculadoraPrincipal: 'poupanca',
+    calculadorasRelacionadas: ['tesouro-direto', 'cdb', 'tesouro-reserva', 'juros-compostos'],
+    tempoLeituraMin: 4,
+  },
 ]
 
 export function findPost(slug: string): PostBlog | undefined {

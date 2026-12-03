@@ -55,7 +55,7 @@ describe('calcularTesouroReserva', () => {
       expect(d.custodia).toBe(0)
       expect(d.custodiaIsenta).toBe(true)
       expect(d.montanteLiquido).toBe(1113.44)
-      expect(d.poupanca).toBe(1061.68)
+      expect(d.poupanca).toBe(1083.61)
       expect(d.cdb100).toBe(1112.61)
     })
 
@@ -128,7 +128,7 @@ describe('calcularTesouroReserva', () => {
 
     it('poupança não rende antes do primeiro aniversário', () => {
       expect(dados({ valorInicial: 1000, prazo: 29, unidade: 'dias' }).poupanca).toBe(1000)
-      expect(dados({ valorInicial: 1000, prazo: 30, unidade: 'dias' }).poupanca).toBe(1005)
+      expect(dados({ valorInicial: 1000, prazo: 30, unidade: 'dias' }).poupanca).toBe(1006.71)
     })
 
     it('em meses, dá o mesmo resultado do Tesouro Selic do site', () => {

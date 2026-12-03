@@ -110,10 +110,21 @@ test.describe('F84 — poupança em porcentagem', () => {
     await page.getByLabel('Valor inicial', { exact: true }).fill('100000')
     await page.locator('#prazoMeses').fill('12')
     await page.getByRole('button', { name: 'Calcular Poupança' }).click()
-    await expect(resultado(page)).toContainText('1.061,68')
+    // F94: com a TR de referência (0,1705%), a poupança rende 0,6714% ao mês.
+    await expect(page.getByLabel('TR ao mês')).toHaveValue('0.1705')
+    await expect(resultado(page)).toContainText('1.083,61')
+    await expect(resultado(page)).toContainText('0,6714%')
 
     // Selic de 8,5%: a poupança passa a render 70% da Selic (Lei 12.703/2012).
     await page.getByTestId('quick-add-selic').getByRole('button', { name: '8,5%' }).click()
+    await page.getByRole('button', { name: 'Calcular Poupança' }).click()
+    await expect(resultado(page)).toContainText('1.081,38')
+
+    // Sem TR, sobra só a parte dos 70% da Selic.
+    await page
+      .getByTestId('quick-add-tr')
+      .getByRole('button', { name: '0%', exact: true })
+      .click()
     await page.getByRole('button', { name: 'Calcular Poupança' }).click()
     await expect(resultado(page)).toContainText('1.059,50')
   })
@@ -128,6 +139,6 @@ test.describe('F84 — poupança em porcentagem', () => {
       }),
     )
     await expect(page.getByLabel('Selic ao ano')).toHaveValue('13.25')
-    await expect(resultado(page)).toContainText('2.295,23')
+    await expect(resultado(page)).toContainText('2.328,93')
   })
 })

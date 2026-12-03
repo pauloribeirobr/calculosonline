@@ -83,7 +83,7 @@
       "medir": "Impressões, posição e cliques no GSC de /calculadora/rescisao-trabalhista e das consultas \"cálculo de rescisão\", \"calculo rescisão\", \"calculadora trabalhista\"; sessões com cálculo da rescisão no GA4",
       "base": "GSC 22–28/11: página 425 impressões @ 38,6, 2 cliques; \"cálculo de rescisão\" 18 @ 76,6; \"calculo rescisão\" 9 @ 64,9; \"calculadora trabalhista\" 21 @ 49,4. GA4 24–30/11: 9 sessões na página, 6 com cálculo",
       "leitura": "2026-12-29",
-      "status": "no ar em 01/12 (408 e2e verdes); falta o IndexNow (rescisão, hub e os 3 posts)"
+      "status": "no ar em 01/12 (408 e2e verdes); IndexNow pendente em 02/12 (rescisão, hub e os 3 posts)"
     },
     {
       "entrega": "Canal: V4 (CDB ou Tesouro Selic), publicada em 01/12; v0.47.1 (virada perto de R$ 20 mil nas páginas do Tesouro Direto e do CDB) no ar no mesmo dia",
@@ -91,6 +91,20 @@
       "base": "0 (publicada em 01/12, ~23h)",
       "leitura": "2026-12-29",
       "status": "em andamento; falta o IndexNow da v0.47.1 (tesouro-direto, cdb)"
+    },
+    {
+      "entrega": "F93 — vídeo do canal dentro do post (v0.48.0): V2 no post do 13º, V3 no do salário depois das férias",
+      "medir": "GSC: impressões dos dois posts na aba Vídeos / com miniatura (relatório de vídeos do Search Console); visualizações das V2 e V3 com origem em site incorporado (YouTube Studio)",
+      "base": "0 (nenhuma página do site marcava vídeo antes de 01/12)",
+      "leitura": "2026-12-29",
+      "status": "no ar em 01/12; IndexNow pendente"
+    },
+    {
+      "entrega": "F94 e F95 — TR na poupança (v0.48.1) e post \"Quanto rendem R$ 10 mil na poupança\" (v0.49.0)",
+      "medir": "GSC: impressões e posição de /calculadora/poupanca e do post; consultas \"quanto rende 10 mil na poupança\"; BWT da poupança",
+      "base": "GSC 18–24/11: poupança 18 @ 22; post: 0 (novo)",
+      "leitura": "2026-12-30",
+      "status": "pronto no working tree em 02/12; falta o deploy e o IndexNow"
     }
   ]
 }

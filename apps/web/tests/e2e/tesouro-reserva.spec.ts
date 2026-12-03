@@ -18,7 +18,7 @@ test.describe('F83 — Tesouro Reserva', () => {
     await expect(resultado(page)).toContainText('de 361 a 720 dias')
     await expect(resultado(page)).toContainText('isenta até R$ 10.000')
     // Comparação no mesmo prazo
-    await expect(resultado(page)).toContainText('1.061,68')
+    await expect(resultado(page)).toContainText('1.083,61')
     await expect(resultado(page)).toContainText('1.112,61')
     await expect(page.locator('article').filter({ hasText: 'Exemplo rápido' })).toContainText(
       'R$ 1.113,44',

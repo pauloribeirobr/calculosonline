@@ -1,12 +1,16 @@
 /**
  * Cálculo de rendimento da Poupança (caderneta de poupança).
  *
- * Regra de remuneração (Lei 12.703/2012):
+ * Regra de remuneração (Lei 8.177/1991, art. 12, com a redação da Lei 12.703/2012):
  *  - Quando SELIC > 8,5% a.a.: 0,5%/mês + TR
- *  - Quando SELIC ≤ 8,5% a.a.: 70% da SELIC + TR
+ *  - Quando SELIC ≤ 8,5% a.a.: 70% da SELIC, mensalizada, + TR
  *
- * Por simplificação consideramos TR ≈ 0 (cenário recente da TR zerada).
- * Isenta de IR para pessoa física (Lei 11.033/2004 art. 3º, V).
+ * A TR padrão é a de `referencias.ts` (F94). Até 02/12/2026 ela era zero aqui,
+ * e R$ 10.000 em 12 meses saíam R$ 219,33 abaixo da taxa do Banco Central.
+ * A TR entra multiplicando, (1 + juros) × (1 + TR) − 1, e a taxa do mês fica
+ * com 4 casas em %, como o Banco Central publica (série 195).
+ *
+ * Isenta de IR para pessoa física (Lei 8.981/1995, art. 68, III).
  */
 
 import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
@@ -22,7 +26,7 @@ export interface PoupancaParams {
   aporteMensal?: number
   /** SELIC anual atual (default: a de `referencias.ts`) */
   selicAnual?: number
-  /** TR (Taxa Referencial) mensal — default: 0 */
+  /** TR (Taxa Referencial) mensal (default: a de `referencias.ts`) */
   trMensal?: number
 }
 
@@ -35,6 +39,9 @@ export interface PoupancaResultado {
   evolucao: Array<{ mes: number; saldo: number; rendimento: number }>
 }
 
+const pct = (decimal: number) =>
+  (decimal * 100).toLocaleString('pt-BR', { maximumFractionDigits: 4 })
+
 export function calcularPoupanca(params: PoupancaParams): ResultadoOuErro<PoupancaResultado> {
   const erros: ErroValidacao[] = []
   if (params.valorInicial < 0 || !Number.isFinite(params.valorInicial)) {
@@ -46,14 +53,18 @@ export function calcularPoupanca(params: PoupancaParams): ResultadoOuErro<Poupan
   if ((params.aporteMensal ?? 0) < 0) {
     erros.push({ campo: 'aporteMensal', mensagem: 'Aporte mensal não pode ser negativo' })
   }
+  if ((params.trMensal ?? 0) < 0) {
+    erros.push({ campo: 'trMensal', mensagem: 'TR não pode ser negativa' })
+  }
   if (erros.length > 0) return { sucesso: false, erros }
 
   const selic = params.selicAnual ?? SELIC_REFERENCIA_2026
-  const tr = params.trMensal ?? 0
+  const tr = params.trMensal ?? REFERENCIAS_MERCADO.trMensal
   const regra: 'antiga' | 'nova' = selic > LIMITE_REGRA_NOVA ? 'antiga' : 'nova'
 
-  const taxaMensal =
-    regra === 'antiga' ? 0.005 + tr : Math.pow(1 + selic * 0.7, 1 / 12) - 1 + tr
+  const jurosMensal = regra === 'antiga' ? 0.005 : Math.pow(1 + selic * 0.7, 1 / 12) - 1
+  // 4 casas em % (6 em decimal), como a série 195 do Banco Central.
+  const taxaMensal = Math.round(((1 + jurosMensal) * (1 + tr) - 1) * 1e6) / 1e6
 
   const aporte = params.aporteMensal ?? 0
   let saldo = params.valorInicial
@@ -96,13 +107,15 @@ export function calcularPoupanca(params: PoupancaParams): ResultadoOuErro<Poupan
     { descricao: 'Rendimento Total', valor: rendimentoTotal, tipo: 'credito' },
     { descricao: 'Montante Final', valor: montanteFinal, tipo: 'credito' },
     {
-      descricao: `Regra aplicada: ${regra}`,
+      descricao: 'Rendimento ao mês',
       valor: arredondar(taxaMensal * 100),
+      // Sem o texto pronto, a tela lia a taxa como dinheiro ("R$ 0,50").
+      valorTexto: `${pct(taxaMensal)}%`,
       tipo: 'neutro',
       formula:
         regra === 'antiga'
-          ? '0,5%/mês + TR (SELIC > 8,5% a.a.)'
-          : '70% × SELIC + TR (SELIC ≤ 8,5% a.a.)',
+          ? `0,5% + TR de ${pct(tr)}%, Selic acima de 8,5%`
+          : `70% da Selic + TR de ${pct(tr)}%, Selic até 8,5%`,
     },
   ]
 
@@ -121,8 +134,9 @@ export function calcularPoupanca(params: PoupancaParams): ResultadoOuErro<Poupan
         ],
         linhas,
       },
-      baseCalculo: `Taxa mensal efetiva: ${(taxaMensal * 100).toLocaleString('pt-BR', { maximumFractionDigits: 4 })}% (isenta de IR)`,
-      fonteJuridica: 'Lei 12.703/2012 | Lei 11.033/2004 art. 3º, V (isenção IR PF)',
+      baseCalculo: `Rendimento de ${pct(taxaMensal)}% ao mês, repetido em todos os meses (isento de IR)`,
+      fonteJuridica:
+        'Lei 8.177/1991, art. 12 (redação da Lei 12.703/2012) | Lei 8.981/1995, art. 68, III (isenção de IR)',
       dataReferencia: hojeISO(),
       dados: {
         montanteFinal,

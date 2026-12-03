@@ -152,7 +152,8 @@ decidir.
 
 **Referências de mercado** (Selic, CDI, IPCA) moram só em
 `packages/core/src/investimentos/referencias.ts`, com a data da consulta. Para
-atualizar: `curl "https://api.bcb.gov.br/dados/serie/bcdata.sgs.<432|4389|13522>/dados/ultimos/1?formato=json"`,
+atualizar: `curl "https://api.bcb.gov.br/dados/serie/bcdata.sgs.<432|4389|13522>/dados/ultimos/1?formato=json"`
+(a TR, desde a F94, sai da série 226, período do dia 1º ao dia 1º, e se confere com a 195),
 trocar valores e data, e regerar pelo motor os exemplos dos MDX de CDB, poupança
 e Tesouro (os e2e de `investimentos-referencias.spec.ts` comparam texto e
 calculadora). Fazer depois de cada reunião do Copom em que a Selic mudar.

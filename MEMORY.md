@@ -16,11 +16,29 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **01/12/2026 — F93 pronta no working tree (v0.48.0): vídeo do canal dentro do post.** Regra do Paulo: todo vídeo tem um
-  post associado. V2 no post do 13º e V3 no do salário depois das férias, com `VideoObject` e player só no clique. Teste
-  para o Paulo: `pnpm --filter web exec playwright test tests/e2e/video-posts.spec.ts`. Depois do deploy:
-  `pnpm --filter web indexnow /blog/decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe /blog/salario-depois-das-ferias-por-que-vem-menor`.
-  Próximo: post novo da V4 (CDB ou Tesouro Selic), depois decidir a V1.
+- **02/12/2026 — PRÓXIMOS PASSOS (retomar aqui).** No ar em PRD: v0.47.0 (F92), v0.47.1 (virada Tesouro × CDB) e
+  v0.48.0 (F93: vídeo no post; V2 no post do 13º, V3 no do salário depois das férias). V4 publicada no canal.
+  1. **IndexNow pendente (3 rodadas, o Paulo roda):**
+     `pnpm --filter web indexnow rescisao-trabalhista tesouro-reserva /calculadora-trabalhista-completa /blog/rescisao-por-acordo-mutuo-quanto-voce-recebe /blog/acerto-trabalhista-o-que-entra-e-quando-recebo /blog/direitos-trabalhistas-na-demissao-guia-completo`;
+     `pnpm --filter web indexnow tesouro-direto cdb`;
+     `pnpm --filter web indexnow /blog/decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe /blog/salario-depois-das-ferias-por-que-vem-menor`.
+  2. **Post novo da V4 "CDB ou Tesouro Selic"** (regra F93: todo vídeo tem post). Antes, Serper na busca "cdb ou tesouro
+     selic" (1 crédito) para ver o topo; o post responde à pergunta e não repete o bloco "Onde a conta vira" da página do
+     Tesouro Direto. Números do motor (12 meses: 10 mil → Tesouro + R$ 8,25; 20 mil → CDB + R$ 3,50; 50 mil → CDB
+     + R$ 38,75; CDB 90% com 50 mil perde R$ 524,31). Entra `UkTZi0jeLqY` em `src/lib/videos.ts` (99 s) e no post.
+  3. **V1 (Tesouro Reserva):** decidir entre post novo ou o vídeo na própria página da calculadora.
+  4. **Canal:** V5 (R$ 10 mil parados na poupança) marcada para 03/12, **texto aprovado em 02/12** (`docs/roteiros/v5-poupanca-10-mil.md`). **F94
+     (TR na poupança: R$ 10 mil em 12 meses, de R$ 10.616,78 para R$ 10.836,11) e F95 (post `quanto-rende-10-mil-na-poupanca`)
+     prontas no working tree (v0.49.0).** Gravar depois do deploy; publicado o vídeo, pôr no post. IndexNow depois do deploy:
+     `pnpm --filter web indexnow poupanca tesouro-reserva cdb tesouro-direto juros-compostos /blog/quanto-rende-10-mil-na-poupanca`.
+     Em `referencias.ts`, o IPCA está em 4,58% (set/2026) e o Banco Central já tem 4,63% (out/2026): atualizar; V6 em 05/12; **V7 (rescisão)
+     adiantada para 13/12** (post: acordo mútuo ou direitos na demissão; testar Short com link no comentário fixado,
+     `utm_medium=short`); pauta V11+ pronta até ~10/12.
+  5. **Raio-X de 01/12, ainda em aberto:** (2) Short com link no comentário fixado (vai na V7); (3) nada no 13º e
+     férias + 13º até 18/12; manutenção: H1 do Tesouro Reserva ("Simulador … Gratuita"); ajustes do Raio-X (sem a cauda
+     de conta; limiar perto da página 1 de 15 → 5); possibilidades: 301 das URLs antigas do domínio, artigo do Tesouro
+     Reserva, `dateModified`, backlinks.
+  6. **Leituras:** Tesouro Reserva 14/12; V1 23/12; V2 25/12; F92, V3, V4 e v0.47.1 em 29/12.
 - **01/12/2026 — V4 do canal (CDB ou Tesouro Selic) publicada: [normal](https://youtu.be/UkTZi0jeLqY) e [Short](https://youtube.com/shorts/0S5-nrmfx6k) (campanha `v4-cdb-ou-tesouro-selic`, leitura em 29/12); v0.47.1 no ar.** O gancho da pauta
   ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a Selic, 0,10 ponto acima do CDI, paga a custódia
   até **perto de R$ 20 mil**; o percentual do CDI pesa mais (CDB de 90% com R$ 50 mil perde R$ 524,31). A v0.47.1 pôs
