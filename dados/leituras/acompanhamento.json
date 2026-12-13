@@ -55,14 +55,14 @@
       "medir": "Visualizações e sessões da campanha v1-tesouro-reserva",
       "base": "27/11: normal 12 visualizações, Short 167 (o print de 159 e 7 VPH era o Short); 3 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "em andamento; 30/11: normal 15, Short 176; 5 sessões em 23–29/11; 01/12: normal 16, Short 176; 5 sessões em 24–30/11"
+      "status": "em andamento; 30/11: normal 15, Short 176; 5 sessões em 23–29/11; 01/12: normal 16, Short 176; 5 sessões em 24–30/11; 13/12: normal 30, Short 184; 6 sessões desde a publicação"
     },
     {
       "entrega": "Canal: V2 (2ª parcela do 13º), publicada em 27/11",
       "medir": "Visualizações e sessões da campanha v2-segunda-parcela-13",
       "base": "0 (publicada em 27/11)",
       "leitura": "2026-12-25",
-      "status": "em andamento; 30/11: Short 425 visualizações, 1 sessão; 01/12: normal 65, Short 434; 1 sessão"
+      "status": "em andamento; 30/11: Short 425 visualizações, 1 sessão; 01/12: normal 65, Short 434; 1 sessão; 13/12: normal 90, Short 571; 2 sessões em 06–12/12, 3 desde a publicação"
     },
     {
       "entrega": "Tesouro Reserva responde \"quanto rende R$ 10 mil e R$ 100 mil por mês\" (v0.46.3, Raio-X de 30/11, proposta 1)",
@@ -76,7 +76,7 @@
       "medir": "Visualizações e sessões da campanha v3-ferias-e-13",
       "base": "0 (publicada em 01/12)",
       "leitura": "2026-12-29",
-      "status": "em andamento; 01/12 (dia da publicação): normal 1, Short 264"
+      "status": "em andamento; 01/12 (dia da publicação): normal 1, Short 264; 13/12: normal 5, Short 571; 0 sessão"
     },
     {
       "entrega": "F92 — rescisão com exemplo completo e motor corrigido (v0.47.0; Raio-X de 01/12, proposta 1)",
@@ -90,7 +90,7 @@
       "medir": "Visualizações e sessões da campanha v4-cdb-ou-tesouro-selic; GSC de /calculadora/tesouro-direto e /calculadora/cdb",
       "base": "0 (publicada em 01/12, ~23h)",
       "leitura": "2026-12-29",
-      "status": "em andamento; falta o IndexNow da v0.47.1 (tesouro-direto, cdb)"
+      "status": "em andamento; falta o IndexNow da v0.47.1 (tesouro-direto, cdb); 13/12: normal 3, Short 101; 0 sessão"
     },
     {
       "entrega": "F93 — vídeo do canal dentro do post (v0.48.0): V2 no post do 13º, V3 no do salário depois das férias",
@@ -111,7 +111,7 @@
       "medir": "Visualizações e sessões da campanha v5-poupanca-10-mil; impressões do post com vídeo no GSC",
       "base": "0 (publicada em 03/12, ~18h45)",
       "leitura": "2026-12-31",
-      "status": "em andamento; v0.49.2 pronta no working tree em 03/12, falta o deploy e o IndexNow do post"
+      "status": "em andamento; v0.49.2 pronta no working tree em 03/12, falta o deploy e o IndexNow do post; 13/12: normal 11, Short 298; 0 sessão"
     },
     {
       "entrega": "Virada 2027 no dia da publicação (Raio-X de 13/12, proposta 2): motor pronto na v0.50.2; tabelas, exemplos e títulos de INSS, salário líquido e IRRF quando saírem o decreto e a portaria (docs/virada-2027.md)",

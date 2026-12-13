@@ -1467,7 +1467,8 @@ Tesouro Reserva 1.169 @ 6,6 (1.491 @ 6,4), 6 cliques; Tesouro Direto 1.103 @ 9,6
 (4.546), CTR 1,8%; semana de 04/12: férias + 13º 48 cliques / 965 impressões (5º), post do 13º proporcional 24 / 804,
 /feriados 1 / 529, hora extra 8 / 390, FGTS 9 / 306, INSS 1 / 153; semana de 11/12: "amanhã é feriado" 285, "feriado amanha"
 212, "hoje é feriado?" 157, "amanha é feriado" 109, mais 11 variações, todas 0 clique em 6º–8º; "calculadora inss" 34 @ 9
-(nova). Bingbot 1.158 páginas, 12 4xx. Vídeos: V1 30 + 184, V2 90 + 571, V3 5 + "—", V4 3 + 101, V5 11 + "—"; 2 sessões das
+(nova). Bingbot 1.158 páginas, 12 4xx. Vídeos: V1 30 + 184, V2 90 + 571, V3 5 + 571, V4 3 + 101, V5 11 + 298 (os Shorts da V3 e da V5
+saíram "—" e foram lidos à parte, depois da correção do `semana.mjs`; os 571 da V2 e da V3 são reais); 2 sessões das
 campanhas. Clarity: 193 sessões, clique morto 18,7% (15,8%), férias + 13º no PC 35,1% (amostra 37), INSS no PC 33,3% (12).
 Banco Central em 13/12: Selic 13,75% (vale até 27/01/2027), CDI 13,65%, **IPCA 12 meses 4,82%** (nov/2026; o site usa 4,63%).
 
