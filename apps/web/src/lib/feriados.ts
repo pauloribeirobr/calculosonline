@@ -52,7 +52,9 @@ export const FERIADOS_ENTRADA_ATUALIZACAO = '2026-12-13'
  * **Cada texto leva a data a que se refere.** A página é refeita de hora em hora, e uma cópia
  * em cache pode ter algumas horas; com a data escrita, ela fica desatualizada, mas não errada.
  */
-const TITULO_MAX = 62 // sem o " | Calculos Online" do template, que soma 18; cabe "Sim: Confraternização Universal"
+// Sem o " | Calculos Online" do template, que soma 18: 60 + 18 = 78, o teto do `seo-limites.spec.ts`.
+// Em 31/12, "Sim: Confraternização Universal" daria 80 caracteres; cai para "Sim, Feriado Nacional".
+const TITULO_MAX = 60
 
 function dataCurta(iso: string): string {
   const [a, m, d] = iso.split('-')

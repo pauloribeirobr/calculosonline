@@ -170,9 +170,14 @@ export function buildCalculatorTitle(calc: CalculadoraRegistro): string {
  * H1 da página de calculadora. Desde a F67/F76 alguns `tituloLongo` já trazem
  * "Online" (hora extra, férias, salário líquido), e o sufixo fixo
  * " Online e Gratuita" produzia "Hora Extra Online Online e Gratuita" (F79).
+ *
+ * O adjetivo concorda com o primeiro substantivo: "Simulador do Tesouro Reserva
+ * Online e Gratuito" (13/12/2026; achado no Raio-X de 01/12, no ar desde a F83).
+ * "Calculadora e Simulador de…" segue "Gratuita", pela "Calculadora".
  */
 export function buildCalculatorH1(calc: CalculadoraRegistro): string {
+  const gratuito = /^Simulador\b/.test(calc.tituloLongo) ? 'Gratuito' : 'Gratuita'
   return /\bOnline$/.test(calc.tituloLongo)
-    ? `${calc.tituloLongo} e Gratuita`
-    : `${calc.tituloLongo} Online e Gratuita`
+    ? `${calc.tituloLongo} e ${gratuito}`
+    : `${calc.tituloLongo} Online e ${gratuito}`
 }

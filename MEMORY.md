@@ -20,8 +20,8 @@ que não cabe em nenhum dos outros três.
   `getTabelasVigentes` pelo dia de Brasília e pela vigência mais recente, e **tabela pela data do evento** em rescisão, 13º
   e férias (decisão do Paulo). Roteiro em `docs/virada-2027.md`; seguir quando sair o decreto (~fim de dezembro).
 - **13/12/2026 — Raio-X de 06–12/12 feito (`docs/semanas/2026-12-13.md`).** Propostas aguardando: (1) /feriados com a
-  resposta no HTML antes de 20/12 (Natal); (2) virada 2027 no dia da publicação. Manutenção: IPCA 4,63% → 4,82%, H1 do
-  Tesouro Reserva. Canal parado desde 03/12 (V6 e V7 não saíram). IndexNow das rodadas de 02–03/12 sem confirmação.
+  resposta no HTML antes de 20/12 (Natal); (2) virada 2027 no dia da publicação. Manutenção: IPCA 4,63% → 4,82% (feito, v0.50.1) e H1 do
+  Tesouro Reserva (feito, v0.50.3). Canal parado desde 03/12 (V6 e V7 não saíram). IndexNow das rodadas de 02–03/12 sem confirmação.
   **13/12: F96 (v0.50.0, /feriados com a resposta no HTML) e IPCA 4,82% (v0.50.1) prontos no working tree.** Deploy antes
   de 20/12; depois `pnpm --filter web indexnow /feriados cdb poupanca tesouro-direto tesouro-reserva /blog/quanto-rende-10-mil-na-poupanca`.
 - **02/12/2026 — PRÓXIMOS PASSOS (retomar aqui).** No ar em PRD: v0.47.0 (F92), v0.47.1 (virada Tesouro × CDB) e

@@ -43,6 +43,10 @@ test('toda página do sitemap respeita os limites de title e description', async
     const h1 = (await page.locator('h1').first().textContent()) ?? ''
     const repetida = h1.match(/\b(\p{L}+)\s+\1\b/iu)
     if (repetida) problemas.push(`${path}: H1 repete "${repetida[1]}" — ${h1}`)
+    // 13/12/2026: "Simulador do Tesouro Reserva Online e Gratuita" ficou no ar de 25/11 a 13/12.
+    if (/^\s*Simulador\b.*\bGratuita\s*$/.test(h1)) {
+      problemas.push(`${path}: H1 de simulador no feminino — ${h1}`)
+    }
   }
   expect(problemas, problemas.join('\n')).toEqual([])
 })
