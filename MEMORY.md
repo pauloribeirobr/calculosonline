@@ -16,12 +16,15 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **13/12/2026 — Portaria dos pontos facultativos de 2027 ainda não saiu** (a de 2026 foi publicada em 30/12/2025). Passo a
+  passo em `docs/virada-2027.md`. v0.50.4: a fonte do Carnaval/Corpus Christi citava a portaria de 2026 em qualquer ano; agora
+  é a do próprio ano (sem link enquanto não sai).
 - **13/12/2026 — Proposta 2 (virada 2027) preparada; decreto e portaria ainda não saíram.** v0.50.2 no working tree:
   `getTabelasVigentes` pelo dia de Brasília e pela vigência mais recente, e **tabela pela data do evento** em rescisão, 13º
   e férias (decisão do Paulo). Roteiro em `docs/virada-2027.md`; seguir quando sair o decreto (~fim de dezembro).
 - **13/12/2026 — Raio-X de 06–12/12 feito (`docs/semanas/2026-12-13.md`).** Propostas aguardando: (1) /feriados com a
-  resposta no HTML antes de 20/12 (Natal); (2) virada 2027 no dia da publicação. Manutenção: IPCA 4,63% → 4,82%, H1 do
-  Tesouro Reserva. Canal parado desde 03/12 (V6 e V7 não saíram). IndexNow das rodadas de 02–03/12 sem confirmação.
+  resposta no HTML antes de 20/12 (Natal); (2) virada 2027 no dia da publicação. Manutenção: IPCA 4,63% → 4,82% (feito, v0.50.1) e H1 do
+  Tesouro Reserva (feito, v0.50.3). Canal parado desde 03/12 (V6 e V7 não saíram). IndexNow das rodadas de 02–03/12 sem confirmação.
   **13/12: F96 (v0.50.0, /feriados com a resposta no HTML) e IPCA 4,82% (v0.50.1) prontos no working tree.** Deploy antes
   de 20/12; depois `pnpm --filter web indexnow /feriados cdb poupanca tesouro-direto tesouro-reserva /blog/quanto-rende-10-mil-na-poupanca`.
 - **02/12/2026 — PRÓXIMOS PASSOS (retomar aqui).** No ar em PRD: v0.47.0 (F92), v0.47.1 (virada Tesouro × CDB) e
@@ -1467,7 +1470,8 @@ Tesouro Reserva 1.169 @ 6,6 (1.491 @ 6,4), 6 cliques; Tesouro Direto 1.103 @ 9,6
 (4.546), CTR 1,8%; semana de 04/12: férias + 13º 48 cliques / 965 impressões (5º), post do 13º proporcional 24 / 804,
 /feriados 1 / 529, hora extra 8 / 390, FGTS 9 / 306, INSS 1 / 153; semana de 11/12: "amanhã é feriado" 285, "feriado amanha"
 212, "hoje é feriado?" 157, "amanha é feriado" 109, mais 11 variações, todas 0 clique em 6º–8º; "calculadora inss" 34 @ 9
-(nova). Bingbot 1.158 páginas, 12 4xx. Vídeos: V1 30 + 184, V2 90 + 571, V3 5 + "—", V4 3 + 101, V5 11 + "—"; 2 sessões das
+(nova). Bingbot 1.158 páginas, 12 4xx. Vídeos: V1 30 + 184, V2 90 + 571, V3 5 + 571, V4 3 + 101, V5 11 + 298 (os Shorts da V3 e da V5
+saíram "—" e foram lidos à parte, depois da correção do `semana.mjs`; os 571 da V2 e da V3 são reais); 2 sessões das
 campanhas. Clarity: 193 sessões, clique morto 18,7% (15,8%), férias + 13º no PC 35,1% (amostra 37), INSS no PC 33,3% (12).
 Banco Central em 13/12: Selic 13,75% (vale até 27/01/2027), CDI 13,65%, **IPCA 12 meses 4,82%** (nov/2026; o site usa 4,63%).
 

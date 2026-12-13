@@ -82,6 +82,27 @@ describe('listarFeriados — conferido contra a fonte oficial', () => {
     }
   })
 
+  // 13/12/2026: a fonte dos facultativos era sempre a portaria de 2026, inclusive em 2027.
+  it('o facultativo cita a portaria do próprio ano', () => {
+    const carnaval2026 = listarFeriados(2026, { incluirFacultativos: true }).find(
+      (f) => f.tipo === 'facultativo',
+    )
+    expect(carnaval2026?.fonteUrl).toBe(PORTARIAS_ANUAIS[2026]?.url)
+    expect(carnaval2026?.fundamento).toContain('11.460')
+  })
+
+  it('ano sem portaria publicada: facultativo sem link e dizendo isso', () => {
+    // Quando a portaria de 2027 entrar em PORTARIAS_ANUAIS, este teste passa a usar um ano sem ela.
+    const ano = PORTARIAS_ANUAIS[2027] ? 2030 : 2027
+    for (const f of listarFeriados(ano, { incluirFacultativos: true }).filter(
+      (x) => x.tipo === 'facultativo',
+    )) {
+      expect(f.fonteUrl).toBe('')
+      expect(f.fundamento).toContain(`a portaria de ${ano}`)
+      expect(f.fundamento).toContain('ainda não foi publicada')
+    }
+  })
+
   it('fora do intervalo suportado devolve lista vazia', () => {
     expect(listarFeriados(999)).toEqual([])
     expect(listarFeriados(2026.5)).toEqual([])

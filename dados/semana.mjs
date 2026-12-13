@@ -228,9 +228,16 @@ if (vids.length) {
   )
   // https.get e não fetch: desde 12/2026 o YouTube manda ~18 KB de cabeçalho, acima dos 16 KB do fetch do Node
   // (UND_ERR_HEADERS_OVERFLOW), e a coluna saía "—".
-  const pagina = (url) =>
+  // 13/12/2026: os Shorts da V3 e da V5 saíam "—" porque o YouTube às vezes responde 303 (de /watch para /shorts,
+  // ou o contrário) sem corpo, e o redirecionamento não era seguido. Agora segue até 3 saltos e tenta de novo uma vez.
+  const pagina = (url, saltos = 3) =>
     new Promise((ok, falha) => {
       const req = httpsGet(url, { headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'pt-BR' }, maxHeaderSize: 65536, timeout: 30000 }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && saltos > 0) {
+          res.resume()
+          ok(pagina(new URL(res.headers.location, url).href.replace(/^http:/, 'https:'), saltos - 1))
+          return
+        }
         let corpo = ''
         res.setEncoding('utf8')
         res.on('data', (c) => (corpo += c))
@@ -239,13 +246,19 @@ if (vids.length) {
       req.on('timeout', () => req.destroy(new Error('timeout')))
       req.on('error', falha)
     })
+  // O número só vale se a página é do vídeo pedido (`videoDetails.videoId`). Em 13/12 os Shorts da V2 e da V3 deram 571
+  // cada um, e foi conferido assim que não era a mesma página: a coincidência é real.
   const views = async (id) => {
-    try {
-      const m = (await pagina(`https://www.youtube.com/watch?v=${id}`)).match(/"viewCount":"(\d+)"/)
-      return m ? Number(m[1]) : null
-    } catch {
-      return null
+    for (let tentativa = 0; tentativa < 2; tentativa++) {
+      try {
+        const corpo = await pagina(`https://www.youtube.com/watch?v=${id}`)
+        const m = corpo.includes(`"videoDetails":{"videoId":"${id}"`) && corpo.match(/"viewCount":"(\d+)"/)
+        if (m) return Number(m[1])
+      } catch {
+        // tenta de novo
+      }
     }
+    return null
   }
   const atual = {}
   for (const v of vids) atual[v.campanha] = { normal: v.normal ? await views(v.normal) : null, short: v.short ? await views(v.short) : null }

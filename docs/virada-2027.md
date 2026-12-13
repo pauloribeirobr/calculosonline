@@ -28,6 +28,7 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
 | Salário mínimo 2027 | Decreto no Planalto (`planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/`) e no DOU (`in.gov.br`) | fim de dezembro | `curl -4 --http1.1 -A 'Mozilla/5.0'` (sem `-4 --http1.1` o Planalto dá reset) |
 | Faixas e teto do INSS 2027 | Portaria Interministerial MPS/MF no DOU (a de 2026 foi a nº 13, de 09/01/2026) | janeiro, depois do INPC de dezembro (IBGE) | DOU em `in.gov.br`; o gov.br da Previdência pede login |
 | IRRF 2027 (faixas, dependente, desconto simplificado, redutor da Lei 15.270/2025) | Receita Federal, tabelas do IRRF | só muda com lei nova; conferir em janeiro | `curl -A 'Mozilla/5.0'` funciona em `gov.br/receitafederal` |
+| Pontos facultativos de 2027 | Portaria do MGI no DOU (a de 2026 foi a nº 11.460, de 29/12/2025, DOU de 30/12/2025, seção 1, p. 59) | fim de dezembro | a busca do DOU (`in.gov.br/consulta`) redireciona e não responde daqui; achar o link da portaria (Serper, 1 crédito: `portaria MGI pontos facultativos 2027`) e ler a página `in.gov.br/web/dou/-/portaria-mgi-…` |
 
 ## Dia do decreto do salário mínimo
 
@@ -65,6 +66,30 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    `ferias-liquido.spec.ts`, `blog-salario-pos-ferias.spec.ts`, `vocabulario-ferias-salario.spec.ts`,
    `seo-metadata.spec.ts` (o `rescisao-exemplo-completo.spec.ts` tem data em 2026 e não muda). Os exemplos oficiais da Receita em `tabelas.test.ts` passam
    o INSS explícito e não dependem do ano.
+
+## Dia da portaria dos pontos facultativos
+
+Situação em 13/12/2026: **não publicada** (busca de 13/12; o Correio Braziliense de 26/11 diz que sai "no fim do ano
+anterior"). Tribunais e prefeituras já publicaram os calendários próprios de 2027; **não servem de fonte** para o
+calendário federal.
+
+Pronto desde 13/12 (v0.50.4): a página `/feriados/2027` já diz que a portaria ainda não saiu e lista só os facultativos
+que dependem da Páscoa (Carnaval 08 e 09/02, Corpus Christi 27/05); a fonte de cada facultativo calculado é a portaria
+**do próprio ano** (antes, 2027 citava a de 2026), e sem portaria fica sem link.
+
+1. **Transcrever do DOU** em `PORTARIAS_ANUAIS` (`packages/core/src/tempo/feriados.ts`), no molde de 2026: `titulo`,
+   `publicacao` (DOU, seção, página), `url` e `facultativos` como a portaria lista, com `observacao` para meio
+   expediente ("até as 14h", "a partir das 13h"). Nada de data presumida (pontes, vésperas): só o que está escrito.
+2. **Conferir os 10 feriados nacionais** da portaria contra `listarFeriados(2027)`. Divergência = lei nova; parar e
+   ler a lei no Planalto antes de mexer.
+3. **Testes:** core `feriados.test.ts`, no molde do "os facultativos calculados de 2026 estão todos na portaria"
+   (repetir para 2027) e o de "ano sem portaria", que passa a usar outro ano sozinho; e2e `feriados.spec.ts`, o teste
+   "2026 cita a portaria do DOU; 2027 diz que ela ainda não saiu" vira "2027 cita a portaria" (link `in.gov.br`, número
+   da portaria, sem o "sai no fim de dezembro").
+4. **Textos:** `public/llms.txt` (linha dos feriados cita só a portaria de 2026), `FERIADOS_DATA_ATUALIZACAO`
+   (`apps/web/src/lib/feriados.ts`, selo e lastmod das páginas de cada ano) = data da entrega.
+5. CHANGELOG, deploy, conferir `/feriados/2027` em produção e `pnpm --filter web indexnow /feriados/2027 /feriados`.
+   "feriados 2027" tem 22,2K buscas/mês com KD 16 (Semrush de 21/09): é a página que mais ganha com a portaria.
 
 ## Decidido (Paulo, 13/12/2026): tabela pela data do evento
 

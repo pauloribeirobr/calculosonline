@@ -131,10 +131,22 @@ export const PORTARIAS_ANUAIS: Readonly<Record<number, PortariaAnual>> = {
   },
 }
 
-const PORTARIA_FACULTATIVO: Fonte = {
-  fundamento:
-    'Ponto facultativo — portaria anual do Ministério da Gestão e da Inovação em Serviços Públicos',
-  fonteUrl: PORTARIAS_ANUAIS[2026]?.url ?? '',
+/**
+ * Fonte dos facultativos calculados (Carnaval, Corpus Christi): a portaria **do próprio ano**.
+ * Até 13/12/2026 era sempre a de 2026, e 2027 saía citando a portaria do ano errado. Ano sem
+ * portaria publicada fica sem link, e o fundamento diz isso (mesma regra da página do ano).
+ */
+function portariaFacultativo(ano: number): Fonte {
+  const portaria = PORTARIAS_ANUAIS[ano]
+  return portaria
+    ? {
+        fundamento: `Ponto facultativo — ${portaria.titulo} (Ministério da Gestão e da Inovação em Serviços Públicos)`,
+        fonteUrl: portaria.url,
+      }
+    : {
+        fundamento: `Ponto facultativo — a portaria de ${ano} do Ministério da Gestão e da Inovação em Serviços Públicos ainda não foi publicada`,
+        fonteUrl: '',
+      }
 }
 
 interface DefinicaoFixa {
@@ -224,22 +236,23 @@ export function listarFeriados(
   lista.push(montar(somarDias(pascoa, -2), 'Paixão de Cristo', 'nacional', true, LEI_9093))
 
   if (incluirFacultativos) {
+    const fonteFacultativo = portariaFacultativo(ano)
     lista.push(
       montar(
         somarDias(pascoa, -48),
         'Segunda-feira de Carnaval',
         'facultativo',
         true,
-        PORTARIA_FACULTATIVO,
+        fonteFacultativo,
       ),
       montar(
         somarDias(pascoa, -47),
         'Terça-feira de Carnaval',
         'facultativo',
         true,
-        PORTARIA_FACULTATIVO,
+        fonteFacultativo,
       ),
-      montar(somarDias(pascoa, 60), 'Corpus Christi', 'facultativo', true, PORTARIA_FACULTATIVO),
+      montar(somarDias(pascoa, 60), 'Corpus Christi', 'facultativo', true, fonteFacultativo),
     )
   }
 
