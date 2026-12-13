@@ -16,6 +16,9 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **13/12/2026 — Proposta 2 (virada 2027) preparada; decreto e portaria ainda não saíram.** v0.50.2 no working tree:
+  `getTabelasVigentes` pelo dia de Brasília e pela vigência mais recente, e **tabela pela data do evento** em rescisão, 13º
+  e férias (decisão do Paulo). Roteiro em `docs/virada-2027.md`; seguir quando sair o decreto (~fim de dezembro).
 - **13/12/2026 — Raio-X de 06–12/12 feito (`docs/semanas/2026-12-13.md`).** Propostas aguardando: (1) /feriados com a
   resposta no HTML antes de 20/12 (Natal); (2) virada 2027 no dia da publicação. Manutenção: IPCA 4,63% → 4,82%, H1 do
   Tesouro Reserva. Canal parado desde 03/12 (V6 e V7 não saíram). IndexNow das rodadas de 02–03/12 sem confirmação.
@@ -1430,6 +1433,17 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-13 — Virada 2027: a tabela passa a ser a da data do evento
+
+Proposta 2 do Raio-X de 13/12 ("faça a proposta 2"). O decreto do salário mínimo e a portaria do INSS de 2027 não tinham
+saído (1 crédito do Serper: só projeções da imprensa, R$ 1.741 no Orçamento e R$ 1.743–1.744 depois do INPC; não entram no
+site). O trabalho virou preparação: `getTabelasVigentes` lia o dia em UTC (trocaria às 21h de 31/12) e devolvia a primeira
+tabela válida (uma `TABELAS_2027` sem fechar 2026 nunca valeria). Ao levantar o que muda, apareceu a questão de fundo: todo
+cálculo usava a tabela de hoje, e em janeiro a rescisão de 30/06/2026 do exemplo da F92 sairia com o INSS de 2027.
+**Decisão do Paulo: "opção a: tabela pela data do evento"** — rescisão pela data da saída, 13º por 20/12 do ano do 13º,
+férias pela data do pagamento (o formulário não pede; fica hoje). Salário líquido, INSS, IRRF e hora extra seguem com a de
+hoje. Roteiro do dia de cada publicação em `docs/virada-2027.md`.
 
 ### 2026-12-13 — Raio-X de 06 a 12/12: 1.300 impressões de "amanhã é feriado" no Bing e nenhum clique
 

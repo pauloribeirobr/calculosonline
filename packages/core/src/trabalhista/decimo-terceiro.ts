@@ -10,12 +10,8 @@
  */
 
 import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import {
-  calcularINSSProgressivo,
-  calcularIRRFMensal,
-  getTabelasVigentes,
-} from '../tabelas'
-import { arredondar, formatarBRL, validarSalario } from '../utils'
+import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasDoDia } from '../tabelas'
+import { arredondar, formatarBRL, hojeISO, validarSalario } from '../utils'
 
 export type ParcelaDecimoTerceiro = 'primeira' | 'segunda' | 'total'
 
@@ -25,6 +21,10 @@ export interface DecimoTerceiroParams {
   mesAdmissao: number | null
   /** Mês de referência para o cálculo (1–12). Default: mês atual */
   mesReferencia?: number
+  /**
+   * Ano do 13º. Escolhe as tabelas de INSS e IRRF: as do ano em que a 2ª parcela é paga (até
+   * 20/12, Lei 4.749/1965, art. 1º), não as de hoje. Default: o ano corrente em Brasília.
+   */
   anoReferencia?: number
   numeroDependentesIRRF: number
   parcela: ParcelaDecimoTerceiro
@@ -82,8 +82,11 @@ export function calcularDecimoTerceiro(
   }
   if (erros.length > 0) return { sucesso: false, erros }
 
-  const mesRef = params.mesReferencia ?? new Date().getMonth() + 1
-  const anoRef = params.anoReferencia ?? new Date().getFullYear()
+  const hoje = hojeISO()
+  const mesRef = params.mesReferencia ?? Number(hoje.slice(5, 7))
+  const anoRef = params.anoReferencia ?? Number(hoje.slice(0, 4))
+  // Tabelas do ano do 13º, pela data da 2ª parcela (13/12/2026, opção (a) de docs/virada-2027.md).
+  const tabelas = getTabelasDoDia(`${anoRef}-12-20`)
   const diasTrab = params.diasTrabalhados ?? 30
 
   const mesesDireito = calcularMesesDireito(params.mesAdmissao, diasTrab)
@@ -129,7 +132,7 @@ export function calcularDecimoTerceiro(
   // somar com o salário do mês (RIR/2018). Isso vale também para o redutor da
   // Lei 15.270/2025, que a Receita Federal confirmou aplicável ao 13º: o
   // rendimento que entra na fórmula do redutor é o próprio 13º bruto.
-  const { valorINSS, detalhamento: detINSS } = calcularINSSProgressivo(valorBruto)
+  const { valorINSS, detalhamento: detINSS } = calcularINSSProgressivo(valorBruto, tabelas)
   const {
     valorIRRF,
     baseCalculo: baseIRRF,
@@ -141,6 +144,7 @@ export function calcularDecimoTerceiro(
     salarioBruto: valorBruto,
     inss: valorINSS,
     numeroDependentes: params.numeroDependentesIRRF,
+    tabelas,
   })
 
   const valorLiquidoTotal = arredondar(valorBruto - valorINSS - valorIRRF)
@@ -223,7 +227,7 @@ export function calcularDecimoTerceiro(
       baseCalculo: `(Salário ÷ 12) × ${mesesDireito} meses`,
       fonteJuridica:
         'Lei 4.090/1962 | Lei 4.749/1965 | Portaria MPS/MF 13/2026 (INSS) | RIR/2018 e Lei 15.270/2025 (IRRF)',
-      dataReferencia: getTabelasVigentes().vigenciaInicio,
+      dataReferencia: tabelas.vigenciaInicio,
       dados: {
         valorBruto,
         mesesDireito,

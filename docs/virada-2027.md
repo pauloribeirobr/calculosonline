@@ -1,0 +1,89 @@
+# Virada 2027 — roteiro do dia da publicação
+
+Proposta 2 do Raio-X de 13/12/2026 (`docs/semanas/2026-12-13.md`), aprovada pelo Paulo no mesmo dia: trocar tabelas,
+exemplos e títulos para 2027 **no dia em que cada norma sair**, começando por INSS, salário líquido e IRRF. Hipótese: no
+Bing, os 5 primeiros de "calculadora inss" estão com "2026" no título, e o primeiro a mostrar "2027" leva o clique de quem
+procura a tabela nova.
+
+**Medição** (em `dados/leituras/acompanhamento.json`): cliques no BWT de INSS, salário líquido e IRRF nas duas semanas
+seguintes à publicação. Linha de base: semana de 04/12 no BWT, INSS 1 clique / 153 impressões (7º), IRRF 1 / 146 (9º),
+salário líquido 1 / 59 (7º); GA4 de 06–12/12, INSS 11 sessões (10 do Bing); GSC de 13/11–10/12, salário líquido 98
+impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
+
+## Situação em 13/12/2026
+
+- **Nada publicado.** Decreto do salário mínimo de 2027: ainda não saiu (busca de 13/12). A imprensa fala em R$ 1.741
+  (Orçamento) e R$ 1.743–1.744 (depois do INPC de novembro). **Isso é segunda mão: não entra no site** (regra do
+  `AGENTS.md`). Serve só para conferir a ordem de grandeza quando o decreto sair.
+- **Pronto no motor (v0.50.2):** rescisão, 13º e férias usam a tabela **da data do evento** (seção "Decidido", no fim).
+  `getTabelasVigentes()` escolhe a tabela pelo dia de **Brasília** e, entre as que valem,
+  a de início mais recente. Ao entrar `TABELAS_2027` com `vigenciaInicio: '2027-01-01'`, os formulários passam a calcular
+  com ela à 0h de 01/01, mesmo com o deploy feito em dezembro. Antes, a troca seria às 21h de 31/12 (UTC), e uma
+  `TABELAS_2027` acrescentada sem fechar a vigência de 2026 nunca valeria.
+
+## Fontes (só oficiais; linkar na página)
+
+| O quê | Onde | Quando | Como ler daqui |
+| --- | --- | --- | --- |
+| Salário mínimo 2027 | Decreto no Planalto (`planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/`) e no DOU (`in.gov.br`) | fim de dezembro | `curl -4 --http1.1 -A 'Mozilla/5.0'` (sem `-4 --http1.1` o Planalto dá reset) |
+| Faixas e teto do INSS 2027 | Portaria Interministerial MPS/MF no DOU (a de 2026 foi a nº 13, de 09/01/2026) | janeiro, depois do INPC de dezembro (IBGE) | DOU em `in.gov.br`; o gov.br da Previdência pede login |
+| IRRF 2027 (faixas, dependente, desconto simplificado, redutor da Lei 15.270/2025) | Receita Federal, tabelas do IRRF | só muda com lei nova; conferir em janeiro | `curl -A 'Mozilla/5.0'` funciona em `gov.br/receitafederal` |
+
+## Dia do decreto do salário mínimo
+
+1. `packages/core/src/tabelas/index.ts`: `TABELAS_2026.vigenciaFim = '2026-12-31'`; criar `TABELAS_2027`
+   (`vigenciaInicio: '2027-01-01'`, `vigenciaFim: null`, `salarioMinimo` do decreto) e pôr em `TABELAS_HISTORICAS`.
+   **INSS e IRRF ficam com as faixas de 2026 até a portaria e a Receita**, com comentário dizendo isso. Efeito colateral
+   conhecido: até a portaria, a 1ª faixa do INSS termina em R$ 1.621 e não no mínimo novo (diferença de centavos a poucos
+   reais para quem ganha perto do mínimo). A alternativa é segurar `TABELAS_2027` até a portaria; o DAS MEI e o piso de
+   contribuição do autônomo ficariam com o mínimo de 2026 em janeiro.
+2. Teste em `tabelas.test.ts`: salário mínimo de 2027 = valor do decreto; `getTabelasVigentes` em 31/12 e 01/01.
+3. **DAS MEI** (5% do mínimo + ICMS/ISS): `das-mei.mdx` (4 linhas com 2026, 2 valores de tabela), título e FAQ.
+4. Post "salário mínimo 2027" (possibilidade 2 do Raio-X de 13/12), se aprovado.
+
+## Dia da portaria do INSS
+
+1. `TABELAS_2027.inss` com as faixas da portaria; o teste do teto confere a **contribuição máxima publicada** (como o
+   R$ 988,09 de 2026). As faixas são contíguas pelo valor exato (ver "Faixas do INSS" no `AGENTS.md`).
+2. **Regerar pelo motor os números dos textos** (disciplina do F64; nada de conta à mão). Ordem da proposta:
+   - `inss.mdx` (10 linhas com 2026, 17 valores de tabela), `salario-liquido.mdx` (9 e 31), `irrf.mdx` (8 e 11).
+   - Depois: `decimo-terceiro.mdx` (16 e 21), `ferias.mdx`, `hora-extra.mdx`, `fgts.mdx`, `ferias-e-decimo-terceiro.mdx`,
+     o hub (`content/hub/trabalhista-completa.mdx`) e os posts do 13º, do salário depois das férias, do acordo, do
+     acerto e dos direitos na demissão.
+   - Inventário de novo antes de começar: `grep -c 2026 apps/web/content/calculadoras/*.mdx`.
+3. **Registry** (`apps/web/src/lib/calculators.ts`): `tituloLongo`, descrição, `palavrasChave`, `sinonimos` e o `dataset`
+   (`nome`, `descricao`, `vigenciaInicio`) de INSS, salário líquido e IRRF; depois as outras trabalhistas.
+   **IRPF não vira:** "IRPF 2026" é o ano-calendário da declaração 2027 e continua certo até a declaração de 2028.
+4. **Título:** `buildCalculatorTitle` (`apps/web/src/lib/seo.ts`) tira e põe "2026" por regex e literal; trocar para 2027
+   com cuidado com o IRPF (acima). Calculadoras `atemporal` não levam ano.
+5. **Selos gerais** ("atualizadas para 2026"), só quando INSS, salário líquido e IRRF já estiverem em 2027: `layout.tsx`
+   (título padrão), `opengraph-image.tsx`, `schema.ts` ("está atualizada para 2026?"), `public/llms.txt`, componentes da
+   home (`Hero`, `FAQ`, `Stats`, `SeoContent`…; `grep -rn 2026 apps/web/src/components/home`).
+6. `dataAtualizacao` de cada calculadora e post mexido = data da entrega; IndexNow depois do deploy.
+7. **Testes que travam números de tabela** (o Paulo roda): core `tabelas.test.ts` e os de cada motor; e2e
+   `salario-liquido.spec.ts`, `salario-liquido.mobile.spec.ts`, `irrf-outras-deducoes.spec.ts`, `irrf-aluguel-geo.spec.ts`,
+   `ferias-liquido.spec.ts`, `blog-salario-pos-ferias.spec.ts`, `vocabulario-ferias-salario.spec.ts`,
+   `seo-metadata.spec.ts` (o `rescisao-exemplo-completo.spec.ts` tem data em 2026 e não muda). Os exemplos oficiais da Receita em `tabelas.test.ts` passam
+   o INSS explícito e não dependem do ano.
+
+## Decidido (Paulo, 13/12/2026): tabela pela data do evento
+
+Opção (a). `getTabelasDoDia(iso)` (`packages/core/src/tabelas/index.ts`) devolve as tabelas de um dia do calendário, e
+os motores passam a data do evento em vez de usar a de hoje:
+
+| Cálculo | Data que escolhe a tabela | De onde vem |
+| --- | --- | --- |
+| Rescisão (e o hub, que chama a rescisão) | data da saída | formulário (`dataRescisao`) |
+| 13º | 20/12 do ano do 13º (prazo da 2ª parcela, Lei 4.749/1965, art. 1º) | `anoReferencia`; o formulário não pede, então é o ano corrente |
+| Férias | data do pagamento (CLT art. 145) | `dataPagamento`; o formulário não pede, então é hoje |
+| Salário líquido, INSS, IRRF, hora extra | hoje | é o salário do mês corrente |
+
+Efeito: o exemplo completo da rescisão (F92, saída em 30/06/2026, líquido R$ 13.774,88) e os exemplos datados dos posts
+continuam batendo com a calculadora em 2027, e o `rescisao-exemplo-completo.spec.ts` não quebra na virada. **Exemplo
+sem data nos textos (13º, férias, salário líquido) segue a regra antiga: regerar no dia da portaria.**
+
+Limite conhecido: a rescisão usa a data da saída também para o IRRF, que é por regime de caixa; uma saída no fim de
+dezembro paga em janeiro (até 10 dias, CLT art. 477, §6º) teria, na folha real, o IRRF pela tabela do ano seguinte. Data
+anterior a 2026 cai na tabela mais antiga que o site tem (2026), como antes.
+
+Possível depois: campo "data do pagamento" no formulário de férias (hoje a tabela é a do dia em que a pessoa calcula).
