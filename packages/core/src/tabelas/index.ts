@@ -187,20 +187,42 @@ export const TABELAS_HISTORICAS: TabelasLegislativas[] = [TABELAS_2026]
 /**
  * Retorna as tabelas vigentes na data informada.
  * `historico` é injetável para testar cenários com tabelas com vigência encerrada.
+ *
+ * Preparação da virada para 2027 (13/12/2026, proposta 2 do Raio-X de 13/12):
+ *  - **O dia é o de Brasília**, não o UTC. Com `toISOString()`, a partir das 21h
+ *    de 31/12 o site já calcularia com as tabelas do ano seguinte.
+ *  - **Entre as que valem no dia, ganha a de início mais recente.** Antes era a
+ *    primeira da lista: acrescentar `TABELAS_2027` sem fechar a `vigenciaFim` de
+ *    2026 deixaria o site em 2026 o ano inteiro. Fechar a vigência continua
+ *    sendo o certo (é a informação verdadeira), mas o esquecimento não quebra.
  */
 export function getTabelasVigentes(
   data: Date = new Date(),
   historico: TabelasLegislativas[] = TABELAS_HISTORICAS,
 ): TabelasLegislativas {
-  const iso = data.toISOString().slice(0, 10)
-  const vigente = historico.find((t) => {
-    const dentro = iso >= t.vigenciaInicio
-    const aindaValida = t.vigenciaFim === null || iso <= t.vigenciaFim
-    return dentro && aindaValida
-  })
+  const iso = data.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+  let vigente: TabelasLegislativas | undefined
+  for (const t of historico) {
+    const valeNoDia = iso >= t.vigenciaInicio && (t.vigenciaFim === null || iso <= t.vigenciaFim)
+    if (valeNoDia && (!vigente || t.vigenciaInicio > vigente.vigenciaInicio)) vigente = t
+  }
 
   // Fallback determinístico: a lista de tabelas é não-vazia por construção.
   return vigente ?? (historico[historico.length - 1] as TabelasLegislativas)
+}
+
+/**
+ * Tabelas de um dia do calendário ("AAAA-MM-DD", data de Brasília): a **data do evento**,
+ * não a de hoje (decisão do Paulo, 13/12/2026, opção (a) de `docs/virada-2027.md`). Uma
+ * rescisão com saída em 30/06/2026 sai com as tabelas de 2026 mesmo calculada em 2027,
+ * como na folha de verdade. Meio-dia em Brasília (UTC−3, sem horário de verão desde 2019)
+ * para não cair no dia vizinho.
+ */
+export function getTabelasDoDia(
+  iso: string,
+  historico: TabelasLegislativas[] = TABELAS_HISTORICAS,
+): TabelasLegislativas {
+  return getTabelasVigentes(new Date(`${iso}T12:00:00-03:00`), historico)
 }
 
 export interface DetalheFaixaINSS {

@@ -387,6 +387,12 @@ Componentes globais: `Header`, `Footer`, `PageSeo`, `JsonLd`.
   Removido (thresholds do vitest.config.ts + step do CI trocado para `test` sem `--coverage`) a
   pedido do Paulo — o Recibo Fácil não usa esse tipo de gate de cobertura, e aqui também não.
   `test:coverage` continua disponível localmente como relatório informativo, só não falha mais.
+- **Tabelas legais por vigência, no dia de Brasília** (13/12/2026) — `getTabelasVigentes()` escolhe, entre as tabelas
+  de `TABELAS_HISTORICAS` que valem no dia de Brasília, a de `vigenciaInicio` mais recente. Ano novo = acrescentar
+  `TABELAS_<ano>` e fechar a `vigenciaFim` da anterior; os formulários trocam sozinhos à 0h de 01/01. Os textos, títulos e
+  exemplos não trocam sozinhos: roteiro em [`docs/virada-2027.md`](docs/virada-2027.md). **Rescisão, 13º e férias usam a
+  tabela da data do evento** (`getTabelasDoDia`: saída, 20/12 do ano do 13º, pagamento das férias), decisão do Paulo em
+  13/12/2026; salário líquido, INSS, IRRF e hora extra usam a de hoje. Motor novo com data de evento segue a mesma regra.
 - **Tailwind 3** (não v4) — compatibilidade com Recibo Fácil.
 - **`exactOptionalPropertyTypes: true`** no TypeScript — não passar `undefined` para props
   opcionais; construir objetos condicionalmente antes de chamar funções do core.

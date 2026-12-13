@@ -112,6 +112,13 @@
       "base": "0 (publicada em 03/12, ~18h45)",
       "leitura": "2026-12-31",
       "status": "em andamento; v0.49.2 pronta no working tree em 03/12, falta o deploy e o IndexNow do post"
+    },
+    {
+      "entrega": "Virada 2027 no dia da publicação (Raio-X de 13/12, proposta 2): motor pronto na v0.50.2; tabelas, exemplos e títulos de INSS, salário líquido e IRRF quando saírem o decreto e a portaria (docs/virada-2027.md)",
+      "medir": "Cliques e impressões no BWT de /calculadora/inss, /calculadora/salario-liquido e /calculadora/irrf nas duas semanas depois da publicação; sessões no GA4",
+      "base": "BWT semana de 04/12: INSS 1 clique / 153 impressões (7º); IRRF 1 / 146 (9º); salário líquido 1 / 59 (7º). GA4 06–12/12: INSS 11 sessões (10 do Bing). GSC 13/11–10/12: salário líquido 98 @ 17,7; IRRF 51 @ 38,5",
+      "leitura": "2027-01-20",
+      "status": "preparado em 13/12 (v0.50.2): getTabelasVigentes pelo dia de Brasília e pela vigência mais recente; rescisão, 13º e férias com a tabela da data do evento (decisão do Paulo). Decreto e portaria ainda não publicados"
     }
   ]
 }

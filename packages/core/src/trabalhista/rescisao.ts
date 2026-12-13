@@ -17,11 +17,7 @@
  */
 
 import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import {
-  calcularINSSProgressivo,
-  calcularIRRFMensal,
-  getTabelasVigentes,
-} from '../tabelas'
+import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasDoDia } from '../tabelas'
 import {
   anosCompletos,
   arredondar,
@@ -317,7 +313,12 @@ export function calcularRescisao(params: RescisaoParams): ResultadoOuErro<Rescis
 
   const anos = anosCompletos(dataAdm, dataResc)
   const mesesTrabalhados = mesesEntre(dataAdm, dataResc)
-  const dataReferencia = getTabelasVigentes().vigenciaInicio
+  // Tabelas da data da saída, não de hoje (13/12/2026, opção (a) de docs/virada-2027.md): o
+  // INSS é da competência da rescisão. O IRRF é por regime de caixa e o pagamento pode cair
+  // até 10 dias depois (CLT art. 477, §6º); uma saída no fim de dezembro paga em janeiro teria
+  // o IRRF pela tabela do ano seguinte. Fica com a data da saída, que é o que o formulário pede.
+  const tabelas = getTabelasDoDia(params.dataRescisao)
+  const dataReferencia = tabelas.vigenciaInicio
   // O 13º da rescisão começa em 1º de janeiro do ano da saída, ou na admissão
   // se ela foi nesse mesmo ano.
   const inicioAnoRescisao = new Date(dataResc.getFullYear(), 0, 1, 12)
@@ -408,17 +409,19 @@ export function calcularRescisao(params: RescisaoParams): ResultadoOuErro<Rescis
     // Aviso indenizado, férias indenizadas com 1/3 e multa do FGTS ficam fora
     // das duas bases (Lei 7.713/1988, art. 6º, V; Súmula 386 do STJ).
     const dependentes = params.numeroDependentesIRRF ?? 0
-    const inssSaldo = calcularINSSProgressivo(saldoSalario).valorINSS
-    const inss13 = calcularINSSProgressivo(decimoTerceiro).valorINSS
+    const inssSaldo = calcularINSSProgressivo(saldoSalario, tabelas).valorINSS
+    const inss13 = calcularINSSProgressivo(decimoTerceiro, tabelas).valorINSS
     const irrfSaldo = calcularIRRFMensal({
       salarioBruto: saldoSalario,
       inss: inssSaldo,
       numeroDependentes: dependentes,
+      tabelas,
     }).valorIRRF
     const irrf13 = calcularIRRFMensal({
       salarioBruto: decimoTerceiro,
       inss: inss13,
       numeroDependentes: dependentes,
+      tabelas,
     }).valorIRRF
     const valorINSS = arredondar(inssSaldo + inss13)
     const valorIRRF = arredondar(irrfSaldo + irrf13)

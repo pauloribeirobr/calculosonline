@@ -43,7 +43,7 @@
  */
 
 import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { calcularINSSProgressivo, calcularIRRFMensal } from '../tabelas'
+import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasDoDia } from '../tabelas'
 import { arredondar, dividir, formatarBRL, hojeISO, validarSalario } from '../utils'
 
 export interface FeriasParams {
@@ -61,6 +61,12 @@ export interface FeriasParams {
    * 134, §1º). Ausente: o período inteiro (direito menos os dias vendidos).
    */
   diasGozo?: number
+  /**
+   * Data do pagamento ("AAAA-MM-DD"; CLT art. 145: até 2 dias antes do início). Escolhe as
+   * tabelas de INSS e IRRF (13/12/2026, opção (a) de docs/virada-2027.md). Default: hoje, em
+   * Brasília — o formulário não pede a data.
+   */
+  dataPagamento?: string
 }
 
 /** Mínimo de cada período fracionado — CLT art. 134, §1º. */
@@ -130,6 +136,13 @@ function avisoFracionamento(diasAgora: number, diasRestantes: number, diasAbono:
   return `Férias fracionadas (CLT art. 134, §1º): este recibo paga ${diasAgora} dias + 1/3 e ficam ${diasRestantes} dias para os próximos períodos, com no mínimo ${MIN_DIAS_PERIODO_FRACIONADO} dias cada. ${regra14} O fracionamento depende da sua concordância, e as férias não podem começar nos 2 dias antes de feriado ou do descanso semanal.${abono}`
 }
 
+/** "AAAA-MM-DD" de um dia que existe (30/02 não passa). */
+function ehDataIso(iso: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false
+  const d = new Date(`${iso}T12:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso
+}
+
 export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResultado> {
   const erros: ErroValidacao[] = []
   const erroSalario = validarSalario(params.salarioBruto)
@@ -147,10 +160,14 @@ export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResu
       mensagem: 'Número de dependentes não pode ser negativo',
     })
   }
+  if (params.dataPagamento !== undefined && !ehDataIso(params.dataPagamento)) {
+    erros.push({ campo: 'dataPagamento', mensagem: 'Data do pagamento inválida' })
+  }
   if (erros.length > 0) return { sucesso: false, erros }
 
   const diasDireito = diasFeriasPorFaltas(params.diasFaltas)
-  const dataReferencia = hojeISO()
+  const dataReferencia = params.dataPagamento ?? hojeISO()
+  const tabelas = getTabelasDoDia(dataReferencia)
 
   if (diasDireito === 0) {
     return {
@@ -252,7 +269,10 @@ export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResu
   // Só a remuneração de férias gozadas + terço é tributável: o abono é isento
   // por lei e a dobra do art. 137 é indenização (ver cabeçalho).
   const baseTributavel = arredondar(salarioFerias + adicionalTerco)
-  const { valorINSS: descontoINSS, detalhamento: detINSS } = calcularINSSProgressivo(baseTributavel)
+  const { valorINSS: descontoINSS, detalhamento: detINSS } = calcularINSSProgressivo(
+    baseTributavel,
+    tabelas,
+  )
   const {
     valorIRRF: descontoIRRF,
     baseCalculo: baseIRRF,
@@ -264,6 +284,7 @@ export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResu
     salarioBruto: baseTributavel,
     inss: descontoINSS,
     numeroDependentes,
+    tabelas,
   })
   const totalLiquido = arredondar(totalBruto - descontoINSS - descontoIRRF)
 

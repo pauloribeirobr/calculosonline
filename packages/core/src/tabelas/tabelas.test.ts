@@ -88,6 +88,39 @@ describe('getTabelasVigentes', () => {
     expect(getTabelasVigentes(new Date('2025-06-15'), historico)).toBe(tabela2025)
     expect(getTabelasVigentes(new Date('2026-06-15'), historico)).toBe(TABELAS_2026)
   })
+
+  // Virada para 2027 (13/12/2026): a tabela hipotética abaixo só testa a troca de ano; os
+  // números de 2027 entram quando o decreto e a portaria saírem (docs/virada-2027.md).
+  describe('virada de ano', () => {
+    const tabela2027: typeof TABELAS_2026 = {
+      ...TABELAS_2026,
+      vigenciaInicio: '2027-01-01',
+      salarioMinimo: 9999,
+    }
+
+    it('31/12 às 21h30 em Brasília (00h30 UTC de 01/01) ainda é 2026', () => {
+      const historico = [{ ...TABELAS_2026, vigenciaFim: '2026-12-31' }, tabela2027]
+      const t = getTabelasVigentes(new Date('2027-01-01T00:30:00Z'), historico)
+      expect(t.vigenciaInicio).toBe('2026-01-01')
+    })
+
+    it('01/01 à 0h30 em Brasília já é 2027', () => {
+      const historico = [{ ...TABELAS_2026, vigenciaFim: '2026-12-31' }, tabela2027]
+      expect(getTabelasVigentes(new Date('2027-01-01T03:30:00Z'), historico)).toBe(tabela2027)
+    })
+
+    it('2027 vale mesmo se a vigência de 2026 ficar aberta (vigenciaFim null)', () => {
+      const historico = [TABELAS_2026, tabela2027]
+      expect(getTabelasVigentes(new Date('2027-02-10T15:00:00Z'), historico)).toBe(tabela2027)
+      expect(getTabelasVigentes(new Date('2026-12-20T15:00:00Z'), historico)).toBe(TABELAS_2026)
+    })
+
+    it('a ordem da lista não importa', () => {
+      const historico = [tabela2027, TABELAS_2026]
+      expect(getTabelasVigentes(new Date('2027-02-10T15:00:00Z'), historico)).toBe(tabela2027)
+      expect(getTabelasVigentes(new Date('2026-12-20T15:00:00Z'), historico)).toBe(TABELAS_2026)
+    })
+  })
 })
 
 describe('PISOS_REGIONAIS_2026', () => {
