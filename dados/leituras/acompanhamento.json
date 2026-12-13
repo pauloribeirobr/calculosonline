@@ -13,28 +13,28 @@
       "medir": "PageSpeed celular (3 rodadas) do post do 13º proporcional, de uma calculadora e do hub: nota, LCP, CLS",
       "base": "post do 13º proporcional antes: notas 98/81/88/81/75, LCP até 4,5 s, CLS até 0,20. Com a v0.46.0: 86/92/86, LCP 0,9 s, CLS 0,273 (fonte)",
       "leitura": "2026-12-11",
-      "status": "resolvido em 27/11 (3 rodadas por página): post do 13º proporcional 100/100/99; ferias-e-decimo-terceiro 98/99/99; hub 100/97/100; home 98/98/100; FGTS 100/100/99; /feriados 100/91/100 — LCP 0,9 s em todas, CLS 0 (0,026 em 2 rodadas do /feriados). Confirmar na medição mensal de dezembro"
+      "status": "passou: medição mensal de 01/12 (celular) 100/100/99/100 e 93 no Tesouro Reserva (TBT 270 ms), LCP 0,9 s, CLS 0. Lida no Raio-X de 13/12; sai na próxima rodada"
     },
     {
-      "entrega": "/feriados responde \"amanhã é feriado?\" (v0.46.0, no ar em 27/11)",
+      "entrega": "/feriados responde \"amanhã é feriado?\" (v0.46.0 em 27/11; F96 / v0.50.0, resposta no HTML do servidor, pronta em 13/12)",
       "medir": "Cliques e impressões do /feriados no BWT (seção 5 do Raio-X), sobretudo na semana do próximo feriado",
-      "base": "semana de 20/11: 1.036 impressões, 1 clique, posição 8",
+      "base": "semana de 20/11: 1.036 impressões, 1 clique, posição 8. Semana de 04/12: 529 impressões, 1 clique, 8º; família \"amanhã é feriado\" (semana de 11/12) ~1.300 impressões, 0 cliques, 6º–8º",
       "leitura": "2026-12-30",
-      "status": "no ar e conferido; IndexNow enviado em 27/11; o próximo feriado nacional é 25/12"
+      "status": "F96 pronta no working tree em 13/12; falta o deploy (antes de 20/12) e o IndexNow do /feriados. Antes dela, o robô recebia \"Conferindo a data de hoje…\". Próximo feriado nacional: 25/12"
     },
     {
       "entrega": "Links internos para as páginas fora do índice (v0.46.2, no ar em 27/11)",
       "medir": "Estado na inspeção; sessões da ferias-e-decimo-terceiro no Bing não podem cair",
       "base": "rodapé sem as duas; home só na grade (1 link cada); relacionadas: 2 (férias + 13º) e 1 (Tesouro Reserva); post do 13º proporcional não aparecia na férias + 13º; 50 sessões/semana na férias + 13º (GA4) e 38 cliques no Bing",
       "leitura": "2026-12-11",
-      "status": "no ar e conferido; IndexNow das 47 URLs em 27/11. As 5 páginas já entraram no índice no mesmo dia; medir se a posição/impressão no Google aparece e se o Bing não cai. Raio-X de 30/11: Bing não caiu (ferias-e-decimo-terceiro 40 cliques, 725 impressões, 5º; GA4 62 entradas)"
+      "status": "passou: o Bing não caiu (semana de 04/12: ferias-e-decimo-terceiro 48 cliques, 965 impressões, 5º; post do 13º proporcional 24 cliques); 48 de 48 no índice do Google. Lida no Raio-X de 13/12; sai na próxima rodada"
     },
     {
       "entrega": "F84 — taxas em porcentagem (CDB, Tesouro Direto, poupança), no ar em 27/11",
       "medir": "Posição e impressões no GSC; cliques no BWT; sessões com cálculo das três no GA4",
       "base": "GSC 18–24/11: CDB 22 @ 12,5; Tesouro Direto 112 @ 19,2; poupança 18 @ 22. GA4 20–26/11: CDB 5 na página / 2 com cálculo",
       "leitura": "2026-12-11",
-      "status": "não mexer em título de CDB e Tesouro Direto até a leitura"
+      "status": "passou (Raio-X de 13/12, GSC 04–10/12): Tesouro Direto 1.103 @ 9,6; poupança 210 @ 17,9; CDB 52 @ 9,8. GA4 06–12/12: CDB 9 na página / 6 com cálculo. Liberado mexer em título de CDB e Tesouro Direto"
     },
     {
       "entrega": "F70 — clique morto (o valor clicado copia)",
@@ -48,7 +48,7 @@
       "medir": "Impressões no GSC e sessões no GA4 de /calculadora/tesouro-reserva",
       "base": "0 impressões (não reconhecida pelo Google em 27/11); 2 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "indexada no Google em 27/11 (rastreada às 19:54); 146 impressões @ 6,9 e 1 clique em 28/11; 7 sessões em 23–29/11 (4 com cálculo); Raio-X de 01/12: 146, 267 e 242 impressões em 28, 29 e 30/11 (os dois últimos ainda não finais), posição 6,2–6,9, 8 cliques de 28/11 a 01/12; 12 sessões na página em 24–30/11 (8 com cálculo)"
+      "status": "indexada em 27/11; Raio-X de 13/12: GSC 04–10/12 1.169 impressões @ 6,6 e 6 cliques (1.491 @ 6,4); GA4 06–12/12 11 sessões na página, 9 com cálculo (20/17)"
     },
     {
       "entrega": "Canal: V1 (Tesouro Reserva), publicada em 25/11",
@@ -69,7 +69,7 @@
       "medir": "Impressões e posição no GSC das consultas \"quanto rende 10 mil/100 mil … por mês\" e da página /calculadora/tesouro-reserva",
       "base": "28/11 (1º dia no índice): página 146 impressões @ 6,9; \"quanto rende 100 mil no tesouro reserva por mês\" 3 @ 10,3; \"quanto rende 10 mil no tesouro reserva por mês\" 2 @ 10; \"simulador tesouro reserva\" 7 @ 8,6",
       "leitura": "2026-12-14",
-      "status": "pronto no working tree em 01/12; falta o deploy e o IndexNow. 01/12 (28/11–01/12, com dias não finais): \"quanto rende 100 mil … por mês\" 6 @ 10,2; \"quanto rende 100 mil no tesouro reserva\" 6 @ 9,8; \"… 10 mil … por mês\" 3 @ 7; \"tesouro reserva simulador\" 11 @ 8"
+      "status": "neutro (Raio-X de 13/12, GSC 27/11–11/12): \"quanto rende 100 mil … por mês\" 11 @ 10,3; \"quanto rende 100 mil no tesouro reserva\" 21 @ 10,2; \"… 10 mil … por mês\" 3 @ 7; \"tesouro reserva simulador\" 45 @ 8,8 (3 cliques). Posição das consultas \"por mês\" parada em ~10. A página caiu de ~260 impressões/dia (29/11–04/12) para ~110 (08–11/12) com a posição em 6,1–7,1: é a demanda pelo produto que cai. Sai na próxima rodada"
     },
     {
       "entrega": "Canal: V3 (férias e 13º juntos), publicada em 01/12",

@@ -12,6 +12,8 @@
  * de 2028 aparecer (fim de 2027), basta acrescentar aqui.
  */
 
+import { formatarDataExtenso, type RespostaDoDia } from '@calculosonline/core/tempo'
+
 export const ANOS_FERIADOS = [2026, 2027] as const
 
 export type AnoFeriados = (typeof ANOS_FERIADOS)[number]
@@ -36,6 +38,79 @@ export const FERIADOS_DATA_ATUALIZACAO = '2026-10-04'
  * Última mudança da página de entrada `/feriados` (lastmod e selo dela). Separada da revisão
  * das leis acima, que vale para as páginas de cada ano. 27/11/2026: passa a responder
  * "amanhã é feriado?" (o BWT da semana de 20/11 mostrou 1.036 impressões e 1 clique, com
- * "amanhã é feriado nacional", "feriado amanhã", "hoje é feriado?").
+ * "amanhã é feriado nacional", "feriado amanhã", "hoje é feriado?"). 13/12/2026: a resposta
+ * do dia passa a vir no HTML do servidor (abaixo).
  */
-export const FERIADOS_ENTRADA_ATUALIZACAO = '2026-11-27'
+export const FERIADOS_ENTRADA_ATUALIZACAO = '2026-12-13'
+
+/**
+ * Título, descrição e H1 do `/feriados` com a resposta do dia (13/12/2026, proposta 1 do
+ * Raio-X de 13/12). No BWT da semana de 11/12, "amanhã é feriado" e variações tiveram ~1.300
+ * impressões em 6º–8º e nenhum clique: o robô recebia "Conferindo a data de hoje…", e os dois
+ * primeiros (feriado.net, feriadosapi.com) põem a data de amanhã no título e a resposta no H1.
+ *
+ * **Cada texto leva a data a que se refere.** A página é refeita de hora em hora, e uma cópia
+ * em cache pode ter algumas horas; com a data escrita, ela fica desatualizada, mas não errada.
+ */
+const TITULO_MAX = 62 // sem o " | Calculos Online" do template, que soma 18; cabe "Sim: Confraternização Universal"
+
+function dataCurta(iso: string): string {
+  const [a, m, d] = iso.split('-')
+  return `${d}/${m}/${a}`
+}
+
+function diaMes(iso: string): string {
+  return dataCurta(iso).slice(0, 5)
+}
+
+function quando(diasAte: number): string {
+  return diasAte === 1 ? 'amanhã' : `daqui a ${diasAte} dias`
+}
+
+export function tituloDoDia(r: RespostaDoDia): string {
+  if (r.feriadoHoje && !r.feriadoAmanha) {
+    const t = `Hoje é Feriado? (${dataCurta(r.hoje)}) Sim: ${r.feriadoHoje.nome}`
+    return t.length <= TITULO_MAX
+      ? t
+      : `Hoje é Feriado? (${dataCurta(r.hoje)}) Sim, Feriado Nacional`
+  }
+  const base = `Amanhã é Feriado? (${dataCurta(r.amanha)})`
+  if (r.feriadoAmanha) {
+    const t = `${base} Sim: ${r.feriadoAmanha.nome}`
+    return t.length <= TITULO_MAX ? t : `${base} Sim, Feriado Nacional`
+  }
+  const t = r.proximo
+    ? `${base} Não. Próximo: ${r.proximo.feriado.nome}, ${diaMes(r.proximo.feriado.data)}`
+    : ''
+  return t && t.length <= TITULO_MAX ? t : `${base} Não é Feriado Nacional`
+}
+
+export function descricaoDoDia(r: RespostaDoDia): string {
+  const partes: string[] = []
+  if (r.feriadoHoje) {
+    partes.push(
+      `Sim: hoje, ${formatarDataExtenso(r.hoje)}, é ${r.feriadoHoje.nome}, feriado nacional.`,
+    )
+  }
+  partes.push(
+    r.feriadoAmanha
+      ? `Amanhã, ${formatarDataExtenso(r.amanha)}, é feriado nacional: ${r.feriadoAmanha.nome}.`
+      : `Amanhã, ${formatarDataExtenso(r.amanha)}, não é feriado nacional.`,
+  )
+  if (r.proximo && !r.feriadoAmanha) {
+    partes.push(
+      `O próximo é ${r.proximo.feriado.nome}, ${formatarDataExtenso(r.proximo.feriado.data)}, ${quando(r.proximo.diasAte)}.`,
+    )
+  }
+  partes.push(`Calendário de ${ANOS_FERIADOS.join(' e ')}, com a lei de cada data.`)
+  return partes.join(' ')
+}
+
+export function h1DoDia(r: RespostaDoDia): string {
+  if (r.feriadoHoje && !r.feriadoAmanha) {
+    return `Hoje é feriado? Sim: ${diaMes(r.hoje)} é ${r.feriadoHoje.nome}`
+  }
+  return r.feriadoAmanha
+    ? `Amanhã é feriado? Sim: ${diaMes(r.amanha)} é ${r.feriadoAmanha.nome}`
+    : `Amanhã é feriado? Não: ${diaMes(r.amanha)} não é feriado nacional`
+}

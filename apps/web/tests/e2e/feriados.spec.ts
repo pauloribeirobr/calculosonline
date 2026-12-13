@@ -163,9 +163,54 @@ test.describe('amanhã é feriado?', () => {
     await expect(page.getByTestId('resposta-amanha')).toHaveText('Amanhã não é feriado nacional.')
   })
 
-  test('o título e o H1 trazem a pergunta', async ({ page }) => {
+  test('o título e o H1 trazem a pergunta e a data', async ({ page }) => {
     await page.goto('/feriados')
-    await expect(page).toHaveTitle(/Hoje ou Amanhã é Feriado\?/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('amanhã é feriado?')
+    const { amanha } = datasDeBrasilia()
+    await expect(page).toHaveTitle(
+      new RegExp(`(Amanhã|Hoje) é Feriado\\? \\(\\d{2}/\\d{2}/\\d{4}\\) (Sim|Não)`),
+    )
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/é feriado\? (Sim|Não)/)
+    // Num dia comum, o título leva a data de amanhã.
+    const titulo = await page.title()
+    if (titulo.startsWith('Amanhã')) expect(titulo).toContain(`(${amanha})`)
+  })
+})
+
+// 13/12/2026 (Raio-X de 13/12, proposta 1): ~1.300 impressões de "amanhã é feriado" no Bing e 0
+// cliques, porque o robô recebia "Conferindo a data de hoje…". A resposta agora vem no HTML do
+// servidor. Lido sem JavaScript, como o robô de busca lê.
+function datasDeBrasilia() {
+  const iso = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+  const br = (s: string) => s.split('-').reverse().join('/')
+  const hoje = iso(new Date())
+  const amanha = new Date(`${hoje}T12:00:00Z`)
+  amanha.setUTCDate(amanha.getUTCDate() + 1)
+  return { hoje: br(hoje), amanha: br(iso(amanha)) }
+}
+
+test.describe('amanhã é feriado? no HTML do servidor', () => {
+  test('o HTML já traz a resposta, sem esperar o navegador', async ({ request }) => {
+    const html = await (await request.get('/feriados')).text()
+    expect(html).not.toContain('Conferindo a data de hoje')
+    expect(html).toContain('data-testid="resposta-amanha"')
+    expect(html).toMatch(/Amanhã (é feriado: |não é feriado nacional)/)
+    expect(html).toMatch(/<title>(Amanhã|Hoje) é Feriado\? \(\d{2}\/\d{2}\/\d{4}\)/)
+    expect(html).toMatch(
+      /<meta name="description" content="[^"]*(Amanhã|hoje), [^,]+, \d+ de/,
+    )
+  })
+
+  test('as páginas de cada ano continuam respondendo só no navegador', async ({ request }) => {
+    const html = await (await request.get('/feriados/2026')).text()
+    expect(html).toContain('Conferindo a data de hoje')
+  })
+
+  test('cópia de outro dia: o navegador troca a resposta pela data de Brasília', async ({
+    page,
+  }) => {
+    // O servidor responde pela data real; o relógio do navegador está na véspera do Natal.
+    await page.clock.setFixedTime(new Date('2026-12-24T15:00:00Z'))
+    await page.goto('/feriados')
+    await expect(page.getByTestId('resposta-amanha')).toHaveText('Amanhã é feriado: Natal.')
   })
 })

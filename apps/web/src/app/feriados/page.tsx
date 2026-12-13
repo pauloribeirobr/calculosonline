@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { UpdatedBadge } from '@calculosonline/ui'
-import { listarFeriados, diasUteisPorMes } from '@calculosonline/core/tempo'
+import { listarFeriados, diasUteisPorMes, respostaDoDia } from '@calculosonline/core/tempo'
+import { hojeISO } from '@calculosonline/core/utils'
 import { buildMetadata } from '@/lib/seo'
 import {
   ANOS_FERIADOS,
   FERIADOS_ENTRADA_ATUALIZACAO,
   FERIADOS_PATH,
+  descricaoDoDia,
+  h1DoDia,
   pathDoAno,
+  tituloDoDia,
 } from '@/lib/feriados'
 import { Breadcrumbs } from '@/components/common/Breadcrumbs'
 import { CategoryIcon } from '@/components/common/CalculatorIcon'
@@ -24,28 +28,50 @@ import { HojeEFeriado } from '@/components/feriados/HojeEFeriado'
  * 27/11/2026: título, descrição, H1 e o quadro do topo respondem também "amanhã é feriado?".
  * No BWT da semana de 20/11 a página teve 1.036 impressões e 1 clique na posição 8, com
  * "amanhã é feriado nacional", "feriado amanhã", "feriado essa semana", "hoje é feriado?".
+ *
+ * 13/12/2026: a resposta do dia vem no HTML do servidor (título com a data de amanhã,
+ * descrição, H1 e o quadro), e a página é refeita de hora em hora. Antes o robô recebia
+ * "Conferindo a data de hoje…", e ~1.300 impressões de "amanhã é feriado" no Bing deram 0
+ * cliques (Raio-X de 13/12, proposta 1). O quadro continua conferindo a data no navegador.
  */
 
-const TITULO = 'Hoje ou Amanhã é Feriado? Feriados Nacionais 2026 e 2027'
-const DESCRICAO =
+export const revalidate = 3600
+
+/** Usada quando a data não se resolve (não deveria acontecer). */
+const TITULO_FIXO = 'Hoje ou Amanhã é Feriado? Feriados Nacionais 2026 e 2027'
+const DESCRICAO_FIXA =
   'Veja se hoje ou amanhã é feriado nacional e quantos dias faltam para o próximo. Calendário completo de 2026 e 2027, com a lei de cada data e os dias úteis do ano.'
 
-export const metadata: Metadata = buildMetadata({
-  title: TITULO,
-  description: DESCRICAO,
-  keywords: [
-    'feriados',
-    'hoje é feriado',
-    'amanhã é feriado',
-    'feriado amanhã',
-    'feriado essa semana',
-    'próximo feriado',
-    'feriados nacionais',
-  ],
-  path: FERIADOS_PATH,
-})
+function textosDoDia() {
+  const resposta = respostaDoDia(hojeISO())
+  return {
+    resposta,
+    titulo: resposta ? tituloDoDia(resposta) : TITULO_FIXO,
+    descricao: resposta ? descricaoDoDia(resposta) : DESCRICAO_FIXA,
+    h1: resposta ? h1DoDia(resposta) : 'Feriados nacionais: hoje ou amanhã é feriado?',
+  }
+}
+
+export function generateMetadata(): Metadata {
+  const { titulo, descricao } = textosDoDia()
+  return buildMetadata({
+    title: titulo,
+    description: descricao,
+    keywords: [
+      'feriados',
+      'hoje é feriado',
+      'amanhã é feriado',
+      'feriado amanhã',
+      'feriado essa semana',
+      'próximo feriado',
+      'feriados nacionais',
+    ],
+    path: FERIADOS_PATH,
+  })
+}
 
 export default function FeriadosPage() {
+  const { resposta, titulo, descricao, h1 } = textosDoDia()
   const anos = ANOS_FERIADOS.map((ano) => ({
     ano,
     feriados: listarFeriados(ano).length,
@@ -56,8 +82,8 @@ export default function FeriadosPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-4 py-6">
       <PageSeo
-        title={TITULO}
-        description={DESCRICAO}
+        title={titulo}
+        description={descricao}
         path={FERIADOS_PATH}
         breadcrumbs={[
           { name: 'Início', path: '/' },
@@ -76,12 +102,10 @@ export default function FeriadosPage() {
         <div className="flex items-start gap-3 md:gap-4">
           <CategoryIcon categoria="tempo" size="xl" />
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold leading-tight text-gray-900 md:text-3xl">
-              Feriados nacionais: hoje ou amanhã é feriado?
-            </h1>
+            <h1 className="text-2xl font-bold leading-tight text-gray-900 md:text-3xl">{h1}</h1>
             <p className="mt-2 text-sm text-gray-600 md:text-base">
-              Se hoje ou amanhã é feriado, quando é o próximo e o calendário completo de cada ano,
-              com a lei que cria cada data.
+              Feriados nacionais: se hoje ou amanhã é feriado, quando é o próximo e o calendário
+              completo de cada ano, com a lei que cria cada data.
             </p>
           </div>
         </div>
@@ -90,7 +114,7 @@ export default function FeriadosPage() {
         </div>
       </header>
 
-      <HojeEFeriado />
+      <HojeEFeriado inicial={resposta} />
 
       <section aria-labelledby="por-ano">
         <h2 id="por-ano" className="text-lg font-bold text-gray-900">

@@ -16,6 +16,11 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **13/12/2026 — Raio-X de 06–12/12 feito (`docs/semanas/2026-12-13.md`).** Propostas aguardando: (1) /feriados com a
+  resposta no HTML antes de 20/12 (Natal); (2) virada 2027 no dia da publicação. Manutenção: IPCA 4,63% → 4,82%, H1 do
+  Tesouro Reserva. Canal parado desde 03/12 (V6 e V7 não saíram). IndexNow das rodadas de 02–03/12 sem confirmação.
+  **13/12: F96 (v0.50.0, /feriados com a resposta no HTML) e IPCA 4,82% (v0.50.1) prontos no working tree.** Deploy antes
+  de 20/12; depois `pnpm --filter web indexnow /feriados cdb poupanca tesouro-direto tesouro-reserva /blog/quanto-rende-10-mil-na-poupanca`.
 - **02/12/2026 — PRÓXIMOS PASSOS (retomar aqui).** No ar em PRD: v0.47.0 (F92), v0.47.1 (virada Tesouro × CDB) e
   v0.48.0 (F93: vídeo no post; V2 no post do 13º, V3 no do salário depois das férias). V4 publicada no canal.
   1. **IndexNow pendente (3 rodadas, o Paulo roda):**
@@ -1425,6 +1430,44 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-13 — Raio-X de 06 a 12/12: 1.300 impressões de "amanhã é feriado" no Bing e nenhum clique
+
+Pedido do Paulo ("Faça o raio x"). Boletim em `docs/semanas/2026-12-13.md` (`node dados/semana.mjs --fim 2026-12-13`, sem
+`--serp`: a seção 6 é a rodada de 11/12, reaproveitada, 29 créditos já gastos naquele dia). O boletim de 11/12 (04–10/12) foi
+gerado sem a seção 10 e ficou no working tree. Desempenho de IA do BWT e mapa de calor do Clarity não entraram (sem export
+novo em `gsc/`). Nenhuma gravação nem teste em produção na semana; nenhum vídeo desde 03/12.
+
+**Números brutos.** GA4 06–12/12: 232 sessões (239; média 4 sem. 168), 208 usuários, 143 engajadas, 90 com cálculo (96), 203
+cálculos (229), 3 compartilhamentos, 2 salvos, **31 `result_copied` (5)**, 2 erros de formulário, 0 exception, 10
+resource_error (7 na home, Chrome, robô). Cálculo ÷ sessões 38,8%. Por dia (dom → sáb): 16, 42, 48, 34, 42, 36, 14 (sábado
+anterior 15). Canais: Organic Search 145 (174), Direct 70 (59), AI Assistant 10 (5), Unassigned 5, Organic Video 2. Origens:
+`bing` 102, Direct 70, `br.search.yahoo.com` 22, `google` 20 (32), `chatgpt.com` 10 (férias + 13º 5, datas 4, CDB 1). Direct
+do exterior 60 → **172 sessões de gente** (189). Entradas: férias + 13º 39 (51), home 33, rescisão 14 (4; **10 são Direct do
+exterior**), post do 13º proporcional 11 (23), INSS 11 (2; **10 do Bing Brasil no PC, 9 engajadas**), /feriados 11 (1; 8
+Direct dos EUA), Tesouro Reserva 10 (18). GSC 04–10/12: 16 cliques (26), 5.289 impressões (5.762), CTR 0,30%, posição 11,3.
+Tesouro Reserva 1.169 @ 6,6 (1.491 @ 6,4), 6 cliques; Tesouro Direto 1.103 @ 9,6 (733 @ 11,3); datas 1.033 @ 8,5; porcentagem
+451; margem 353; poupança 210 @ 17,9 (108 @ 20,5); rescisão 142 @ 43,1; 13º 110 @ 22,6 (172 @ 15,6); CDB 52 @ 9,8.
+**Tesouro Reserva por dia, 27/11 → 11/12:** 3, 146, 267, 242, 299, 274, 260, 234, 180, 199, 244, 112, 104, 96, 122, posição
+6,1–7,1 o tempo todo (cai a demanda, não a posição). Indexação 48 de 48. BWT 05–11/12: 119 cliques (119), 6.520 impressões
+(4.546), CTR 1,8%; semana de 04/12: férias + 13º 48 cliques / 965 impressões (5º), post do 13º proporcional 24 / 804,
+/feriados 1 / 529, hora extra 8 / 390, FGTS 9 / 306, INSS 1 / 153; semana de 11/12: "amanhã é feriado" 285, "feriado amanha"
+212, "hoje é feriado?" 157, "amanha é feriado" 109, mais 11 variações, todas 0 clique em 6º–8º; "calculadora inss" 34 @ 9
+(nova). Bingbot 1.158 páginas, 12 4xx. Vídeos: V1 30 + 184, V2 90 + 571, V3 5 + "—", V4 3 + 101, V5 11 + "—"; 2 sessões das
+campanhas. Clarity: 193 sessões, clique morto 18,7% (15,8%), férias + 13º no PC 35,1% (amostra 37), INSS no PC 33,3% (12).
+Banco Central em 13/12: Selic 13,75% (vale até 27/01/2027), CDI 13,65%, **IPCA 12 meses 4,82%** (nov/2026; o site usa 4,63%).
+
+**Concorrentes.** No Bing, "amanhã é feriado" é de feriado.net e feriadosapi.com: data de amanhã no título, "NÃO é feriado
+nacional" no H1 e na descrição, página refeita a cada poucas horas e feriados municipais (76 a 100 cidades). O nosso
+/feriados entrega ao robô "Conferindo a data de hoje…" (a resposta é só do navegador, `HojeEFeriado.tsx`), e a cópia na
+Vercel tinha 9 dias (`age: 794788`). Em "calculadora inss", todos com "2026" no título, como o nosso.
+
+**Propostas (aguardando o Paulo):** (1) /feriados com data e resposta no título, descrição e H1, renderizados no servidor com
+revalidação de 1 h, no ar antes de 20/12 (leitura 30/12); (2) virada 2027 no dia da publicação do salário mínimo e da portaria
+do INSS, começando por INSS, salário líquido e IRRF (leitura 20/01/2027); (3) reafirmada: nada no 13º até 18/12. Manutenção:
+IPCA 4,82%, H1 do Tesouro Reserva, leitura dos Shorts da V3/V5 no Raio-X, portaria de 2027 dos pontos facultativos.
+Possibilidades: feriados municipais das capitais, post "INSS e salário mínimo 2027", `llms.txt` com os exemplos novos.
+Acompanhamento: velocidade, links internos e F84 passaram; Tesouro Reserva "por mês" neutro (consultas paradas em ~10).
 
 ### 2026-12-03 — F94 e F95 no ar, IPCA atualizado e voz da V5
 
