@@ -280,3 +280,33 @@ export function proximoFeriado(
   }
   return null
 }
+
+/** A resposta de "hoje é feriado?" e "amanhã é feriado?" para um dia. */
+export interface RespostaDoDia {
+  hoje: string
+  amanha: string
+  feriadoHoje: Feriado | null
+  feriadoAmanha: Feriado | null
+  /** O próximo feriado depois de hoje (de amanhã em diante); `diasAte` conta a partir de hoje. */
+  proximo: ProximoFeriado | null
+}
+
+/**
+ * Tudo o que o /feriados responde sobre um dia, numa função só: o servidor
+ * usa para o título, a descrição e o H1, e o navegador para conferir a data
+ * de Brasília depois de montar (13/12/2026). `hoje` em ISO, já em Brasília.
+ */
+export function respostaDoDia(hoje: string): RespostaDoDia | null {
+  const ts = parseIso(hoje)
+  if (ts === null) return null
+  const amanha = paraIso(somarDias(ts, 1))
+  const deHoje = proximoFeriado(hoje)
+  const deAmanha = proximoFeriado(amanha)
+  return {
+    hoje,
+    amanha,
+    feriadoHoje: deHoje?.diasAte === 0 ? deHoje.feriado : null,
+    feriadoAmanha: deAmanha?.diasAte === 0 ? deAmanha.feriado : null,
+    proximo: deAmanha ? { feriado: deAmanha.feriado, diasAte: deAmanha.diasAte + 1 } : null,
+  }
+}

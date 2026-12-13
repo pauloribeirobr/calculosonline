@@ -2,47 +2,28 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import {
-  formatarDataExtenso,
-  proximoFeriado,
-  type ProximoFeriado,
-} from '@calculosonline/core/tempo'
+import { formatarDataExtenso, respostaDoDia, type RespostaDoDia } from '@calculosonline/core/tempo'
 import { hojeISO } from '@calculosonline/core/utils'
 import { ehAnoPublicado, pathDoAno } from '@/lib/feriados'
 
 /**
  * "Hoje é feriado?", "amanhã é feriado?" e o próximo feriado nacional.
  *
- * **Calculado no navegador, de propósito.** As páginas são estáticas com ISR
- * de 24h: um "hoje" renderizado no servidor pode estar um dia atrasado, e
- * numa resposta a "hoje é feriado?" um dia de atraso é a resposta errada. O
- * HTML do servidor traz só o espaço reservado (sem pulo de layout), e a data
- * de Brasília (`hojeISO`) é lida depois de montar.
+ * **O navegador confere a data de Brasília.** Quem passa `inicial` (o `/feriados`, refeito
+ * de hora em hora) entrega a resposta já no HTML, para o robô de busca e o snippet; depois
+ * de montar, o componente recalcula com `hojeISO` e troca a resposta se a cópia em cache
+ * for de outro dia. Sem `inicial` (as páginas de cada ano, estáticas), o HTML traz só o
+ * espaço reservado, porque uma data do dia do build seria a resposta errada.
  */
-export function HojeEFeriado() {
-  const [estado, setEstado] = useState<{
-    hoje: string
-    proximo: ProximoFeriado | null
-    amanha: ProximoFeriado | null
-  } | null>(null)
+export function HojeEFeriado({ inicial = null }: { inicial?: RespostaDoDia | null }) {
+  const [estado, setEstado] = useState<RespostaDoDia | null>(inicial)
 
   useEffect(() => {
     const hoje = hojeISO()
-    // Amanhã pela data de Brasília: meio-dia UTC não troca de dia ao somar 24 h.
-    const d = new Date(`${hoje}T12:00:00Z`)
-    d.setUTCDate(d.getUTCDate() + 1)
-    setEstado({
-      hoje,
-      proximo: proximoFeriado(hoje),
-      amanha: proximoFeriado(d.toISOString().slice(0, 10)),
-    })
+    setEstado((atual) => (atual?.hoje === hoje ? atual : respostaDoDia(hoje)))
   }, [])
 
   const proximo = estado?.proximo
-  const ehHoje = proximo?.diasAte === 0
-  // "Amanhã é feriado?" é a pergunta de quem chega pelo Bing (27/11/2026). Calculado à parte
-  // do "próximo feriado" porque, num dia de feriado, o próximo é o próprio dia.
-  const amanhaEFeriado = estado?.amanha?.diasAte === 0 ? estado.amanha.feriado : null
   const anoDoProximo = proximo ? Number(proximo.feriado.data.slice(0, 4)) : null
 
   return (
@@ -60,17 +41,19 @@ export function HojeEFeriado() {
       </h2>
       {!estado ? (
         <p className="mt-2 text-gray-500">Conferindo a data de hoje…</p>
-      ) : !proximo ? null : (
+      ) : (
         <>
           <p className="mt-2 text-xl font-bold text-gray-900" data-testid="resposta-hoje">
-            {ehHoje ? `Sim — hoje é ${proximo.feriado.nome}.` : 'Não, hoje não é feriado nacional.'}
+            {estado.feriadoHoje
+              ? `Sim — hoje é ${estado.feriadoHoje.nome}.`
+              : 'Não, hoje não é feriado nacional.'}
           </p>
           <p className="mt-1 text-lg font-semibold text-gray-900" data-testid="resposta-amanha">
-            {amanhaEFeriado
-              ? `Amanhã é feriado: ${amanhaEFeriado.nome}.`
+            {estado.feriadoAmanha
+              ? `Amanhã é feriado: ${estado.feriadoAmanha.nome}.`
               : 'Amanhã não é feriado nacional.'}
           </p>
-          {!ehHoje && (
+          {proximo && (
             <p className="mt-1 text-gray-700" data-testid="proximo-feriado">
               O próximo é <strong>{proximo.feriado.nome}</strong>,{' '}
               {formatarDataExtenso(proximo.feriado.data)} —{' '}

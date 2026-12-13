@@ -18,11 +18,11 @@
  * poupança e Tesouro Direto pelo motor (disciplina do F47).
  */
 export const REFERENCIAS_MERCADO = {
-  dataConsulta: '2026-12-03',
+  dataConsulta: '2026-12-13',
   selicAnual: 0.1375,
   cdiAnual: 0.1365,
-  /** IPCA de 12 meses até out/2026, o último publicado na data da consulta. */
-  ipcaAnual: 0.0463,
+  /** IPCA de 12 meses até nov/2026 (dez/2025 a nov/2026), o último publicado na data da consulta. */
+  ipcaAnual: 0.0482,
   /**
    * TR do período de 01/12/2026 a 01/01/2027 (série 226: 0,1705%). Com ela, a
    * poupança rende 0,6714% ao mês, igual à série 195 do mesmo período (F94).

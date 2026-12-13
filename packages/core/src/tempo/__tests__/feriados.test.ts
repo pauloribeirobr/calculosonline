@@ -5,6 +5,7 @@ import {
   feriadosDoCalendario,
   listarFeriados,
   proximoFeriado,
+  respostaDoDia,
 } from '../feriados'
 
 describe('calcularPascoa', () => {
@@ -119,5 +120,42 @@ describe('proximoFeriado', () => {
 
   it('data inválida devolve null', () => {
     expect(proximoFeriado('2026-02-30')).toBeNull()
+  })
+})
+
+// 13/12/2026: o /feriados responde "amanhã é feriado?" no HTML do servidor (título, descrição, H1).
+describe('respostaDoDia', () => {
+  it('num dia comum: nem hoje nem amanhã, e o próximo conta a partir de hoje', () => {
+    const r = respostaDoDia('2026-12-13')
+    expect(r?.amanha).toBe('2026-12-14')
+    expect(r?.feriadoHoje).toBeNull()
+    expect(r?.feriadoAmanha).toBeNull()
+    expect(r?.proximo?.feriado.nome).toBe('Natal')
+    expect(r?.proximo?.diasAte).toBe(12)
+  })
+
+  it('na véspera, amanhã é feriado e é também o próximo', () => {
+    const r = respostaDoDia('2026-12-24')
+    expect(r?.feriadoHoje).toBeNull()
+    expect(r?.feriadoAmanha?.nome).toBe('Natal')
+    expect(r?.proximo?.diasAte).toBe(1)
+  })
+
+  it('no feriado, o próximo é o seguinte, não o próprio dia', () => {
+    const r = respostaDoDia('2026-12-25')
+    expect(r?.feriadoHoje?.nome).toBe('Natal')
+    expect(r?.feriadoAmanha).toBeNull()
+    expect(r?.proximo?.feriado.data).toBe('2027-01-01')
+    expect(r?.proximo?.diasAte).toBe(7)
+  })
+
+  it('31/12: amanhã é o feriado do ano seguinte', () => {
+    const r = respostaDoDia('2026-12-31')
+    expect(r?.amanha).toBe('2027-01-01')
+    expect(r?.feriadoAmanha?.nome).toBe('Confraternização Universal')
+  })
+
+  it('data inválida devolve null', () => {
+    expect(respostaDoDia('2026-02-30')).toBeNull()
   })
 })
