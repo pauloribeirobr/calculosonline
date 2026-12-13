@@ -156,7 +156,8 @@ atualizar: `curl "https://api.bcb.gov.br/dados/serie/bcdata.sgs.<432|4389|13522>
 (a TR, desde a F94, sai da série 226, período do dia 1º ao dia 1º, e se confere com a 195),
 trocar valores e data, e regerar pelo motor os exemplos dos MDX de CDB, poupança
 e Tesouro (os e2e de `investimentos-referencias.spec.ts` comparam texto e
-calculadora). Fazer depois de cada reunião do Copom em que a Selic mudar.
+calculadora) **e os do `apps/web/public/llms.txt`** (desde 13/12/2026 ele traz o
+exemplo de cada página, que é o que a IA cita, e nenhum teste o confere). Fazer depois de cada reunião do Copom em que a Selic mudar.
 
 **`dataAtualizacao` sempre atualizada** (Paulo, 27/11/2026: *"sempre
 atualize"*). Toda entrega que muda uma calculadora (formulário, texto, motor,

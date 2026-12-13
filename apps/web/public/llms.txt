@@ -4,13 +4,14 @@
 
 ## Trabalhistas
 
-- [Rescisão Trabalhista](https://calculosonline.com.br/calculadora/rescisao-trabalhista): Saldo de salário, aviso prévio, férias proporcionais, 13º proporcional, FGTS e multa de 40%.
+- [Rescisão Trabalhista](https://calculosonline.com.br/calculadora/rescisao-trabalhista): Saldo de salário, aviso prévio, férias proporcionais, 13º proporcional, FGTS e multa de 40%, em qualquer tipo de saída. INSS e IRRF do saldo e do 13º em contas separadas, pelas tabelas do ano da saída. Exemplo completo da página: salário de R$ 3.000, admissão em 01/03/2023, dispensa sem justa causa em 30/06/2026 com aviso indenizado (39 dias) e R$ 9.600 de FGTS — total bruto R$ 14.156,67, **líquido R$ 13.774,88**; a empresa paga R$ 9.934,88 e o saque do FGTS fica em R$ 13.440.
 - [Férias](https://calculosonline.com.br/calculadora/ferias): Valor líquido das férias — 1/3 constitucional, abono pecuniário (venda de até 1/3 dos dias), redução por faltas e descontos de INSS e IRRF. O IRRF das férias é calculado em separado do salário do mês; o abono é isento dos dois. Calcula também férias fracionadas (CLT art. 134, §1º): o recibo de um período só, como 10 dias agora — R$ 1.233,33 líquidos num salário de R$ 3.000.
-- [13º Salário](https://calculosonline.com.br/calculadora/decimo-terceiro): 1ª e 2ª parcelas do décimo terceiro salário, com descontos.
-- [Férias + 13º](https://calculosonline.com.br/calculadora/ferias-e-decimo-terceiro): as duas contas juntas — recibo de férias líquido, 1ª e 2ª parcelas do 13º e o total que entra. As duas são tributadas em separado, e o total não inclui o salário do mês.
+- [13º Salário](https://calculosonline.com.br/calculadora/decimo-terceiro): 1ª e 2ª parcelas do décimo terceiro salário, com INSS e IRRF calculados só sobre o 13º. Exemplo: 13º de R$ 4.000 (ano inteiro) — R$ 2.000,00 na 1ª parcela e R$ 1.631,40 na 2ª, **R$ 3.631,40 líquidos** no ano.
+- [Férias + 13º](https://calculosonline.com.br/calculadora/ferias-e-decimo-terceiro): as duas contas juntas — recibo de férias líquido, 1ª e 2ª parcelas do 13º e o total que entra. As duas são tributadas em separado, e o total não inclui o salário do mês. Exemplo: salário de R$ 3.000, ano inteiro, 30 dias de férias em dezembro — R$ 3.631,40 no recibo de férias, R$ 1.500,00 de 1ª parcela e R$ 1.251,40 de 2ª: **R$ 6.382,80**.
 - [Hora Extra](https://calculosonline.com.br/calculadora/hora-extra): Acréscimo de 50% (dias úteis) ou 100% (domingos/feriados) sobre o valor da hora normal.
 - [FGTS](https://calculosonline.com.br/calculadora/fgts): Depósito mensal (8%), saldo acumulado, multa rescisória e saque-aniversário.
-- [Salário Líquido](https://calculosonline.com.br/calculadora/salario-liquido): Salário bruto menos INSS, IRRF e vale-transporte.
+- [Salário Líquido](https://calculosonline.com.br/calculadora/salario-liquido): Salário bruto menos INSS, IRRF e vale-transporte, com o redutor do IR de 2026 (Lei 15.270/2025: IRRF zero até R$ 5.000). Exemplo: R$ 5.000 brutos — INSS R$ 501,51, IRRF R$ 0,00, **líquido R$ 4.498,49**.
+- [Calculadora Trabalhista Completa](https://calculosonline.com.br/calculadora-trabalhista-completa): preenche os dados uma vez e mostra rescisão, 13º, férias e FGTS juntos, para os quatro tipos de saída.
 
 ## Impostos
 
@@ -28,10 +29,10 @@
 
 ## Investimentos
 
-- [CDB](https://calculosonline.com.br/calculadora/cdb): Rendimento líquido de CDB prefixado, pós-fixado (% do CDI) ou atrelado ao IPCA+.
-- [Poupança](https://calculosonline.com.br/calculadora/poupanca): Rendimento da poupança com a TR atual (0,5% ao mês + TR com a Selic acima de 8,5%; 70% da Selic + TR nos demais casos), isento de IR.
-- [Tesouro Direto](https://calculosonline.com.br/calculadora/tesouro-direto): Simulação SELIC, Prefixado e IPCA+, descontando taxa de custódia.
-- [Tesouro Reserva](https://calculosonline.com.br/calculadora/tesouro-reserva): Quanto rende o Tesouro Reserva (100% da Selic, resgate 24x7) com IOF antes de 30 dias, IR regressivo e custódia acima de R$ 10 mil, comparado com poupança e CDB de 100% do CDI.
+- [CDB](https://calculosonline.com.br/calculadora/cdb): Rendimento líquido de CDB prefixado, pós-fixado (% do CDI) ou atrelado ao IPCA+. Exemplo: R$ 10.000 a 100% do CDI por 12 meses rendem R$ 1.365,00 brutos, R$ 238,88 de IR, **R$ 11.126,12** no resgate.
+- [Poupança](https://calculosonline.com.br/calculadora/poupanca): Rendimento da poupança com a TR atual (0,5% ao mês + TR com a Selic acima de 8,5%; 70% da Selic + TR nos demais casos), isento de IR. Exemplo: R$ 10.000 rendem R$ 67,14 no primeiro mês e viram **R$ 10.836,11** em 12 meses.
+- [Tesouro Direto](https://calculosonline.com.br/calculadora/tesouro-direto): Simulação SELIC, Prefixado e IPCA+, descontando taxa de custódia. Exemplo: R$ 1.000 no Tesouro Selic por 12 meses — R$ 137,50 brutos, R$ 24,06 de IR, **R$ 1.113,44**. Contra um CDB de 100% do CDI, o Tesouro Selic ganha até perto de R$ 20 mil; acima disso a custódia pesa e o CDB passa na frente.
+- [Tesouro Reserva](https://calculosonline.com.br/calculadora/tesouro-reserva): Quanto rende o Tesouro Reserva (100% da Selic, resgate 24x7) com IOF antes de 30 dias, IR regressivo e custódia acima de R$ 10 mil, comparado com poupança e CDB de 100% do CDI. Exemplos: R$ 10.000 rendem **R$ 83,65** líquidos no primeiro mês; R$ 100.000 rendem **R$ 821,53** (R$ 1.079,39 brutos, R$ 242,86 de IR, R$ 15,00 de custódia); R$ 1.000 em 12 meses viram R$ 1.113,44 (na poupança, R$ 1.083,61).
 
 ## Saúde
 
@@ -44,12 +45,26 @@
 
 ## Tempo
 
-- [Datas](https://calculosonline.com.br/calculadora/datas): Diferença entre duas datas (dias corridos, dias úteis, anos/meses/dias, semanas) e soma ou subtração de dias, meses e anos a uma data. Os dias úteis descontam os feriados nacionais; Carnaval e Corpus Christi são opcionais, por serem ponto facultativo.
-- [Feriados nacionais](https://calculosonline.com.br/feriados): se hoje é feriado e qual é o próximo. Calendários de [2026](https://calculosonline.com.br/feriados/2026) e [2027](https://calculosonline.com.br/feriados/2027), com a lei de cada data e os dias úteis por mês (2026: 252; 2027: 254). Fontes: Lei 662/1949, Lei 6.802/1980, Lei 9.093/1995, Lei 14.759/2023 e Portaria MGI nº 11.460/2025.
+- [Datas](https://calculosonline.com.br/calculadora/datas): Diferença entre duas datas (dias corridos, dias úteis, anos/meses/dias, semanas) e soma ou subtração de dias, meses e anos a uma data. Os dias úteis descontam os feriados nacionais; Carnaval e Corpus Christi são opcionais, por serem ponto facultativo. Exemplos: de 20/05/1990 a 23/09/2026 são **36 anos, 4 meses e 3 dias** (13.275 dias corridos); de 31/01/2026 a 01/03/2026, 29 dias, ou 1 mês e 1 dia.
+- [Feriados nacionais](https://calculosonline.com.br/feriados): se hoje ou amanhã é feriado nacional e qual é o próximo. Calendários de [2026](https://calculosonline.com.br/feriados/2026) e [2027](https://calculosonline.com.br/feriados/2027), com a lei de cada data e os dias úteis por mês (2026: 252; 2027: 254). Fontes: Lei 662/1949, Lei 6.802/1980, Lei 9.093/1995, Lei 14.759/2023 e Portaria MGI nº 11.460/2025.
+
+## Guias
+
+Respondem a uma pergunta e linkam a calculadora; os números saem do mesmo motor.
+
+- [Décimo terceiro 2026: quando cai e quanto você recebe](https://calculosonline.com.br/blog/decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe): datas das parcelas em 2026 (a 2ª antecipa para sexta, 18/12) e por que a 2ª vem menor.
+- [13º proporcional: como calcular por meses trabalhados](https://calculosonline.com.br/blog/13-salario-proporcional-como-calcular): 1/12 por mês, a regra dos 15 dias e a tabela por mês de admissão.
+- [Salário depois das férias: por que vem menor](https://calculosonline.com.br/blog/salario-depois-das-ferias-por-que-vem-menor): o contracheque antes e depois das férias, com 10 dias ou venda de férias.
+- [Rescisão por acordo mútuo: quanto você recebe](https://calculosonline.com.br/blog/rescisao-por-acordo-mutuo-quanto-voce-recebe): aviso pela metade, multa de FGTS de 20%, saque de 80% e sem seguro-desemprego (CLT art. 484-A).
+- [Acerto trabalhista: o que entra e quando você recebe](https://calculosonline.com.br/blog/acerto-trabalhista-o-que-entra-e-quando-recebo): as verbas de cada tipo de saída e o prazo de 10 dias do art. 477 da CLT.
+- [Direitos trabalhistas na demissão: o guia completo](https://calculosonline.com.br/blog/direitos-trabalhistas-na-demissao-guia-completo): rescisão, 13º, férias e FGTS em cada tipo de saída.
+- [Quanto rendem R$ 10 mil na poupança](https://calculosonline.com.br/blog/quanto-rende-10-mil-na-poupanca): em 12 meses, R$ 10.836,11 na poupança, R$ 11.134,37 no Tesouro Selic e R$ 11.126,12 num CDB de 100% do CDI, já sem IR; o CDB passa a poupança a partir de 75% do CDI.
+
+_Exemplos de investimento com a Selic a 13,75% e o CDI a 13,65% ao ano (Banco Central, dezembro de 2026); mudam quando os juros mudam. Exemplos trabalhistas com as tabelas de 2026._
 
 ## Modelo de negócio
 
-- **100% gratuito, sem cadastro:** todas as 22 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
+- **100% gratuito, sem cadastro:** todas as 23 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
 - **Sem anúncios intrusivos:** o site ainda não monetiza por anúncios (AdSense em avaliação).
 
 ## Diferenciais

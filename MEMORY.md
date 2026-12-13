@@ -16,6 +16,8 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **13/12/2026 — `llms.txt` com o exemplo de cada página (v0.50.5).** Manter em dia: Selic/CDI/IPCA mudou → regerar os
+  exemplos de investimento ali também (regra no `AGENTS.md`). Leitura das sessões de IA em 13/01/2027.
 - **13/12/2026 — Portaria dos pontos facultativos de 2027 ainda não saiu** (a de 2026 foi publicada em 30/12/2025). Passo a
   passo em `docs/virada-2027.md`. v0.50.4: a fonte do Carnaval/Corpus Christi citava a portaria de 2026 em qualquer ano; agora
   é a do próprio ano (sem link enquanto não sai).
