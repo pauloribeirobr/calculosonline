@@ -16,6 +16,9 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **13/12/2026 — Portaria dos pontos facultativos de 2027 ainda não saiu** (a de 2026 foi publicada em 30/12/2025). Passo a
+  passo em `docs/virada-2027.md`. v0.50.4: a fonte do Carnaval/Corpus Christi citava a portaria de 2026 em qualquer ano; agora
+  é a do próprio ano (sem link enquanto não sai).
 - **13/12/2026 — Proposta 2 (virada 2027) preparada; decreto e portaria ainda não saíram.** v0.50.2 no working tree:
   `getTabelasVigentes` pelo dia de Brasília e pela vigência mais recente, e **tabela pela data do evento** em rescisão, 13º
   e férias (decisão do Paulo). Roteiro em `docs/virada-2027.md`; seguir quando sair o decreto (~fim de dezembro).
