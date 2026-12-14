@@ -8,8 +8,11 @@
  * dias úteis das datas. As frentes cadastradas no backlog reaproveitam este
  * módulo: horas (F73) e contagem regressiva (F74). Os feriados são a exceção
  * à regra de cima: a lista segue a lei, e uma lei nova de feriado obriga a
- * revisar `feriados.ts`.
+ * revisar `feriados.ts`. Desde 13/12/2026, também os **feriados estaduais e
+ * municipais das 27 capitais** (`feriados-capitais.ts`), cada um com a fonte
+ * oficial em que foi conferido.
  */
 
 export * from './datas'
 export * from './feriados'
+export * from './feriados-capitais'

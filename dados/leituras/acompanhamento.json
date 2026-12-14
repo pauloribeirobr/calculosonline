@@ -119,6 +119,20 @@
       "base": "BWT semana de 04/12: INSS 1 clique / 153 impressões (7º); IRRF 1 / 146 (9º); salário líquido 1 / 59 (7º). GA4 06–12/12: INSS 11 sessões (10 do Bing). GSC 13/11–10/12: salário líquido 98 @ 17,7; IRRF 51 @ 38,5",
       "leitura": "2027-01-20",
       "status": "preparado em 13/12 (v0.50.2): getTabelasVigentes pelo dia de Brasília e pela vigência mais recente; rescisão, 13º e férias com a tabela da data do evento (decisão do Paulo). Decreto e portaria ainda não publicados"
+    },
+    {
+      "entrega": "llms.txt com o exemplo de cada página, o hub e os 7 guias (v0.50.5, Raio-X de 13/12, possibilidade 3)",
+      "medir": "Sessões de assistentes de IA no GA4 (seção 2 do Raio-X) e as páginas de entrada delas; Desempenho de IA do BWT, quando houver export",
+      "base": "GA4 06–12/12: chatgpt.com 10 sessões, 8 engajadas (férias + 13º 5, datas 4, CDB 1); semana anterior 5",
+      "leitura": "2027-01-13",
+      "status": "pronto no working tree em 13/12; falta o deploy"
+    },
+    {
+      "entrega": "F97 — /feriados/capitais: feriados estaduais e municipais das 27 capitais, e o quadro do /feriados dizendo em quais capitais hoje/amanhã é feriado local (v0.51.0, Raio-X de 13/12, possibilidade 1)",
+      "medir": "GSC e BWT da página nova (impressões e cliques de 'feriado municipal', 'feriado <cidade>', 'corpus christi é feriado'); cliques do /feriados para /feriados/capitais no GA4",
+      "base": "página nova: zero. BWT semana de 06–12/12: ~1.300 impressões de 'amanhã é feriado' no /feriados, posição 6–8",
+      "leitura": "2027-01-20",
+      "status": "pronto no working tree em 13/12; falta o deploy e o IndexNow"
     }
   ]
 }

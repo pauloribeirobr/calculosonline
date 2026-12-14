@@ -12,6 +12,7 @@ import {
 import { buildMetadata } from '@/lib/seo'
 import {
   ANOS_FERIADOS,
+  FERIADOS_CAPITAIS_PATH,
   FERIADOS_DATA_ATUALIZACAO,
   FERIADOS_PATH,
   ehAnoPublicado,
@@ -366,8 +367,10 @@ export default async function FeriadosDoAnoPage({ params }: { params: Promise<{ 
         <p>
           <strong>Feriados estaduais e municipais.</strong> Pela Lei 9.093/1995, cada estado pode
           ter a sua data magna, fixada em lei estadual (como o 9 de julho em São Paulo), e cada
-          cidade pode ter até quatro feriados religiosos, contando a Sexta-feira da Paixão. São
-          centenas de listas; confira a da sua cidade antes de contar um prazo.
+          cidade pode ter até quatro feriados religiosos, contando a Sexta-feira da Paixão. Os das
+          27 capitais, com a data em {ano} e a lei de cada um, estão em{' '}
+          <Link href={FERIADOS_CAPITAIS_PATH}>feriados estaduais e municipais das capitais</Link>;
+          nas outras cidades, confira a lista da prefeitura antes de contar um prazo.
         </p>
       </section>
 

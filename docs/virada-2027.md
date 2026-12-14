@@ -58,7 +58,8 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
 4. **Título:** `buildCalculatorTitle` (`apps/web/src/lib/seo.ts`) tira e põe "2026" por regex e literal; trocar para 2027
    com cuidado com o IRPF (acima). Calculadoras `atemporal` não levam ano.
 5. **Selos gerais** ("atualizadas para 2026"), só quando INSS, salário líquido e IRRF já estiverem em 2027: `layout.tsx`
-   (título padrão), `opengraph-image.tsx`, `schema.ts` ("está atualizada para 2026?"), `public/llms.txt`, componentes da
+   (título padrão), `opengraph-image.tsx`, `schema.ts` ("está atualizada para 2026?"), `public/llms.txt` (selo, nota
+   "tabelas de 2026" e os exemplos sem data: 13º, férias + 13º e salário líquido; a rescisão tem data e fica), componentes da
    home (`Hero`, `FAQ`, `Stats`, `SeoContent`…; `grep -rn 2026 apps/web/src/components/home`).
 6. `dataAtualizacao` de cada calculadora e post mexido = data da entrega; IndexNow depois do deploy.
 7. **Testes que travam números de tabela** (o Paulo roda): core `tabelas.test.ts` e os de cada motor; e2e

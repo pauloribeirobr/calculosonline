@@ -6,6 +6,7 @@ import { hojeISO } from '@calculosonline/core/utils'
 import { buildMetadata } from '@/lib/seo'
 import {
   ANOS_FERIADOS,
+  FERIADOS_CAPITAIS_PATH,
   FERIADOS_ENTRADA_ATUALIZACAO,
   FERIADOS_PATH,
   descricaoDoDia,
@@ -33,6 +34,9 @@ import { HojeEFeriado } from '@/components/feriados/HojeEFeriado'
  * descrição, H1 e o quadro), e a página é refeita de hora em hora. Antes o robô recebia
  * "Conferindo a data de hoje…", e ~1.300 impressões de "amanhã é feriado" no Bing deram 0
  * cliques (Raio-X de 13/12, proposta 1). O quadro continua conferindo a data no navegador.
+ *
+ * 13/12/2026 (possibilidade 1 do mesmo Raio-X): o quadro diz também em quais capitais hoje ou
+ * amanhã é feriado estadual ou municipal, e o texto linka `/feriados/capitais`.
  */
 
 export const revalidate = 3600
@@ -151,8 +155,9 @@ export default function FeriadosPage() {
           seguir.
         </p>
         <p>
-          <strong>Feriados estaduais e municipais</strong> não estão nesta página. Cada estado e
-          cada cidade tem a sua lista.
+          <strong>Feriados estaduais e municipais</strong> valem só no estado ou na cidade que os
+          criou. Os das 27 capitais, com a lei de cada um, estão em{' '}
+          <Link href={FERIADOS_CAPITAIS_PATH}>feriados estaduais e municipais das capitais</Link>.
         </p>
         <p>
           Precisa contar um prazo em dias úteis? A{' '}

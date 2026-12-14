@@ -30,9 +30,20 @@ export function pathDoAno(ano: number): string {
 
 /**
  * Data da última revisão do conteúdo e das fontes. As leis e a portaria de
- * 2026 foram conferidas no texto oficial (Planalto e DOU) nesta data.
+ * 2026 foram conferidas no texto oficial (Planalto e DOU) em 04/10/2026; em
+ * 13/12/2026 o "O que esta lista não inclui" passou a linkar as capitais.
  */
-export const FERIADOS_DATA_ATUALIZACAO = '2026-10-04'
+export const FERIADOS_DATA_ATUALIZACAO = '2026-12-13'
+
+/**
+ * Feriados estaduais e municipais das 27 capitais (13/12/2026, possibilidade 1 do Raio-X de
+ * 13/12). Uma página só, com uma seção por capital: 27 páginas de saída seriam conteúdo fino;
+ * se a busca por cidade aparecer no GSC/BWT, abrem-se as páginas por capital depois.
+ */
+export const FERIADOS_CAPITAIS_PATH = `${FERIADOS_PATH}/capitais`
+
+/** Revisão das fontes das capitais (ver `FERIADOS_CAPITAIS_CONFERIDOS_EM` no core). */
+export const FERIADOS_CAPITAIS_ATUALIZACAO = '2026-12-13'
 
 /**
  * Última mudança da página de entrada `/feriados` (lastmod e selo dela). Separada da revisão
