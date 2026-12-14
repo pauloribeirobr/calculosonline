@@ -66,6 +66,12 @@ calculosonline/
   explicitamente em 2026-08-13 e de novo em 2026-11-27 (*"Deixe registrado
   que commit só eu faço"*): também não oferecer "faço o commit?" no fim do
   trabalho; basta dizer que o working tree está pronto.
+- **Resumir e pedir confirmação antes de executar qualquer pedido** (2026-12-13:
+  *"antes de fazer qq pedido meu resuma o que é e peça confirmação"*). Vale até
+  para itens com nome curto ("faça a proposta 2", "possibilidade 1"): explicar o
+  que é, o que será feito, custo/esforço e decisões em aberto (com recomendação),
+  e só começar depois do ok. Leitura e checagem para montar o resumo podem ser
+  feitas antes; nenhum arquivo muda antes da confirmação.
 - **Quem roda os testes é o Paulo** (2026-11-18: *"deixe registrado que os
   testes sou eu quem roda"*). Detalhe em "Regras de trabalho" abaixo.
 - **Vídeo pronto: TODAS as informações de publicação vão na resposta do chat**
@@ -394,6 +400,13 @@ Componentes globais: `Header`, `Footer`, `PageSeo`, `JsonLd`.
   exemplos não trocam sozinhos: roteiro em [`docs/virada-2027.md`](docs/virada-2027.md). **Rescisão, 13º e férias usam a
   tabela da data do evento** (`getTabelasDoDia`: saída, 20/12 do ano do 13º, pagamento das férias), decisão do Paulo em
   13/12/2026; salário líquido, INSS, IRRF e hora extra usam a de hoje. Motor novo com data de evento segue a mesma regra.
+- **Feriados locais só das 27 capitais, só com fonte oficial** (F97, 13/12/2026) — `feriados-capitais.ts` guarda regra de
+  data, fundamento e fonte de cada feriado estadual/municipal: decreto ou calendário da prefeitura, decreto do estado ou
+  calendário de tribunal que cita a lei local; nunca agregador (feriadosapi, feriados.com.br etc.). O que não se confirmou
+  vai em `pendencia` e aparece na página. Fora: datas que já são feriado nacional, feriados de categoria, transferências
+  de um ano só e pontos facultativos. A calculadora de datas continua descontando só os nacionais. Uma página
+  (`/feriados/capitais`); páginas por capital só se a busca por cidade aparecer no GSC/BWT. Revisão anual em janeiro
+  (evento em `dados/leituras/calendario.json`).
 - **Tailwind 3** (não v4) — compatibilidade com Recibo Fácil.
 - **`exactOptionalPropertyTypes: true`** no TypeScript — não passar `undefined` para props
   opcionais; construir objetos condicionalmente antes de chamar funções do core.

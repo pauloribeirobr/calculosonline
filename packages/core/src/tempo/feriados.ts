@@ -16,7 +16,9 @@
  *
  * **O que não entra:** feriados estaduais (como o 9 de julho em São Paulo) e
  * municipais (aniversário da cidade, padroeiro). São centenas de listas, e a
- * página declara isso em vez de deixar o número parecer completo.
+ * página declara isso em vez de deixar o número parecer completo. Desde
+ * 13/12/2026, os das 27 capitais estão à parte, em `feriados-capitais.ts`, e
+ * não entram na contagem de dias úteis.
  *
  * **Datas móveis saem da Páscoa**, calculada pelo algoritmo de Meeus/Jones/
  * Butcher para o calendário gregoriano: Carnaval 47 dias antes (terça) e 48

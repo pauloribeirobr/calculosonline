@@ -47,6 +47,7 @@
 
 - [Datas](https://calculosonline.com.br/calculadora/datas): Diferença entre duas datas (dias corridos, dias úteis, anos/meses/dias, semanas) e soma ou subtração de dias, meses e anos a uma data. Os dias úteis descontam os feriados nacionais; Carnaval e Corpus Christi são opcionais, por serem ponto facultativo. Exemplos: de 20/05/1990 a 23/09/2026 são **36 anos, 4 meses e 3 dias** (13.275 dias corridos); de 31/01/2026 a 01/03/2026, 29 dias, ou 1 mês e 1 dia.
 - [Feriados nacionais](https://calculosonline.com.br/feriados): se hoje ou amanhã é feriado nacional e qual é o próximo. Calendários de [2026](https://calculosonline.com.br/feriados/2026) e [2027](https://calculosonline.com.br/feriados/2027), com a lei de cada data e os dias úteis por mês (2026: 252; 2027: 254). Fontes: Lei 662/1949, Lei 6.802/1980, Lei 9.093/1995, Lei 14.759/2023 e Portaria MGI nº 11.460/2025.
+- [Feriados das capitais](https://calculosonline.com.br/feriados/capitais): os feriados estaduais e municipais das 27 capitais, com a data em 2026 e 2027 e a lei ou o ato oficial de cada um (decretos das prefeituras e dos estados, ou o calendário do tribunal que cita a lei local). Exemplos: Corpus Christi é feriado em 16 capitais; o 8 de dezembro, em 11; São Paulo tem 25/01 (municipal) e 9/07 (estadual).
 
 ## Guias
 

@@ -114,6 +114,7 @@ Mesmo padrão do projeto irmão [Recibo Fácil](../recibofacil/FEATURES.md).
 | F94 | 2026-12-02 | **A poupança passa a render com a TR** (Paulo: *"sim, faça agora"*). O motor usava TR zero e mostrava R$ 10.616,78 para R$ 10 mil em 12 meses; com a taxa do Banco Central são R$ 10.836,11. Campo "TR ao mês" no formulário, taxa mostrada em porcentagem, base legal da isenção corrigida e textos refeitos na poupança, no Tesouro Reserva, no CDB e nos juros compostos. Detalhe no CHANGELOG (**v0.48.1**). |
 | F95 | 2026-12-02 | **Post "Quanto rendem R$ 10 mil na poupança"**, associado à V5 do canal (regra da F93). Compara poupança, Tesouro Selic e CDB, e mostra quando a poupança ganha. Vídeo no post em 03/12 (**v0.49.2**). **v0.49.0**. |
 | F96 | 2026-12-13 | **`/feriados` responde "amanhã é feriado?" já no HTML** (Raio-X de 13/12, proposta 1; Paulo: *"faça a proposta 1"*). ~1.300 impressões de "amanhã é feriado" no Bing em uma semana e 0 cliques: o robô via "Conferindo a data de hoje…". Título, descrição e H1 com a data de amanhã e o sim/não, refeitos de hora em hora; o navegador continua conferindo a data. Leitura em 30/12 (semana do Natal). **v0.50.0** |
+| F97 | 2026-12-13 | **Feriados estaduais e municipais das 27 capitais** (`/feriados/capitais`; Raio-X de 13/12, possibilidade 1; Paulo: *"faça (b) + (a)"*, municipais + estaduais numa página só). Os dois primeiros do Bing em "amanhã é feriado" respondem por cidade, e no 8/12 o G1 ficou em 5º com "quais capitais terão folga". 99 feriados, cada um com a fonte oficial lida em 13/12 (prefeitura, governo do estado ou tribunal que cita a lei; nenhum agregador), datas de 2026 e 2027, FAQ gerado do dado. O quadro do `/feriados` diz em quais capitais hoje ou amanhã é feriado local. Pendências declaradas na página: feriados estaduais do Amapá e de Goiás. **v0.51.0** |
 
 > F19 aparece duas vezes de propósito: a linha acima é a **parte 1** (verificação), e o item F19 do backlog continua aberto para a decisão de exibição e do gate. É a primeira feature do projeto entregue pela metade por dependência de terceiro (aprovação do AdSense).
 
@@ -122,10 +123,10 @@ Mesmo padrão do projeto irmão [Recibo Fácil](../recibofacil/FEATURES.md).
 ## 2. Próximas melhorias (backlog)
 
 Numeração segue direto de onde a Parte 1 parou (pulando F25, já usado pelo
-Clarity) — **a próxima feature nova implementada é a F96.** Fonte:
+Clarity) — **a próxima feature nova implementada é a F98.** Fonte:
 [`MEMORY.md`](MEMORY.md) (§Backlog ativo) e `AGENTS.md`/
 `docs/PLANO_IMPLEMENTACAO.md` (fases do roadmap). Prioridade dentro de cada
-grupo segue a ordem do `MEMORY.md`. **A próxima feature nova é a F96** (F22, F56-F70, F72, F75-F82, F86 e F89 já saíram; F83-F85 cadastradas em 26/10 do Semrush de investimentos, F87-F88 como desdobramento da F86 e F90 em 17/11 do código aberto da Receita, F91 em 23/11 (canal no YouTube); F71 segue aberta no P0 (a F70 saiu em 18/11), e F73/F74 nasceram em 23/09 do escopo que a F68 não cobriu) — os
+grupo segue a ordem do `MEMORY.md`. **A próxima feature nova é a F98** (F22, F56-F70, F72, F75-F82, F86 e F89 já saíram; F83-F85 cadastradas em 26/10 do Semrush de investimentos, F87-F88 como desdobramento da F86 e F90 em 17/11 do código aberto da Receita, F91 em 23/11 (canal no YouTube); F71 segue aberta no P0 (a F70 saiu em 18/11), e F73/F74 nasceram em 23/09 do escopo que a F68 não cobriu) — os
 números F43-F56 foram atribuídos em 2026-08-27 aos Blocos A-D do plano de
 tráfego (ver `MEMORY.md`, diário 2026-08-27, §7), e F57 saiu no mesmo dia como
 fix de precisão. **Do Bloco D, F56 saiu em 29/08 e F22 em 30/08; sobram F15

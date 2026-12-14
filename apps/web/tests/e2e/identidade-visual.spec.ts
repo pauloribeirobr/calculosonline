@@ -10,6 +10,9 @@ test.describe('identidade visual por categoria', () => {
   test('as calculadoras têm ícone no header, com a cor da própria categoria', async ({
     page,
   }) => {
+    // Percorre todas as calculadoras num teste só; no dev server a frio cada
+    // página compila na primeira visita (~4 s) e 60 s não bastam.
+    test.setTimeout(180_000)
     for (const calc of calculatorRegistry) {
       await page.goto(`/calculadora/${calc.slug}`)
 

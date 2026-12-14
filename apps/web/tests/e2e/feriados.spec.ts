@@ -12,7 +12,7 @@ import { test, expect } from '@playwright/test'
 //  4. "hoje é feriado?" é calculado no navegador, com a data de Brasília.
 
 test.describe('F72 — rotas, SEO e links', () => {
-  for (const path of ['/feriados', '/feriados/2026', '/feriados/2027']) {
+  for (const path of ['/feriados', '/feriados/2026', '/feriados/2027', '/feriados/capitais']) {
     test(`${path} responde 200 e entra no sitemap`, async ({ page, request }) => {
       const resposta = await page.goto(path)
       expect(resposta?.status()).toBe(200)
@@ -212,5 +212,82 @@ test.describe('amanhã é feriado? no HTML do servidor', () => {
     await page.clock.setFixedTime(new Date('2026-12-24T15:00:00Z'))
     await page.goto('/feriados')
     await expect(page.getByTestId('resposta-amanha')).toHaveText('Amanhã é feriado: Natal.')
+  })
+})
+
+// 13/12/2026 (Raio-X de 13/12, possibilidade 1): feriados estaduais e municipais das 27 capitais,
+// cada um com a fonte oficial em que foi conferido. Os dois primeiros do Bing em "amanhã é
+// feriado" respondem por cidade, e no 8 de dezembro o G1 ficou em 5º com "quais capitais terão
+// folga".
+test.describe('feriados das capitais', () => {
+  test('uma seção por capital, com 2026 e 2027', async ({ page }) => {
+    await page.goto('/feriados/capitais')
+    await expect(page.getByTestId('indice-capitais').getByRole('link')).toHaveCount(27)
+    await expect(page.locator('table[data-testid^="tabela-"]')).toHaveCount(27)
+
+    // São Paulo, pelo Decreto municipal nº 64.862/2025.
+    const sp = page.getByTestId('tabela-sao-paulo')
+    await expect(sp).toContainText('Aniversário de São Paulo')
+    await expect(sp).toContainText('25/01/2026')
+    await expect(sp).toContainText('25/01/2027')
+    await expect(sp).toContainText('Data Magna do Estado de São Paulo')
+    await expect(sp).toContainText('09/07/2027')
+
+    // Datas móveis: Corpus Christi (Páscoa + 60) e a Penha de Vitória (Páscoa + 8).
+    await expect(page.getByTestId('tabela-curitiba')).toContainText('27/05/2027')
+    await expect(page.getByTestId('tabela-vitoria')).toContainText('05/04/2027')
+  })
+
+  test('todo feriado linka uma fonte oficial (governo, câmara ou tribunal)', async ({ page }) => {
+    await page.goto('/feriados/capitais')
+    const hrefs = await page
+      .locator('table[data-testid^="tabela-"] a')
+      .evaluateAll((as) => as.map((a) => a.getAttribute('href') ?? ''))
+    expect(hrefs.length).toBeGreaterThan(80)
+    for (const href of hrefs) {
+      // 200.23.153.37 é o acervo digital da Câmara Municipal de Teresina.
+      expect(href).toMatch(
+        /^https?:\/\/([a-z0-9.-]+\.(gov\.br|leg\.br|jus\.br|ufpa\.br)|200\.23\.153\.37)\//,
+      )
+    }
+  })
+
+  test('a entrada e as páginas de cada ano linkam as capitais', async ({ page }) => {
+    for (const path of ['/feriados', '/feriados/2026', '/feriados/2027']) {
+      await page.goto(path)
+      await expect(page.locator('main a[href="/feriados/capitais"]').first()).toBeVisible()
+    }
+  })
+
+  test('o FAQ sai do dado: o 8 de dezembro é feriado em 11 capitais', async ({ page }) => {
+    await page.goto('/feriados/capitais')
+    await expect(page.getByRole('main')).toContainText('Em 11 capitais')
+  })
+})
+
+test.describe('hoje é feriado? também nas capitais', () => {
+  test('na véspera do 8 de dezembro, diz em quais capitais amanhã é feriado', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-07T15:00:00Z'))
+    await page.goto('/feriados')
+    const locais = page.getByTestId('feriados-locais')
+    await expect(locais).toContainText('Amanhã é feriado estadual ou municipal em Aracaju, Belém')
+    await expect(locais).toContainText('São Luís e Teresina')
+    await expect(locais.getByRole('link')).toHaveAttribute('href', '/feriados/capitais')
+  })
+
+  test('25/01: hoje é feriado só em São Paulo', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-25T15:00:00Z'))
+    await page.goto('/feriados/2027')
+    await expect(page.getByTestId('feriados-locais')).toHaveText(
+      /^Hoje é feriado estadual ou municipal em São Paulo\./,
+    )
+  })
+
+  test('num dia sem feriado local, a linha não aparece', async ({ page }) => {
+    // 13/10/2026 e 14/10: nenhuma capital tem feriado local.
+    await page.clock.setFixedTime(new Date('2026-10-13T15:00:00Z'))
+    await page.goto('/feriados')
+    await expect(page.getByTestId('resposta-hoje')).toBeVisible()
+    await expect(page.getByTestId('feriados-locais')).toHaveCount(0)
   })
 })

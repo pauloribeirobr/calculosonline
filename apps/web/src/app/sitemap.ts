@@ -4,6 +4,8 @@ import { blogRegistry, ultimaAtualizacaoDoBlog } from '@/lib/blog'
 import { HUB_TRABALHISTA } from '@/lib/hubTrabalhista'
 import {
   ANOS_FERIADOS,
+  FERIADOS_CAPITAIS_ATUALIZACAO,
+  FERIADOS_CAPITAIS_PATH,
   FERIADOS_DATA_ATUALIZACAO,
   FERIADOS_ENTRADA_ATUALIZACAO,
   FERIADOS_PATH,
@@ -101,6 +103,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
+    // 13/12/2026: feriados estaduais e municipais das 27 capitais. Só muda quando uma lei
+    // local muda ou na revisão anual das fontes.
+    {
+      url: `${baseUrl}${FERIADOS_CAPITAIS_PATH}`,
+      lastModified: new Date(FERIADOS_CAPITAIS_ATUALIZACAO),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
   ]
 
   // Posts do blog (F22). Prioridade 0.7: abaixo das calculadoras, que são o

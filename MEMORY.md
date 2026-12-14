@@ -16,6 +16,10 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **13/12/2026 — F97: feriados estaduais e municipais das 27 capitais (v0.51.0).** `/feriados/capitais`, 99 feriados, cada
+  um com fonte oficial lida em 13/12. Pendentes: estaduais do Amapá e de Goiás (sem ato oficial lido). Revisar em 15/01/2027
+  com os decretos de 2027; leitura de tráfego em 20/01/2027. Regra nova no `AGENTS.md`: resumir e pedir confirmação antes
+  de executar qualquer pedido.
 - **13/12/2026 — `llms.txt` com o exemplo de cada página (v0.50.5).** Manter em dia: Selic/CDI/IPCA mudou → regerar os
   exemplos de investimento ali também (regra no `AGENTS.md`). Leitura das sessões de IA em 13/01/2027.
 - **13/12/2026 — Portaria dos pontos facultativos de 2027 ainda não saiu** (a de 2026 foi publicada em 30/12/2025). Passo a
@@ -1438,6 +1442,17 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-13 — F97: feriados das 27 capitais, só com fonte oficial
+
+Possibilidade 1 do Raio-X de 13/12. Paulo pediu, antes, que todo pedido seja resumido e confirmado antes de executar (regra
+no `AGENTS.md`); escolheu **(b) + (a)**: municipais e estaduais, numa página só. Pesquisa: 70 créditos do Serper (saldo
+1.658 → 1.588) para achar o ato oficial de cada capital; leitura direta de prefeituras, governos, câmaras e tribunais
+(TRF1/2/4/5, TJPE, TJRR, TJCE, TCE-SE, JFPB). Achados: o Amapá não tem ato oficial legível com os estaduais (só calendários
+escolares no DOE), Goiás não foi conferido no governo do estado, o `ce.gov.br` e o Planalto não responderam (a Data Magna
+do CE saiu do TJCE; a pergunta "vale para a empresa privada?" ficou fora do FAQ por falta da Lei 605/1949 lida). Em
+8/12/2026 havia feriado local em 11 capitais; Corpus Christi é feriado em 16. Concorrentes que aparecem nas buscas
+(feriadosapi, feriados.tur.br, feriadou, supercalendario) são agregadores sem fonte primária: não usados.
 
 ### 2026-12-13 — Virada 2027: a tabela passa a ser a da data do evento
 
