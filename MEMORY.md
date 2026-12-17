@@ -22,6 +22,8 @@ que não cabe em nenhum dos outros três.
   antes. Piso e teto do texto mudam na virada (`docs/virada-2027.md`, passo 7). Leitura em 17/02/2027.
   v0.55.1: links do DAS MEI (seção "Como o MEI se aposenta", com o exemplo de R$ 972,60 → R$ 1.621) e do salário líquido;
   o DAS MEI dizia 15 anos para o homem sem a ressalva dos 20 anos de quem começou depois da reforma (corrigido).
+  **No ar em 17/12 às 19:35** (conferido; IndexNow 200 das três; sitemap reenviado, e o Google já tinha lido o de 18:39
+  com 53 URLs). A aposentadoria ainda "não reconhecida" pelo Google na inspeção das 19:35.
 - **17/12/2026 — Dimensões personalizadas do GA4 cadastradas** (`calculator_slug`, `error_fields`, `resource_url`, escopo
   de evento; `dados/ga4-dimensoes.mjs`, token com `analytics.edit` desde 17:47). Contam **a partir de 17/12**: no Raio-X
   de 24/12 já dá para ler o erro de formulário por campo (`customEvent:error_fields`) e o de recurso pela URL: o
