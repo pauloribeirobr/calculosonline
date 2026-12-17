@@ -13,7 +13,7 @@
       "medir": "Cliques e impressões do /feriados no BWT (seção 5 do Raio-X), sobretudo na semana do próximo feriado",
       "base": "semana de 20/11: 1.036 impressões, 1 clique, posição 8. Semana de 04/12: 529 impressões, 1 clique, 8º; família \"amanhã é feriado\" (semana de 11/12) ~1.300 impressões, 0 cliques, 6º–8º",
       "leitura": "2026-12-30",
-      "status": "F96 no ar (conferido em 16/12: o HTML já traz a resposta); IndexNow das 49 URLs do sitemap em 16/12 (200). Antes dela, o robô recebia \"Conferindo a data de hoje…\". Próximo feriado nacional: 25/12"
+      "status": "F96 no ar (conferido em 16/12: o HTML já traz a resposta); IndexNow das 49 URLs do sitemap em 16/12 (200). Antes dela, o robô recebia \"Conferindo a data de hoje…\". Próximo feriado nacional: 25/12. 17/12: v0.55.2 (a resposta do dia diz também o ponto facultativo; em 23/12 e 30/12 o título passa a \"Não, Ponto Facultativo\" e o H1 a \"é ponto facultativo a partir das 13h\"); ler a família \"amanhã é feriado\" nos dias 23 e 30/12 sabendo disso"
     },
     {
       "entrega": "F70 — clique morto (o valor clicado copia)",

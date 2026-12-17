@@ -296,12 +296,53 @@ export function proximoFeriado(
   return null
 }
 
+/**
+ * Ponto facultativo de um dia, como a portaria do ano o lista, com o horário quando é meio
+ * expediente ("a partir das 13h" nas vésperas de Natal e Ano-Novo, "até as 14h" na
+ * Quarta-feira de Cinzas). Ano sem portaria publicada fica só com os que a Páscoa define
+ * (Carnaval e Corpus Christi), e `portaria` vem `null`.
+ */
+export interface FacultativoDoDia {
+  data: string
+  nome: string
+  observacao?: string
+  /** Título da portaria do ano (ex.: "Portaria MGI nº 11.460, de 29 de dezembro de 2025"). */
+  portaria: string | null
+  /** Link da portaria no DOU; vazio enquanto ela não sai. */
+  fonteUrl: string
+}
+
+/**
+ * O ponto facultativo do governo federal no dia, se houver (17/12/2026). Antes, a resposta
+ * do dia só conhecia feriado nacional: em 23/12 ela dizia "24/12 não é feriado nacional" e
+ * calava que a véspera de Natal é ponto facultativo a partir das 13h, que é o que quem
+ * pergunta "amanhã é feriado?" nesse dia quer saber.
+ */
+export function facultativoDoDia(iso: string): FacultativoDoDia | null {
+  const ts = parseIso(iso)
+  if (ts === null) return null
+  const ano = new Date(ts).getUTCFullYear()
+  const portaria = PORTARIAS_ANUAIS[ano]
+  if (portaria) {
+    const f = portaria.facultativos.find((x) => x.data === iso)
+    return f ? { ...f, portaria: portaria.titulo, fonteUrl: portaria.url } : null
+  }
+  const f = listarFeriados(ano, { incluirFacultativos: true }).find(
+    (x) => x.tipo === 'facultativo' && x.data === iso,
+  )
+  return f ? { data: f.data, nome: f.nome, portaria: null, fonteUrl: '' } : null
+}
+
 /** A resposta de "hoje é feriado?" e "amanhã é feriado?" para um dia. */
 export interface RespostaDoDia {
   hoje: string
   amanha: string
   feriadoHoje: Feriado | null
   feriadoAmanha: Feriado | null
+  /** Ponto facultativo de hoje, quando hoje não é feriado nacional (17/12/2026). */
+  facultativoHoje: FacultativoDoDia | null
+  /** Ponto facultativo de amanhã, quando amanhã não é feriado nacional. */
+  facultativoAmanha: FacultativoDoDia | null
   /** O próximo feriado depois de hoje (de amanhã em diante); `diasAte` conta a partir de hoje. */
   proximo: ProximoFeriado | null
 }
@@ -317,11 +358,15 @@ export function respostaDoDia(hoje: string): RespostaDoDia | null {
   const amanha = paraIso(somarDias(ts, 1))
   const deHoje = proximoFeriado(hoje)
   const deAmanha = proximoFeriado(amanha)
+  const feriadoHoje = deHoje?.diasAte === 0 ? deHoje.feriado : null
+  const feriadoAmanha = deAmanha?.diasAte === 0 ? deAmanha.feriado : null
   return {
     hoje,
     amanha,
-    feriadoHoje: deHoje?.diasAte === 0 ? deHoje.feriado : null,
-    feriadoAmanha: deAmanha?.diasAte === 0 ? deAmanha.feriado : null,
+    feriadoHoje,
+    feriadoAmanha,
+    facultativoHoje: feriadoHoje ? null : facultativoDoDia(hoje),
+    facultativoAmanha: feriadoAmanha ? null : facultativoDoDia(amanha),
     proximo: deAmanha ? { feriado: deAmanha.feriado, diasAte: deAmanha.diasAte + 1 } : null,
   }
 }

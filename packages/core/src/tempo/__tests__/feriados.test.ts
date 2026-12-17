@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   PORTARIAS_ANUAIS,
   calcularPascoa,
+  facultativoDoDia,
   feriadosDoCalendario,
   listarFeriados,
   proximoFeriado,
@@ -178,5 +179,60 @@ describe('respostaDoDia', () => {
 
   it('data inválida devolve null', () => {
     expect(respostaDoDia('2026-02-30')).toBeNull()
+  })
+
+  // 17/12/2026: a resposta passa a dizer quando o dia é ponto facultativo.
+  it('23/12: amanhã não é feriado, é ponto facultativo a partir das 13h', () => {
+    const r = respostaDoDia('2026-12-23')
+    expect(r?.feriadoAmanha).toBeNull()
+    expect(r?.facultativoAmanha?.nome).toBe('Véspera de Natal')
+    expect(r?.facultativoAmanha?.observacao).toBe('a partir das 13h')
+    expect(r?.facultativoHoje).toBeNull()
+  })
+
+  it('24/12: hoje é ponto facultativo e amanhã é o Natal', () => {
+    const r = respostaDoDia('2026-12-24')
+    expect(r?.facultativoHoje?.nome).toBe('Véspera de Natal')
+    expect(r?.feriadoAmanha?.nome).toBe('Natal')
+    expect(r?.facultativoAmanha).toBeNull()
+  })
+
+  it('num dia comum, nenhum ponto facultativo', () => {
+    const r = respostaDoDia('2026-12-13')
+    expect(r?.facultativoHoje).toBeNull()
+    expect(r?.facultativoAmanha).toBeNull()
+  })
+})
+
+describe('facultativoDoDia', () => {
+  it('ano com portaria: o dia como ela lista, com o horário e o link do DOU', () => {
+    const f = facultativoDoDia('2026-12-31')
+    expect(f?.nome).toBe('Véspera de Ano-Novo')
+    expect(f?.observacao).toBe('a partir das 13h')
+    expect(f?.portaria).toBe(PORTARIAS_ANUAIS[2026]?.titulo)
+    expect(f?.fonteUrl).toMatch(/^https:\/\/www\.in\.gov\.br\//)
+  })
+
+  it('ano com portaria: o que só ela prevê (Quarta-feira de Cinzas até as 14h, ponte)', () => {
+    expect(facultativoDoDia('2026-02-18')?.observacao).toBe('até as 14h')
+    expect(facultativoDoDia('2026-06-05')?.nome).toBe('Dia seguinte a Corpus Christi')
+  })
+
+  it('ano sem portaria: só o que a Páscoa define, sem link', () => {
+    expect(PORTARIAS_ANUAIS[2027]).toBeUndefined()
+    const f = facultativoDoDia('2027-02-08')
+    expect(f?.nome).toBe('Segunda-feira de Carnaval')
+    expect(f?.portaria).toBeNull()
+    expect(f?.fonteUrl).toBe('')
+    expect(facultativoDoDia('2027-02-09')?.nome).toBe('Terça-feira de Carnaval')
+    expect(facultativoDoDia('2027-05-27')?.nome).toBe('Corpus Christi')
+    // Sem a portaria, a Quarta-feira de Cinzas e a véspera de Natal não entram.
+    expect(facultativoDoDia('2027-02-10')).toBeNull()
+    expect(facultativoDoDia('2027-12-24')).toBeNull()
+  })
+
+  it('feriado nacional não é ponto facultativo; data inválida devolve null', () => {
+    expect(facultativoDoDia('2026-12-25')).toBeNull()
+    expect(facultativoDoDia('2026-02-30')).toBeNull()
   })
 })

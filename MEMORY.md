@@ -16,6 +16,14 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — `/feriados` diz o ponto facultativo (v0.55.2, working tree).** Paulo: *"sim, faça a resposta do dia com o
+  ponto facultativo"*. Em 23/12 e 30/12 a resposta do dia (título, H1, descrição, quadro) passa a dizer "ponto facultativo
+  a partir das 13h" (Portaria MGI nº 11.460/2025), com a nota "vale para o serviço público federal; a empresa privada não é
+  obrigada a dar folga". Em 2027, até a portaria sair, só Carnaval e Corpus Christi (`facultativoDoDia`); quando ela sair
+  (`docs/virada-2027.md`), a resposta passa a usar a lista dela sozinha. Altera a proposta 4 do Raio-X de 17/12 (o
+  /feriados "como está até 30/12"): na leitura de 30/12, os dias 23 e 30/12 já são com o texto novo. Precisa ir ao ar até
+  18–19/12 para o Bing ler antes de 23/12; depois do deploy, IndexNow e sitemap.
+
 - **17/12/2026 — F101: calculadora de aposentadoria por idade do INSS (v0.55.0), no ar em 17/12 às 18:39; IndexNow 200 e sitemap reenviado ao Search Console.** Pedida pelo Paulo depois
   da leitura dos dados (Bing: "calcular benefícios inss" em 4,3 sem página própria). Regra por idade (EC 103, arts. 18/19)
   e valor (art. 26); transição fora do resultado, com aviso, que dá mês e valor quando pontos ou idade progressiva vencem

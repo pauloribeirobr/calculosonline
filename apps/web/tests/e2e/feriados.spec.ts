@@ -163,6 +163,54 @@ test.describe('amanhã é feriado?', () => {
     await expect(page.getByTestId('resposta-amanha')).toHaveText('Amanhã não é feriado nacional.')
   })
 
+  // 17/12/2026: em 23/12 a página dizia só "Amanhã não é feriado nacional" e calava que a véspera
+  // de Natal é ponto facultativo a partir das 13h (Portaria MGI nº 11.460/2025).
+  test('23/12: amanhã é ponto facultativo a partir das 13h, com a portaria linkada', async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date('2026-12-23T15:00:00Z'))
+    await page.goto('/feriados')
+    await expect(page.getByTestId('resposta-amanha')).toHaveText(
+      'Amanhã não é feriado nacional: é ponto facultativo a partir das 13h (Véspera de Natal).',
+    )
+    const nota = page.getByTestId('ponto-facultativo')
+    await expect(nota).toContainText('serviço público federal')
+    await expect(nota).toContainText('A empresa privada não é obrigada a dar folga')
+    await expect(nota.getByRole('link', { name: /Portaria MGI nº 11\.460/ })).toHaveAttribute(
+      'href',
+      /^https:\/\/www\.in\.gov\.br\//,
+    )
+  })
+
+  test('24/12: hoje é ponto facultativo e amanhã é o Natal', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-12-24T15:00:00Z'))
+    await page.goto('/feriados')
+    await expect(page.getByTestId('resposta-hoje')).toHaveText(
+      'Não, hoje não é feriado nacional: é ponto facultativo a partir das 13h (Véspera de Natal).',
+    )
+    await expect(page.getByTestId('resposta-amanha')).toHaveText('Amanhã é feriado: Natal.')
+  })
+
+  test('Carnaval de 2027, antes da portaria: ponto facultativo, e diz que ela não saiu', async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date('2027-02-07T15:00:00Z'))
+    await page.goto('/feriados')
+    await expect(page.getByTestId('resposta-amanha')).toHaveText(
+      'Amanhã não é feriado nacional: é ponto facultativo (Segunda-feira de Carnaval).',
+    )
+    await expect(page.getByTestId('ponto-facultativo')).toContainText(
+      'a portaria de 2027, que confirma as datas, ainda não saiu',
+    )
+  })
+
+  test('num dia comum, sem a nota do ponto facultativo', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-10-04T15:00:00Z'))
+    await page.goto('/feriados')
+    await expect(page.getByTestId('resposta-amanha')).toHaveText('Amanhã não é feriado nacional.')
+    await expect(page.getByTestId('ponto-facultativo')).toHaveCount(0)
+  })
+
   test('o título e o H1 trazem a pergunta e a data', async ({ page }) => {
     await page.goto('/feriados')
     const { amanha } = datasDeBrasilia()

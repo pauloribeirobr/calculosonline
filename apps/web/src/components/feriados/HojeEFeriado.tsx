@@ -9,7 +9,7 @@ import {
   type RespostaDoDia,
 } from '@calculosonline/core/tempo'
 import { hojeISO } from '@calculosonline/core/utils'
-import { FERIADOS_CAPITAIS_PATH, ehAnoPublicado, pathDoAno } from '@/lib/feriados'
+import { FERIADOS_CAPITAIS_PATH, ehAnoPublicado, pathDoAno, textoFacultativo } from '@/lib/feriados'
 
 /** "Aracaju, Belém e Recife": as capitais com feriado local no dia, sem repetir a cidade. */
 function capitaisDoDia(iso: string): string | null {
@@ -31,6 +31,9 @@ function capitaisDoDia(iso: string): string | null {
  *
  * 13/12/2026: diz também em quais capitais hoje ou amanhã é feriado estadual ou municipal
  * (`feriadosLocaisDoDia`, do core), com o link para a página das capitais.
+ *
+ * 17/12/2026: e quando hoje ou amanhã é ponto facultativo (vésperas de Natal e Ano-Novo a
+ * partir das 13h, Carnaval), com a portaria do ano linkada.
  */
 export function HojeEFeriado({ inicial = null }: { inicial?: RespostaDoDia | null }) {
   const [estado, setEstado] = useState<RespostaDoDia | null>(inicial)
@@ -41,6 +44,8 @@ export function HojeEFeriado({ inicial = null }: { inicial?: RespostaDoDia | nul
   }, [])
 
   const proximo = estado?.proximo
+  // 17/12/2026: a explicação do ponto facultativo, uma vez só, pelo de amanhã ou o de hoje.
+  const facultativo = estado ? (estado.facultativoAmanha ?? estado.facultativoHoje) : null
   const locaisHoje = estado ? capitaisDoDia(estado.hoje) : null
   const locaisAmanha = estado ? capitaisDoDia(estado.amanha) : null
   const anoDoProximo = proximo ? Number(proximo.feriado.data.slice(0, 4)) : null
@@ -65,13 +70,43 @@ export function HojeEFeriado({ inicial = null }: { inicial?: RespostaDoDia | nul
           <p className="mt-2 text-xl font-bold text-gray-900" data-testid="resposta-hoje">
             {estado.feriadoHoje
               ? `Sim — hoje é ${estado.feriadoHoje.nome}.`
-              : 'Não, hoje não é feriado nacional.'}
+              : estado.facultativoHoje
+                ? `Não, hoje não é feriado nacional: é ${textoFacultativo(estado.facultativoHoje)} (${estado.facultativoHoje.nome}).`
+                : 'Não, hoje não é feriado nacional.'}
           </p>
           <p className="mt-1 text-lg font-semibold text-gray-900" data-testid="resposta-amanha">
             {estado.feriadoAmanha
               ? `Amanhã é feriado: ${estado.feriadoAmanha.nome}.`
-              : 'Amanhã não é feriado nacional.'}
+              : estado.facultativoAmanha
+                ? `Amanhã não é feriado nacional: é ${textoFacultativo(estado.facultativoAmanha)} (${estado.facultativoAmanha.nome}).`
+                : 'Amanhã não é feriado nacional.'}
           </p>
+          {facultativo && (
+            <p className="mt-1 text-gray-700" data-testid="ponto-facultativo">
+              Ponto facultativo vale para o serviço público federal
+              {facultativo.portaria ? (
+                <>
+                  , pela{' '}
+                  <a
+                    href={facultativo.fonteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-700 underline"
+                  >
+                    {facultativo.portaria}
+                  </a>
+                </>
+              ) : (
+                <>
+                  {' '}
+                  (a portaria de {facultativo.data.slice(0, 4)}, que confirma as datas, ainda não
+                  saiu)
+                </>
+              )}
+              . A empresa privada não é obrigada a dar folga, e estados e prefeituras decidem o
+              expediente dos seus servidores.
+            </p>
+          )}
           {proximo && (
             <p className="mt-1 text-gray-700" data-testid="proximo-feriado">
               O próximo é <strong>{proximo.feriado.nome}</strong>,{' '}
