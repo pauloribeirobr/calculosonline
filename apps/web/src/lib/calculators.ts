@@ -470,6 +470,8 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'rescisao-trabalhista',
       // F100: quem ganha até ~1,8 mínimo, o público do salário líquido, é quem tem abono.
       'abono-salarial',
+      // F101: link de página já indexada para a calculadora de aposentadoria, que nasceu sem ser descoberta.
+      'aposentadoria',
     ],
     featured: true,
   },
@@ -600,7 +602,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
         'Limite anual de faturamento (R$)',
       ],
     },
-    relacionadas: ['inss', 'margem-lucro', 'irpf', 'financiamento'],
+    relacionadas: ['inss', 'aposentadoria', 'margem-lucro', 'irpf', 'financiamento'],
   },
 
   // Financeiras

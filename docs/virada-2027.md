@@ -54,7 +54,8 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    `llms.txt`, os mesmos. Regerar pelo motor.
 7. **Aposentadoria (F101):** o piso e o teto vêm do `getTabelasDoDia` e mudam sozinhos. Os textos não: no
    `aposentadoria.mdx`, o exemplo da Cida e a FAQ do piso (R$ 1.621) e o "salário mínimo (R$ 1.621)"; no
-   `aposentadoria.spec.ts`, o caso da Cida; no `llms.txt`, nada (o exemplo não usa o mínimo). O teto (R$ 8.475,55) muda
+   `aposentadoria.spec.ts`, o caso da Cida e o R$ 972,60 do DAS MEI; no `das-mei.mdx`, o exemplo de "Como o MEI se
+   aposenta" (R$ 1.621 e R$ 972,60); no `llms.txt`, nada (o exemplo não usa o mínimo). O teto (R$ 8.475,55) muda
    na portaria do INSS: mesmo arquivo, mesmo spec (caso do teto). As tabelas de pontos e de idade progressiva da página
    trazem 2026 e 2027: em 2027, trocar a coluna de 2026 pela de 2028 (93 → 95 e 103 → 105 pontos; 60 anos e 6 meses e
    65 anos), conferindo na fonte do INSS.

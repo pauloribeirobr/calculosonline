@@ -82,9 +82,22 @@ test.describe('F101 — página da aposentadoria', () => {
     await expect(form.locator('input[type="radio"]')).toHaveCount(6)
   })
 
-  test('a calculadora de INSS linka a de aposentadoria', async ({ page }) => {
-    await page.goto('/calculadora/inss')
-    await expect(page.locator('main a[href="/calculadora/aposentadoria"]').first()).toBeAttached()
+  // Links de páginas já indexadas para a página nova: INSS (texto e relacionadas), DAS MEI (texto e relacionadas) e
+  // salário líquido (relacionadas).
+  for (const origem of ['inss', 'das-mei', 'salario-liquido']) {
+    test(`a calculadora de ${origem} linka a de aposentadoria`, async ({ page }) => {
+      await page.goto(`/calculadora/${origem}`)
+      await expect(page.locator('main a[href="/calculadora/aposentadoria"]').first()).toBeAttached()
+    })
+  }
+
+  test('o DAS MEI explica a aposentadoria do MEI com o exemplo do motor', async ({ page }) => {
+    await page.goto('/calculadora/das-mei')
+    const texto = ((await page.locator('main').textContent()) ?? '').replace(/\s+/g, ' ')
+    expect(texto).toContain('Como o MEI se aposenta')
+    expect(texto).toContain('R$ 972,60')
+    expect(texto).toContain('20 para o homem que começou a contribuir depois de 13/11/2019')
+    await expect(page.locator('main a[href*="l8212cons.htm"]').first()).toBeAttached()
   })
 })
 
