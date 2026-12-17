@@ -29,7 +29,8 @@ que não cabe em nenhum dos outros três.
   capitais e o vídeo da V5 no post da poupança (v0.49.2). O envio cobre também as rodadas de 02–03/12 que estavam sem
   confirmação, então **não há IndexNow pendente**. Leituras seguem as datas do `acompanhamento.json`.
 - **13/12/2026 — F97: feriados estaduais e municipais das 27 capitais (v0.51.0).** `/feriados/capitais`, 99 feriados, cada
-  um com fonte oficial lida em 13/12. Pendentes: estaduais do Amapá e de Goiás (sem ato oficial lido). Revisar em 15/01/2027
+  um com fonte oficial lida em 13/12. **17/12 (v0.52.1): pendências resolvidas** — Amapá com 3 estaduais (Leis 667/2002 e 2.213/2017,
+  Constituição art. 355); Goiás não tem estadual para a população (Lei 20.756/2020 só fecha as repartições), explicado em nota. Revisar em 15/01/2027
   com os decretos de 2027; leitura de tráfego em 20/01/2027. Regra nova no `AGENTS.md`: resumir e pedir confirmação antes
   de executar qualquer pedido.
 - **13/12/2026 — `llms.txt` com o exemplo de cada página (v0.50.5).** Manter em dia: Selic/CDI/IPCA mudou → regerar os

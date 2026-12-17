@@ -238,7 +238,7 @@ test.describe('feriados das capitais', () => {
     await expect(page.getByTestId('tabela-vitoria')).toContainText('05/04/2027')
   })
 
-  test('todo feriado linka uma fonte oficial (governo, câmara ou tribunal)', async ({ page }) => {
+  test('todo feriado linka uma fonte oficial (governo, câmara, tribunal ou Ministério Público)', async ({ page }) => {
     await page.goto('/feriados/capitais')
     const hrefs = await page
       .locator('table[data-testid^="tabela-"] a')
@@ -247,9 +247,41 @@ test.describe('feriados das capitais', () => {
     for (const href of hrefs) {
       // 200.23.153.37 é o acervo digital da Câmara Municipal de Teresina.
       expect(href).toMatch(
-        /^https?:\/\/([a-z0-9.-]+\.(gov\.br|leg\.br|jus\.br|ufpa\.br)|200\.23\.153\.37)\//,
+        /^https?:\/\/([a-z0-9.-]+\.(gov\.br|leg\.br|jus\.br|mp\.br|ufpa\.br)|200\.23\.153\.37)\//,
       )
     }
+  })
+
+  // 17/12/2026: os estaduais do Amapá entraram (cada um com a sua lei), e Goiás ganhou a nota de que
+  // não tem feriado estadual para a população (Lei estadual 20.756/2020 só fecha as repartições).
+  test('Macapá tem os três estaduais; Goiânia explica por que não tem', async ({ page }) => {
+    await page.goto('/feriados/capitais')
+    const macapa = page.getByTestId('tabela-macapa')
+    for (const texto of [
+      'Dia de São José',
+      '19/03/2026',
+      'Lei estadual nº 667/2002',
+      'Dia de Cabralzinho',
+      '15/05/2026',
+      'Lei estadual nº 2.213/2017',
+      'Criação do Território Federal do Amapá',
+      '13/09/2027',
+      'Constituição do Estado do Amapá, art. 355',
+    ]) {
+      await expect(macapa, texto).toContainText(texto)
+    }
+    const secaoMacapa = page.locator('section', { has: macapa })
+    await expect(secaoMacapa).not.toContainText('não foram conferidos')
+
+    const secaoGoiania = page.locator('section', { has: page.getByTestId('tabela-goiania') })
+    await expect(secaoGoiania).toContainText('Goiás não tem feriado estadual para toda a população')
+    await expect(
+      secaoGoiania.locator('a[href="https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/100979/pdf"]'),
+    ).toHaveCount(1)
+    await expect(page.getByTestId('tabela-goiania')).not.toContainText('Estadual')
+
+    // A pergunta do FAQ sai do dado e entra no FAQPage.
+    await expect(page.getByText('Goiás tem feriado estadual?').first()).toBeVisible()
   })
 
   test('a entrada e as páginas de cada ano linkam as capitais', async ({ page }) => {

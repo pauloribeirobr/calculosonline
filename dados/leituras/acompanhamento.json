@@ -132,7 +132,7 @@
       "medir": "GSC e BWT da página nova (impressões e cliques de 'feriado municipal', 'feriado <cidade>', 'corpus christi é feriado'); cliques do /feriados para /feriados/capitais no GA4",
       "base": "página nova: zero. BWT semana de 06–12/12: ~1.300 impressões de 'amanhã é feriado' no /feriados, posição 6–8",
       "leitura": "2027-01-20",
-      "status": "no ar (/feriados/capitais 200 em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200)"
+      "status": "no ar (/feriados/capitais 200 em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200); 17/12 (v0.52.1, working tree): estaduais do Amapá e nota de Goiás, falta o deploy e o IndexNow"
     },
     {
       "entrega": "F98 — post \"CDB ou Tesouro Selic: qual rende mais com o seu valor\", associado à V4 do canal (v0.52.0)",

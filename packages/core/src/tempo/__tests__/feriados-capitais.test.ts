@@ -97,6 +97,43 @@ describe('feriadosDaCapital', () => {
   })
 })
 
+describe('Amapá e Goiás (17/12/2026)', () => {
+  it('Macapá tem os três estaduais do Amapá, cada um com a sua lei', () => {
+    const estaduais = (ano: number) =>
+      feriadosDaCapital(capitalPorSlug('macapa')!, ano).filter((f) => f.esfera === 'estadual')
+    expect(estaduais(2026).map((f) => [f.data, f.diaSemana, f.fundamento])).toEqual([
+      ['2026-03-19', 'quinta-feira', 'Lei estadual nº 667/2002'],
+      ['2026-05-15', 'sexta-feira', 'Lei estadual nº 2.213/2017'],
+      ['2026-09-13', 'domingo', 'Constituição do Estado do Amapá, art. 355'],
+    ])
+    expect(estaduais(2027).map((f) => [f.data, f.diaSemana])).toEqual([
+      ['2027-03-19', 'sexta-feira'],
+      ['2027-05-15', 'sábado'],
+      ['2027-09-13', 'segunda-feira'],
+    ])
+    expect(capitalPorSlug('macapa')!.nota).toBeUndefined()
+  })
+
+  it('Goiânia não tem estadual, e a nota cita a lei do servidor', () => {
+    const goiania = capitalPorSlug('goiania')!
+    expect(goiania.feriados.some((f) => f.esfera === 'estadual')).toBe(false)
+    expect(goiania.nota?.texto).toContain('Lei estadual nº 20.756/2020')
+    expect(goiania.nota?.fonte?.url).toMatch(/^https:\/\/legisla\.casacivil\.go\.gov\.br\//)
+  })
+
+  it('nenhuma capital ficou com nota de pendência', () => {
+    for (const c of CAPITAIS) {
+      expect(c.nota?.texto ?? '', c.cidade).not.toMatch(/não foram conferidos|não foi conferido/)
+    }
+  })
+
+  it('15/05/2026 e 13/09/2027: feriado estadual em Macapá', () => {
+    for (const dia of ['2026-05-15', '2027-09-13']) {
+      expect(feriadosLocaisDoDia(dia).map((x) => x.capital.cidade), dia).toContain('Macapá')
+    }
+  })
+})
+
 describe('feriadosLocaisDoDia', () => {
   it('08/12/2026: as 11 capitais com feriado de Nossa Senhora da Conceição', () => {
     expect(feriadosLocaisDoDia('2026-12-08').map((x) => x.capital.cidade)).toEqual([

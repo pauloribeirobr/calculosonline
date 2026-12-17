@@ -43,7 +43,7 @@ export const FERIADOS_DATA_ATUALIZACAO = '2026-12-13'
 export const FERIADOS_CAPITAIS_PATH = `${FERIADOS_PATH}/capitais`
 
 /** Revisão das fontes das capitais (ver `FERIADOS_CAPITAIS_CONFERIDOS_EM` no core). */
-export const FERIADOS_CAPITAIS_ATUALIZACAO = '2026-12-13'
+export const FERIADOS_CAPITAIS_ATUALIZACAO = '2026-12-17'
 
 /**
  * Última mudança da página de entrada `/feriados` (lastmod e selo dela). Separada da revisão

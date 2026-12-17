@@ -11,7 +11,7 @@
  * site da prefeitura não traz a lista, o calendário de um tribunal que cita a lei local
  * (Justiça Federal, Tribunal de Justiça, Tribunal de Contas). Nada de blog, notícia ou agregador.
  * Quando a fonte cita a lei, ela vai em `fundamento`; quando não cita, o fundamento é a própria
- * fonte. O que não se confirmou numa fonte oficial fica de fora e vai em `pendencia`.
+ * fonte. O que ficou de fora, e por quê, vai na `nota` da capital, com a fonte quando houver.
  *
  * **O que não entra, de propósito:**
  * - datas que coincidem com feriado nacional (o 20 de novembro estadual de Alagoas, o
@@ -21,7 +21,9 @@
  * - transferências e feriados de um ano só, que a prefeitura decreta ano a ano (o 29 de junho
  *   de Maceió antecipado para 26/06/2026, o tricentenário de Fortaleza em 13/04/2026, os dias
  *   do Círio em Belém);
- * - pontos facultativos de estados e prefeituras, que só dispensam o servidor.
+ * - pontos facultativos de estados e prefeituras, que só dispensam o servidor, e os dias que o
+ *   estatuto do servidor chama de feriado só para o serviço público (Goiás: 26/07 e 28/10 na Lei
+ *   estadual 20.756/2020, art. 269, II; ver a `nota` de Goiânia).
  *
  * **Regras de data.** Fixa (dia e mês), móvel pela Páscoa (Corpus Christi +60, terça de
  * Carnaval −47, Nossa Senhora da Penha +8) e o domingo seguinte a uma data (a Data Magna de
@@ -35,7 +37,7 @@ import { calcularPascoa, listarFeriados } from './feriados'
 /** Primeiro ano com a lista conferida. Antes dele, as funções devolvem lista vazia. */
 export const ANO_INICIO_FERIADOS_CAPITAIS = 2026
 
-/** Dia em que todas as fontes abaixo foram lidas. */
+/** Dia em que as fontes abaixo foram lidas; as do Amapá e a de Goiás, em 17/12/2026. */
 export const FERIADOS_CAPITAIS_CONFERIDOS_EM = '2026-12-13'
 
 /** `distrital`: o Distrito Federal, que não tem estado nem município. */
@@ -68,8 +70,8 @@ export interface Capital {
   uf: string
   estado: string
   feriados: readonly DefinicaoFeriadoLocal[]
-  /** O que ficou sem fonte oficial em 13/12/2026 e por isso não está na lista. */
-  pendencia?: string
+  /** Observação abaixo da tabela: o que ficou de fora da lista e por quê, com a fonte quando houver. */
+  nota?: { texto: string; fonte?: FonteLocal }
 }
 
 export interface FeriadoLocal {
@@ -107,6 +109,24 @@ const F_MACAPA_ANIVERSARIO: FonteLocal = {
 const F_MACAPA_CONCEICAO: FonteLocal = {
   titulo: 'Prefeitura de Macapá — feriado municipal de Nossa Senhora da Conceição',
   url: 'https://agencia.macapa.ap.gov.br/prefeitura-decreta-feriado-de-nossa-senhora-da-conceicao-nesta-segunda-feira-8-veja-como-funcionara-o-atendimento-publico/',
+}
+// Amapá: os três estaduais, lidos em 17/12/2026 (na F97 só havia calendário escolar no DOE).
+const F_AMAPA_CONSTITUICAO: FonteLocal = {
+  titulo: 'Constituição do Estado do Amapá, art. 355 (texto publicado pela Amprev, governo do Amapá)',
+  url: 'https://amprev.ap.gov.br/Comunicacao/legislacao/constituicoes/constituicao_estadual_amapa.pdf',
+}
+const F_AMAPA_SAO_JOSE: FonteLocal = {
+  titulo: 'Ministério Público Federal no Amapá — feriado estadual de São José (Lei estadual nº 667/2002)',
+  url: 'https://www.mpf.mp.br/o-mpf/unidades/pr-ap/noticias/feriado-de-sao-jose-mpf-funciona-em-regime-de-plantao-em-19-de-marco',
+}
+const F_AMAPA_CABRALZINHO: FonteLocal = {
+  titulo: 'Justiça Federal no Amapá — feriado estadual do Dia de Cabralzinho (Lei estadual nº 2.213/2017)',
+  url: 'https://www.trf1.jus.br/sjap/noticias/justica-federal-do-amapa-nao-tera-expediente-nesta-sexta-feira-15-05-feriado-de-cabralzinho',
+}
+// Goiás: lida em 17/12/2026. Não cria feriado para a população (ver a nota de Goiânia).
+const F_GOIAS_ESTATUTO_SERVIDOR: FonteLocal = {
+  titulo: 'Lei estadual nº 20.756/2020 de Goiás (estatuto do servidor), arts. 268 e 269 — Legisla Goiás',
+  url: 'https://legisla.casacivil.go.gov.br/api/v2/pesquisa/legislacoes/100979/pdf',
 }
 const F_MANAUS: FonteLocal = {
   titulo: 'Prefeitura de Manaus — feriados municipais de 2026',
@@ -438,8 +458,11 @@ export const CAPITAIS: readonly Capital[] = [
         'Lei municipal nº 6.968/1991',
       ),
     ],
-    pendencia:
-      'A fonte é o calendário do município. Feriado estadual de Goiás não foi conferido em ato do governo do estado.',
+    nota: {
+      texto:
+        'Goiás não tem feriado estadual para toda a população. A Lei estadual nº 20.756/2020 (art. 269, II) só fecha as repartições do estado em 26/07 (fundação da Cidade de Goiás) e 28/10 (Dia do Servidor Público): a regra vale só para o serviço público estadual, não para empresas e comércio. A Constituição de Goiás não cria feriado.',
+      fonte: F_GOIAS_ESTATUTO_SERVIDOR,
+    },
   },
   {
     slug: 'joao-pessoa',
@@ -477,10 +500,29 @@ export const CAPITAIS: readonly Capital[] = [
     estado: 'Amapá',
     feriados: [
       def('Aniversário de Macapá', 'municipal', fixa(4, 2), F_MACAPA_ANIVERSARIO),
+      def(
+        'Dia de São José',
+        'estadual',
+        fixa(19, 3),
+        F_AMAPA_SAO_JOSE,
+        'Lei estadual nº 667/2002',
+      ),
+      def(
+        'Dia de Cabralzinho',
+        'estadual',
+        fixa(15, 5),
+        F_AMAPA_CABRALZINHO,
+        'Lei estadual nº 2.213/2017',
+      ),
+      def(
+        'Criação do Território Federal do Amapá (data magna)',
+        'estadual',
+        fixa(13, 9),
+        F_AMAPA_CONSTITUICAO,
+        'Constituição do Estado do Amapá, art. 355',
+      ),
       def('Nossa Senhora da Conceição', 'municipal', fixa(8, 12), F_MACAPA_CONCEICAO),
     ],
-    pendencia:
-      'Os feriados estaduais do Amapá não foram conferidos em ato oficial do governo do estado e por isso não estão na lista.',
   },
   {
     slug: 'maceio',

@@ -77,6 +77,12 @@ function montarFaq() {
   const conceicao = capitaisCom((f) => f.data === `${ano}-12-08`)
   const carnaval = capitaisCom((f) => f.nome === 'Terça-feira de Carnaval')
   const semMunicipal = CAPITAIS.filter((c) => !c.feriados.some((f) => f.esfera === 'municipal'))
+  const goiania = CAPITAIS.find((c) => c.slug === 'goiania')
+  const deGoiania = goiania
+    ? feriadosDaCapital(goiania, ano).map(
+        (f) => `${f.nome} (${f.data.slice(8, 10)}/${f.data.slice(5, 7)})`,
+      )
+    : []
   return [
     {
       question: 'Corpus Christi é feriado em quais capitais?',
@@ -89,6 +95,10 @@ function montarFaq() {
     {
       question: 'Carnaval é feriado em alguma capital?',
       answer: `A terça-feira de Carnaval é feriado por lei em ${lista(carnaval)}: no Rio por lei estadual, em Manaus por lei municipal. Nas outras capitais o Carnaval é ponto facultativo.`,
+    },
+    {
+      question: 'Goiás tem feriado estadual?',
+      answer: `Não para toda a população. A Lei estadual nº 20.756/2020, o estatuto do servidor, fecha as repartições do estado em 26 de julho (fundação da Cidade de Goiás) e em 28 de outubro (Dia do Servidor Público), mas a regra vale só para o serviço público estadual, não para empresas e comércio. Em Goiânia, os feriados de ${ano} são municipais: ${lista(deGoiania)}.`,
     },
     {
       question: 'Toda capital tem feriado municipal?',
@@ -115,7 +125,10 @@ export default function FeriadosCapitaisPage() {
   const faq = montarFaq()
   const fontes = [
     ...new Map(
-      CAPITAIS.flatMap((c) => c.feriados.map((f) => [f.fonte.url, f.fonte.titulo] as const)),
+      CAPITAIS.flatMap((c) => [
+        ...c.feriados.map((f) => [f.fonte.url, f.fonte.titulo] as const),
+        ...(c.nota?.fonte ? [[c.nota.fonte.url, c.nota.fonte.titulo] as const] : []),
+      ]),
     ).entries(),
   ].sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'))
   const total = CAPITAIS.reduce((t, c) => t + c.feriados.length, 0)
@@ -229,7 +242,26 @@ export default function FeriadosCapitaisPage() {
               </tbody>
             </table>
           </div>
-          {c.pendencia && <p className="mt-2 text-xs text-gray-500">{c.pendencia}</p>}
+          {c.nota && (
+            <p className="mt-2 text-xs text-gray-500">
+              {c.nota.texto}
+              {c.nota.fonte && (
+                <>
+                  {' '}
+                  Fonte:{' '}
+                  <a
+                    href={c.nota.fonte.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-700 underline"
+                  >
+                    {c.nota.fonte.titulo}
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+          )}
         </section>
       ))}
 
@@ -254,7 +286,8 @@ export default function FeriadosCapitaisPage() {
           </li>
           <li>
             <strong>Pontos facultativos</strong> de estados e prefeituras, que só dispensam o
-            servidor público.
+            servidor público, e os dias que o estatuto do servidor chama de feriado só para as
+            repartições do estado (em Goiás, 26 de julho e 28 de outubro).
           </li>
           <li>
             <strong>Feriados de uma categoria só</strong>, como o Dia do Comerciário, que não fecham
@@ -281,9 +314,10 @@ export default function FeriadosCapitaisPage() {
       <section aria-labelledby="fontes" className="prose prose-gray max-w-none">
         <h2 id="fontes">Fontes</h2>
         <p>
-          Cada feriado foi conferido em 13/12/2026 numa fonte oficial: o decreto ou o calendário da
-          prefeitura, o decreto do governo do estado ou, quando a prefeitura não publica a lista, o
-          calendário de um tribunal que cita a lei local.
+          Cada feriado foi conferido numa fonte oficial em 13/12/2026 (os do Amapá e a lei de Goiás,
+          em 17/12/2026): o decreto ou o calendário da prefeitura, o decreto do governo do estado, a
+          Constituição do estado ou, quando a prefeitura não publica a lista, o calendário ou o aviso
+          de um tribunal ou do Ministério Público Federal que cita a lei local.
         </p>
         <ul>
           {fontes.map(([url, titulo]) => (
