@@ -21,6 +21,15 @@ export interface VideoCanal {
 }
 
 export const VIDEOS: Record<string, VideoCanal> = {
+  // V1: sem post; vai na própria página do Tesouro Reserva, na seção do IOF (decisão do Paulo, 17/12/2026).
+  kSFT8qBrfqA: {
+    id: 'kSFT8qBrfqA',
+    titulo: 'Tesouro Reserva: quanto rende e quanto o IOF leva se você resgatar antes de 30 dias',
+    descricao:
+      'R$ 1.000 no Tesouro Reserva resgatados com 15 e com 30 dias: quanto o IOF leva do rendimento antes de 30 dias e a comparação com a poupança, feita no simulador.',
+    publicado: '2026-11-25',
+    duracaoSeg: 108,
+  },
   '3GV6z9MdQig': {
     id: '3GV6z9MdQig',
     titulo: 'Por que a segunda parcela do 13º vem menor? A conta, com INSS e imposto de renda',

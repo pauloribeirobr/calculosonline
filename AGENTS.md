@@ -86,7 +86,9 @@ calculosonline/
   ou um novo. O roteiro nomeia o post no cabeçalho; no dia da publicação, o
   vídeo entra no post com `<VideoYouTube id="…" />` (F93) e no registro
   `apps/web/src/lib/videos.ts`. Post novo não repete a calculadora: responde à
-  pergunta do vídeo e linka a calculadora.
+  pergunta do vídeo e linka a calculadora. Exceção decidida pelo Paulo caso a caso: o vídeo
+  na própria página da calculadora, com o mesmo `<VideoYouTube>` (V1 no Tesouro
+  Reserva, 17/12/2026).
 - **Código:** identificadores e comentários em inglês quando técnicos; comentários de domínio (regras CLT, INSS, IRRF) podem ficar em pt-BR.
 
 ## Regras de trabalho para assistentes (memória de IA)

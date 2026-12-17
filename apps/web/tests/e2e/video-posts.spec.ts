@@ -6,17 +6,20 @@ import { VIDEOS } from '../../src/lib/videos'
 // Regra do canal (Paulo, 01/12/2026): todo vídeo tem um post. O post publica o `VideoObject` (miniatura de vídeo no
 // Google e aba Vídeos) e mostra só a capa; o player do YouTube, que baixa ~1 MB de script, entra no clique.
 
-const POSTS = [
-  { post: 'decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe', video: '3GV6z9MdQig' },
-  { post: 'salario-depois-das-ferias-por-que-vem-menor', video: '7Zc5sA6v814' },
-  { post: 'quanto-rende-10-mil-na-poupanca', video: 'Ec3WmirIR6o' },
-  { post: 'cdb-ou-tesouro-selic-qual-rende-mais', video: 'UkTZi0jeLqY' },
+// 17/12/2026: a V1 (Tesouro Reserva) ficou sem post e entrou na própria calculadora (decisão do Paulo); o mesmo
+// componente publica o VideoObject lá, então a lista aceita qualquer caminho.
+const PAGINAS = [
+  { caminho: '/blog/decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe', video: '3GV6z9MdQig' },
+  { caminho: '/blog/salario-depois-das-ferias-por-que-vem-menor', video: '7Zc5sA6v814' },
+  { caminho: '/blog/quanto-rende-10-mil-na-poupanca', video: 'Ec3WmirIR6o' },
+  { caminho: '/blog/cdb-ou-tesouro-selic-qual-rende-mais', video: 'UkTZi0jeLqY' },
+  { caminho: '/calculadora/tesouro-reserva', video: 'kSFT8qBrfqA' },
 ]
 
-for (const { post, video } of POSTS) {
-  test.describe(`F93 — vídeo no post ${post}`, () => {
+for (const { caminho, video } of PAGINAS) {
+  test.describe(`F93 — vídeo em ${caminho}`, () => {
     test('publica VideoObject com os dados de src/lib/videos.ts', async ({ page }) => {
-      await page.goto(`/blog/${post}`)
+      await page.goto(caminho)
       const blocos = await page.locator('script[type="application/ld+json"]').allTextContents()
       const obj = blocos.map((b) => JSON.parse(b)).find((d) => d['@type'] === 'VideoObject')
       expect(obj, 'sem VideoObject').toBeTruthy()
@@ -36,7 +39,7 @@ for (const { post, video } of POSTS) {
       // Sem rede externa no teste: o que importa é se o pedido foi feito, não a resposta.
       await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, (r) => r.abort())
 
-      await page.goto(`/blog/${post}`)
+      await page.goto(caminho)
       const capa = page.getByRole('button', { name: `Assistir ao vídeo: ${VIDEOS[video].titulo}` })
       await capa.scrollIntoViewIfNeeded()
       await expect(capa).toBeVisible()
@@ -50,7 +53,7 @@ for (const { post, video } of POSTS) {
     })
 
     test('a legenda leva ao vídeo no YouTube', async ({ page }) => {
-      await page.goto(`/blog/${post}`)
+      await page.goto(caminho)
       await expect(
         page.locator('figure').locator(`a[href="https://www.youtube.com/watch?v=${video}"]`),
       ).toHaveCount(1)

@@ -240,3 +240,11 @@ fala ruim → `--so <id>`.
 - **Link da descrição:** responde 200 com o `canonical` limpo (conferido em 25/11).
 - **Não conferido de fora:** o comentário fixado e a tela final (não aparecem no HTML da página).
 - **Leitura em 23/12** (28 dias): visualizações no Studio e sessões da campanha `v1-tesouro-reserva` no GA4.
+
+## No site (17/12/2026)
+
+- **v0.52.2:** o vídeo normal entrou na página [`/calculadora/tesouro-reserva`](../../apps/web/content/calculadoras/tesouro-reserva.mdx),
+  na seção "IOF: o custo de resgatar antes de 30 dias", em vez de um post novo (decisão do Paulo). `kSFT8qBrfqA` em
+  `apps/web/src/lib/videos.ts`.
+- A poupança que aparece na tela foi gravada com a TR zero (antes da F94, 03/12); a página avisa antes do vídeo e aponta a
+  tabela de comparação. A fala continua certa.

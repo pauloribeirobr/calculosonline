@@ -653,7 +653,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'investimentos',
     icone: 'tesouroReserva',
     fonteJuridica: 'Lei 11.033/2004 | Decreto 6.306/2007 | B3 — taxa de custódia',
-    dataAtualizacao: '2026-12-13',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: ['tesouro reserva', 'quanto rende tesouro reserva', 'reserva de emergência'],
     sinonimos: [
       'simulador tesouro reserva',

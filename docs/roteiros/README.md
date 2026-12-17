@@ -105,8 +105,7 @@ comentário fixado. **Leitura em 28 dias:** visualizações no Studio e sessões
 **Post associado (regra de 01/12/2026, F93):** todo vídeo tem um post no site, um que já responde à mesma pergunta ou
 um novo; o roteiro nomeia o post no cabeçalho. Publicado o vídeo, ele entra no registro `apps/web/src/lib/videos.ts`
 (título publicado, descrição, data, duração do arquivo final) e no post com `<VideoYouTube id="…" />`, que publica o
-`VideoObject` e só carrega o player no clique. Mapa até a V4: V1 → sem post (decidir: post novo ou a página do Tesouro
-Reserva); V2 → `decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe` ✅; V3 → `salario-depois-das-ferias-por-que-vem-menor` ✅;
+`VideoObject` e só carrega o player no clique. Mapa até a V4: V1 → página `/calculadora/tesouro-reserva` ✅ (sem post; seção do IOF, 17/12); V2 → `decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe` ✅; V3 → `salario-depois-das-ferias-por-que-vem-menor` ✅;
 V4 → `cdb-ou-tesouro-selic-qual-rende-mais` ✅ (F98, 17/12); V5 → `quanto-rende-10-mil-na-poupanca` ✅; V7 → `rescisao-por-acordo-mutuo-quanto-voce-recebe` ou
 `direitos-trabalhistas-na-demissao-guia-completo`.
 
