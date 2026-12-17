@@ -1,0 +1,214 @@
+{/* RASCUNHO: não publicar com marcador. Roteiro em docs/rascunhos/salario-2027/LEIA.md. Todo ⟦...⟧ sai no dia do decreto
+(etapa 1) ou no da portaria do INSS (etapa 2); os blocos "ETAPA 2" trocam o texto de antes da portaria pelo de depois. */}
+
+Desde 1º de janeiro de 2027, o salário mínimo é de **R$ ⟦MINIMO⟧**, ⟦AUMENTO_REAIS⟧ a mais que os R$ 1.621 de 2026
+(alta de ⟦AUMENTO_PCT⟧). O valor está no [⟦DECRETO_NOME⟧](⟦DECRETO_URL⟧). Junto com ele mudam o abono salarial, o piso
+do seguro-desemprego, o DAS do MEI e o piso das aposentadorias.
+
+{/* ETAPA 1 (antes da portaria do INSS) */}
+O INSS e o imposto de renda têm outro calendário. A tabela do INSS de 2027 sai numa portaria em janeiro. A do imposto
+de renda na fonte não muda: quem ganha até R$ 5.000 por mês continua sem desconto.
+{/* ETAPA 2 (depois da portaria): troca o parágrafo acima por este
+O INSS também mudou: a [⟦PORTARIA_NOME⟧](⟦PORTARIA_URL⟧) reajustou as faixas em ⟦INPC_ANO⟧, e o teto foi para
+R$ ⟦TETO_INSS⟧. O imposto de renda na fonte não mudou: quem ganha até R$ 5.000 por mês continua sem desconto.
+*/}
+
+## O que muda e quando
+
+| O quê | 2026 | 2027 | De onde vem |
+|---|---|---|---|
+| Salário mínimo | R$ 1.621 | **R$ ⟦MINIMO⟧** | [⟦DECRETO_NOME⟧](⟦DECRETO_URL⟧) |
+| Teto do INSS | R$ 8.475,55 | ⟦TETO_INSS_CELULA⟧ | Portaria do INSS, em janeiro |
+| Isenção do IR na fonte | Até R$ 5.000 por mês | Até R$ 5.000 por mês | [Lei 15.270/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm), sem prazo para acabar |
+| Declaração do IR | — | Imposto zero até R$ 60 mil no ano | Declaração 2027, sobre a renda de 2026 |
+
+{/* ⟦TETO_INSS_CELULA⟧: etapa 1 = "Sai em janeiro"; etapa 2 = "**R$ ⟦TETO_INSS⟧**". */}
+
+## Salário mínimo 2027: R$ ⟦MINIMO⟧
+
+O decreto fixa três valores:
+
+- **Por mês:** R$ ⟦MINIMO⟧
+- **Por dia:** R$ ⟦DIARIO⟧ (1/30 do valor mensal)
+- **Por hora:** R$ ⟦HORARIO⟧ (1/220 do valor mensal)
+
+**Exemplo:** quem trabalha por hora, 4 horas por dia em 22 dias, recebe no mínimo ⟦EXEMPLO_HORA⟧ no mês
+(88 horas × R$ ⟦HORARIO⟧).
+
+**Quando cai na conta.** O salário de janeiro vence até o 5º dia útil de fevereiro
+([CLT, art. 459, §1º](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm)). Para quem recebe por mês, o
+valor novo aparece no pagamento do começo de fevereiro.
+
+### Como a lei chega a esse valor
+
+A [Lei 14.663/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14663.htm) manda somar duas coisas:
+
+1. **A inflação:** o INPC do IBGE nos 12 meses até novembro do ano anterior.
+2. **Um ganho real:** o crescimento do PIB de dois anos antes.
+
+Entre 2025 e 2030, o ganho real fica entre 0,6% e 2,5% ao ano
+([Lei 15.077/2024, art. 4º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15077.htm), com o limite da
+[Lei Complementar 200/2023, art. 5º](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm)). Se a conta der
+centavos, o valor sobe para o real inteiro seguinte.
+
+| Ano | Mínimo anterior | INPC (12 meses até novembro) | Ganho real | Conta | Mínimo |
+|---|---|---|---|---|---|
+| 2026 | R$ 1.518 | 4,18% | 2,5% (o PIB de 2024 cresceu 3,4%, acima do limite) | R$ 1.620,99 | **R$ 1.621** |
+| 2027 | R$ 1.621 | 4,89% | ⟦GANHO_REAL⟧ (o PIB de 2025 cresceu 2,5%) | R$ ⟦CONTA_2027⟧ | **R$ ⟦MINIMO⟧** |
+
+O INPC e o PIB são do IBGE ([INPC](https://sidra.ibge.gov.br/tabela/1736) e [PIB](https://sidra.ibge.gov.br/tabela/5932)).
+Os mínimos de 2025 e 2026 estão nos decretos
+[12.342/2024](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12342.htm) e
+[12.797/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm).
+
+## O que muda junto com o mínimo
+
+- **Abono salarial 2027.** Vale 1/12 do mínimo por mês trabalhado em 2025, arredondado para o real acima. Com 12
+  meses, R$ ⟦MINIMO⟧; com 6 meses, R$ ⟦ABONO_6⟧. O pagamento vai de 15/02 a 16/08/2027, pelo mês de nascimento. Veja
+  o seu na [calculadora do abono salarial](/calculadora/abono-salarial).
+- **Seguro-desemprego.** Nenhuma parcela fica abaixo do mínimo: o piso passa a R$ ⟦MINIMO⟧. As faixas da tabela de
+  2027 saem em janeiro. Simule na [calculadora de seguro-desemprego](/calculadora/seguro-desemprego).
+- **DAS do MEI.** A parte do INSS é 5% do mínimo: R$ 81,05 em 2026 e **R$ ⟦DAS_INSS⟧** em 2027, mais R$ 1 de ICMS
+  (comércio e indústria) ou R$ 5 de ISS (serviços). Veja na [calculadora do DAS MEI](/calculadora/das-mei).
+- **Aposentadorias e pensões do INSS.** O benefício que substitui o salário não pode ficar abaixo do mínimo
+  ([Lei 8.213/1991, art. 33](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm)). Quem recebe o piso passa a
+  R$ ⟦MINIMO⟧.
+
+## INSS 2027
+
+{/* ETAPA 1 */}
+As faixas do INSS sobem pelo mesmo índice dos benefícios
+([Lei 8.212/1991, art. 20, §1º](https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm)): o INPC do ano inteiro
+([Lei 8.213/1991, art. 41-A](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm)). O IBGE divulga o INPC de
+dezembro no começo de janeiro, e a portaria sai em seguida. A de 2026, a
+[Portaria Interministerial MPS/MF nº 13](https://www.gov.br/inss/pt-br/assuntos/com-reajuste-de-3-9-teto-do-inss-chega-a-r-8-475-55-em-2026),
+é de 09/01/2026 e reajustou as faixas em 3,9%.
+
+Até a portaria de 2027, valem as faixas de 2026:
+
+| Salário | Alíquota |
+|---|---|
+| Até R$ 1.621,00 | 7,5% |
+| De R$ 1.621,01 a R$ 2.902,84 | 9% |
+| De R$ 2.902,85 a R$ 4.354,27 | 12% |
+| De R$ 4.354,28 a R$ 8.475,55 | 14% |
+
+A alíquota de cada faixa vale só para a parte do salário que cai nela. A tabela de 2027 entra aqui e na
+[calculadora de INSS](/calculadora/inss) no dia da portaria.
+{/* ETAPA 2: troca o bloco acima por este
+A [⟦PORTARIA_NOME⟧](⟦PORTARIA_URL⟧) reajustou as faixas em ⟦INPC_ANO⟧, o INPC de 2026. Esse é o mesmo índice dos
+benefícios ([Lei 8.212/1991, art. 20, §1º](https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm) e
+[Lei 8.213/1991, art. 41-A](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm)).
+
+| Salário | Alíquota |
+|---|---|
+| Até R$ ⟦F1_ATE⟧ | 7,5% |
+| De R$ ⟦F2_DE⟧ a R$ ⟦F2_ATE⟧ | 9% |
+| De R$ ⟦F3_DE⟧ a R$ ⟦F3_ATE⟧ | 12% |
+| De R$ ⟦F4_DE⟧ a R$ ⟦TETO_INSS⟧ | 14% |
+
+A alíquota de cada faixa vale só para a parte do salário que cai nela. Quem ganha o teto ou mais paga
+R$ ⟦CONTRIB_MAX⟧ por mês (R$ 988,09 em 2026). Calcule o seu na [calculadora de INSS](/calculadora/inss).
+*/}
+
+## Imposto de renda na fonte em 2027
+
+Nenhuma lei mudou a tabela mensal para 2027 até aqui: ela continua a de 2026. A redução da
+[Lei 15.270/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm) vale desde janeiro de 2026
+e não tem data para acabar:
+
+| Rendimento tributável no mês | Redução do imposto |
+|---|---|
+| Até R$ 5.000,00 | Até R$ 312,89: o imposto fica zero |
+| De R$ 5.000,01 a R$ 7.350,00 | R$ 978,62 − 0,133145 × rendimento |
+| Acima de R$ 7.350,00 | Nenhuma |
+
+**Exemplo:** com R$ 6.000 de rendimento, a redução é de R$ 179,75 por mês. Com R$ 7.000, de R$ 46,61. A redução
+vale também para o 13º salário.
+
+{/* ETAPA 1 */}
+O imposto sai depois do desconto do INSS, então o valor exato de 2027 muda um pouco com a portaria. Para o seu
+salário, use a [calculadora de IRRF](/calculadora/irrf).
+{/* ETAPA 2: troca o parágrafo acima pela seção "Quanto sobra do salário em 2027", abaixo
+## Quanto sobra do salário em 2027
+
+Sem dependentes, com o desconto simplificado quando ele for maior, pelo motor da
+[calculadora de salário líquido](/calculadora/salario-liquido):
+
+| Salário bruto | Líquido em 2026 | Líquido em 2027 | Diferença |
+|---|---|---|---|
+| R$ ⟦MINIMO⟧ | ⟦⟧ | ⟦⟧ | ⟦⟧ |
+| R$ 3.000 | ⟦⟧ | ⟦⟧ | ⟦⟧ |
+| R$ 5.000 | ⟦⟧ | ⟦⟧ | ⟦⟧ |
+| R$ 7.000 | ⟦⟧ | ⟦⟧ | ⟦⟧ |
+| R$ 10.000 | ⟦⟧ | ⟦⟧ | ⟦⟧ |
+
+Com o mesmo salário bruto, o líquido de 2027 é maior porque as faixas do INSS subiram e o desconto ficou menor.
+(Conferir a frase com a tabela: só vale se todas as diferenças forem positivas.)
+*/}
+
+## A declaração de 2027
+
+A declaração entregue em 2027, sobre a renda de 2026, é a primeira com a **redução anual** da Lei 15.270/2025: até
+R$ 60.000 de rendimentos tributáveis no ano, o imposto fica zero. Entre R$ 60.000,01 e R$ 88.200, ele diminui aos poucos.
+O desconto simplificado também sobe, para R$ 17.640.
+
+Pelo modelo simplificado, sem dependentes:
+
+| Rendimentos tributáveis em 2026 | Imposto na declaração 2027 | Mesma renda na declaração 2026 |
+|---|---|---|
+| R$ 60.000 | **R$ 0,00** | R$ 2.745,03 |
+| R$ 80.000 | **R$ 5.911,61** | R$ 6.746,22 |
+| R$ 100.000 | **R$ 11.744,34** | R$ 12.038,78 |
+
+Simule a sua na [calculadora de IRPF](/calculadora/irpf). O prazo e as regras de quem é obrigado a declarar saem numa
+instrução normativa da Receita no começo de 2027.
+
+## Perguntas frequentes
+
+### Qual é o salário mínimo de 2027?
+
+R$ ⟦MINIMO⟧ por mês, R$ ⟦DIARIO⟧ por dia e R$ ⟦HORARIO⟧ por hora, desde 1º de janeiro de 2027. São ⟦AUMENTO_REAIS⟧ a
+mais que em 2026, pelo [⟦DECRETO_NOME⟧](⟦DECRETO_URL⟧).
+
+### Quando recebo o salário com o valor novo?
+
+No pagamento do salário de janeiro, que vence até o 5º dia útil de fevereiro. Quem ganhava o mínimo e recebia
+R$ 1.621 passa a receber R$ ⟦MINIMO⟧ brutos.
+
+### Quem ganha até R$ 5.000 continua sem imposto de renda em 2027?
+
+Continua. A redução da Lei 15.270/2025 não tem prazo e zera o imposto de quem tem até R$ 5.000 de rendimento tributável
+por mês. **Exemplo:** num salário de R$ 5.000, o desconto de imposto de renda é zero, em 2026 e em 2027.
+
+### O desconto do INSS muda em janeiro?
+
+{/* ETAPA 1 */}
+Muda, mas a tabela nova sai numa portaria de janeiro, depois do INPC de dezembro. Em 2026, a portaria saiu em 09/01 e
+valeu desde 1º de janeiro. Em 2026, a primeira faixa ia até o salário mínimo.
+{/* ETAPA 2: troca a resposta acima por esta
+Mudou. Pela [⟦PORTARIA_NOME⟧](⟦PORTARIA_URL⟧), as faixas subiram ⟦INPC_ANO⟧. **Exemplo:** num salário de R$ 3.000, o
+desconto cai de R$ ⟦INSS_3000_2026⟧ para R$ ⟦INSS_3000_2027⟧.
+*/}
+
+### Quanto fica o abono salarial com o mínimo novo?
+
+Quem trabalhou os 12 meses de 2025 recebe R$ ⟦MINIMO⟧. Com 6 meses, R$ ⟦ABONO_6⟧; com 1 mês, R$ ⟦ABONO_1⟧. O valor é
+1/12 do mínimo por mês, arredondado para o real acima.
+
+### Quanto fica o DAS do MEI em 2027?
+
+R$ ⟦DAS_COMERCIO⟧ para comércio e indústria, R$ ⟦DAS_SERVICOS⟧ para serviços e R$ ⟦DAS_AMBOS⟧ para quem faz os dois. É
+5% do mínimo (R$ ⟦DAS_INSS⟧) mais R$ 1 de ICMS e/ou R$ 5 de ISS.
+
+## Fontes
+
+- [⟦DECRETO_NOME⟧](⟦DECRETO_URL⟧): salário mínimo de 2027
+- [Lei 14.663/2023, art. 3º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14663.htm): regra do reajuste do mínimo (INPC até novembro e PIB de dois anos antes, arredondado para o real acima)
+- [Lei 15.077/2024, art. 4º](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15077.htm) e [Lei Complementar 200/2023, art. 5º, §1º](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp200.htm): ganho real entre 0,6% e 2,5% de 2025 a 2030
+- [Decreto 12.342/2024](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12342.htm) e [Decreto 12.797/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12797.htm): mínimos de 2025 e 2026
+- IBGE: [INPC acumulado em 12 meses](https://sidra.ibge.gov.br/tabela/1736) e [crescimento do PIB](https://sidra.ibge.gov.br/tabela/5932)
+- [CLT, art. 459, §1º](https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm): salário mensal pago até o 5º dia útil do mês seguinte
+- [Lei 8.212/1991, art. 20, §1º](https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm) e [Lei 8.213/1991, arts. 33 e 41-A](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm): reajuste das faixas do INSS e piso dos benefícios
+- [Portaria Interministerial MPS/MF nº 13, de 09/01/2026](https://www.gov.br/inss/pt-br/assuntos/com-reajuste-de-3-9-teto-do-inss-chega-a-r-8-475-55-em-2026): faixas do INSS de 2026
+- [Lei 15.270/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15270.htm): redução do imposto até R$ 5.000 por mês e até R$ 60.000 por ano

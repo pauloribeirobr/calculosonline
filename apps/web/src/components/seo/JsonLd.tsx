@@ -285,7 +285,9 @@ export function DatasetJsonLd({
         temporalCoverage: `${vigenciaInicio}/..`,
         dateModified: dataAtualizacao,
         datePublished: vigenciaInicio,
-        spatialCoverage: { '@type': 'Country', name: 'Brasil' },
+        // `Place`, não `Country`: o Google aceita em `spatialCoverage` só texto ou `Place`, e a inspeção de URL
+        // pela API acusava "Invalid object type" com `Country` (Raio-X de 17/12/2026).
+        spatialCoverage: { '@type': 'Place', name: 'Brasil' },
         creator: { '@id': `${siteConfig.url}#organization` },
         publisher: { '@id': `${siteConfig.url}#organization` },
         isAccessibleForFree: true,

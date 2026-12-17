@@ -16,6 +16,11 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — Post do salário de 2027 pronto fora do site (`docs/rascunhos/salario-2027/`) e Dataset `Place` (v0.54.1).**
+  Possibilidade 1 do Raio-X de 17/12. **No dia do decreto do mínimo**, seguir a etapa 1 do `LEIA.md` (preencher os `⟦...⟧`,
+  publicar); no da portaria do INSS, a etapa 2. A regra da lei fecha com 2026 (1.518 × 1,0418 × 1,025 = 1.620,99 → 1.621);
+  para 2027, INPC de 12 meses até nov/2026 = 4,89% (IBGE) e PIB 2025 = 2,5%; o decreto diz o resto. O aviso do
+  `spatialCoverage` (Country → Place) vale para INSS, IRRF, IRPF e DAS MEI; conferir na inspeção pela API depois do deploy.
 - **17/12/2026 — F100: calculadora do abono salarial 2027 (v0.54.0), no ar em 17/12 às 16:49; IndexNow 200 e sitemap reenviado ao Search Console.** Publicada com o mínimo de 2026 e
   aviso (decisão do Paulo): **no dia do decreto do mínimo de 2027**, o motor troca sozinho, mas o MDX, o `llms.txt` e o
   `abono-salarial.spec.ts` precisam ser regerados (`docs/virada-2027.md`, passo 6). Calendário 2028 sai em dez/2027.

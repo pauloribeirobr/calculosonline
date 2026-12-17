@@ -40,7 +40,10 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    contribuição do autônomo ficariam com o mínimo de 2026 em janeiro.
 2. Teste em `tabelas.test.ts`: salário mínimo de 2027 = valor do decreto; `getTabelasVigentes` em 31/12 e 01/01.
 3. **DAS MEI** (5% do mínimo + ICMS/ISS): `das-mei.mdx` (4 linhas com 2026, 2 valores de tabela), título e FAQ.
-4. Post "salário mínimo 2027" (possibilidade 2 do Raio-X de 13/12), se aprovado.
+4. **Post "Salário mínimo, INSS e IRRF 2027: o que muda no seu salário"** (possibilidade 1 do Raio-X de 17/12, aprovada):
+   escrito em 17/12 e guardado em `docs/rascunhos/salario-2027/`. Seguir a etapa 1 do `LEIA.md` (preencher os `⟦...⟧`
+   do decreto e do motor, copiar para `content/blog/`, entrada no `blogRegistry`, e2e). A etapa 2 é no dia da portaria
+   do INSS (passo 8 da seção "Dia da portaria do INSS").
 5. **Seguro-desemprego (F99):** o piso da parcela é o mínimo em vigor no pagamento e sai de `getTabelasDoDia`, então muda
    sozinho com `TABELAS_2027`. Os textos não: em `seguro-desemprego.mdx`, R$ 1.621, o limite do piso (R$ 2.026,24 =
    mínimo ÷ 0,8 − 1 centavo), as linhas de R$ 1.621 e R$ 2.000 da tabela de referência e o exemplo da Ana; no
@@ -84,6 +87,8 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    `ferias-liquido.spec.ts`, `blog-salario-pos-ferias.spec.ts`, `vocabulario-ferias-salario.spec.ts`,
    `seo-metadata.spec.ts` (o `rescisao-exemplo-completo.spec.ts` tem data em 2026 e não muda). Os exemplos oficiais da Receita em `tabelas.test.ts` passam
    o INSS explícito e não dependem do ano.
+8. **Post do salário de 2027:** etapa 2 do `docs/rascunhos/salario-2027/LEIA.md` (tabela do INSS, salário líquido de
+   2026 × 2027 pelo motor, resposta do FAQ do INSS).
 
 ## Dia da portaria dos pontos facultativos
 

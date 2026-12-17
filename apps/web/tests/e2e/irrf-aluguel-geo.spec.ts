@@ -125,6 +125,8 @@ test.describe('JSON-LD Dataset das tabelas legislativas (F55)', () => {
       expect(dataset.variableMeasured).toEqual(calc.dataset!.variaveis)
       expect(dataset.inLanguage).toBe('pt-BR')
       expect(dataset.isAccessibleForFree).toBe(true)
+      // O Google só aceita texto ou `Place` aqui; `Country` dava "Invalid object type" (17/12/2026).
+      expect(dataset.spatialCoverage).toEqual({ '@type': 'Place', name: 'Brasil' })
     })
   }
 

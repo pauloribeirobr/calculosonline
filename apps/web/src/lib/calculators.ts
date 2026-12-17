@@ -457,7 +457,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'inss',
     fonteJuridica: 'Decreto 11.936/2024',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: ['calcular INSS', 'tabela INSS 2026', 'contribuição INSS'],
     dataset: {
       nome: 'Tabela progressiva de contribuição do INSS 2026',
@@ -487,7 +487,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'irrf',
     fonteJuridica: 'RIR/2018 (Decreto 9.580/2018) | Lei 11.482/2007',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: ['IRRF', 'imposto de renda retido', 'tabela IRRF 2026'],
     dataset: {
       nome: 'Tabela progressiva mensal do IRRF 2026',
@@ -523,7 +523,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'irpf',
     fonteJuridica: 'Lei 9.250/1995 | Lei 15.270/2025',
-    dataAtualizacao: '2026-10-25',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: ['IRPF 2026', 'IRPF 2027', 'declaração imposto de renda', 'restituição IR'],
     dataset: {
       nome: 'Tabela do Imposto de Renda Pessoa Física 2026 (declaração 2027)',
@@ -558,7 +558,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'dasMei',
     fonteJuridica: 'LC 123/2006 art. 18-A | Resolução CGSN 140/2018',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: ['DAS MEI', 'calcular MEI', 'imposto MEI', 'boleto MEI 2026'],
     dataset: {
       nome: 'Valores do DAS MEI 2026',
