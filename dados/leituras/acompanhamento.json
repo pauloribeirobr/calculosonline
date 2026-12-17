@@ -90,7 +90,7 @@
       "medir": "Visualizações e sessões da campanha v4-cdb-ou-tesouro-selic; GSC de /calculadora/tesouro-direto e /calculadora/cdb",
       "base": "0 (publicada em 01/12, ~23h)",
       "leitura": "2026-12-29",
-      "status": "em andamento; IndexNow das 49 URLs do sitemap em 16/12 (200), inclui tesouro-direto e cdb; 13/12: normal 3, Short 101; 0 sessão"
+      "status": "em andamento; IndexNow das 49 URLs do sitemap em 16/12 (200), inclui tesouro-direto e cdb; post da V4 (F98, /blog/cdb-ou-tesouro-selic-qual-rende-mais) pronto no working tree em 17/12; 13/12: normal 3, Short 101; 0 sessão"
     },
     {
       "entrega": "F93 — vídeo do canal dentro do post (v0.48.0): V2 no post do 13º, V3 no do salário depois das férias",
@@ -133,6 +133,13 @@
       "base": "página nova: zero. BWT semana de 06–12/12: ~1.300 impressões de 'amanhã é feriado' no /feriados, posição 6–8",
       "leitura": "2027-01-20",
       "status": "no ar (/feriados/capitais 200 em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200)"
+    },
+    {
+      "entrega": "F98 — post \"CDB ou Tesouro Selic: qual rende mais com o seu valor\", associado à V4 do canal (v0.52.0)",
+      "medir": "GSC e BWT do post (impressões e posição de 'cdb ou tesouro selic', 'tesouro selic ou cdb', 'cdb 100% do cdi ou tesouro selic'); impressões do post com vídeo; cliques do post para /calculadora/tesouro-direto e /calculadora/cdb no GA4",
+      "base": "post novo: zero. Serper 16/12 (computador): 'cdb ou tesouro selic' com o site fora do top 10 (1º Santander, 2º C6, 3º YouTube)",
+      "leitura": "2027-01-20",
+      "status": "pronto no working tree em 17/12; falta o deploy e o IndexNow"
     }
   ]
 }

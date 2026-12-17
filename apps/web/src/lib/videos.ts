@@ -45,6 +45,14 @@ export const VIDEOS: Record<string, VideoCanal> = {
     publicado: '2026-12-03',
     duracaoSeg: 91,
   },
+  UkTZi0jeLqY: {
+    id: 'UkTZi0jeLqY',
+    titulo: 'CDB ou Tesouro Selic: qual rende mais com R$ 10 mil e com R$ 50 mil',
+    descricao:
+      'CDB de 100% do CDI e Tesouro Selic com R$ 10 mil e com R$ 50 mil: onde a taxa de custódia vira a conta e por que o percentual do CDI pesa mais.',
+    publicado: '2026-12-01',
+    duracaoSeg: 99,
+  },
 }
 
 export function findVideo(id: string): VideoCanal | undefined {

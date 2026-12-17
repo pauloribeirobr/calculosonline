@@ -207,3 +207,13 @@ Celular emulado, como o da V3: resultado logo abaixo da pílula e da legenda, na
 - **Normal:** https://youtu.be/UkTZi0jeLqY · **Short:** https://youtube.com/shorts/0S5-nrmfx6k (os dois públicos, títulos
   conferidos pelo oEmbed em 01/12, sem o nome do canal grudado).
 - IDs em `dados/leituras/videos.json`; campanha `v4-cdb-ou-tesouro-selic` em `acompanhamento.json`, leitura em 29/12.
+
+## Post associado (17/12/2026)
+
+- **F98, v0.52.0:** [`/blog/cdb-ou-tesouro-selic-qual-rende-mais`](../../apps/web/content/blog/cdb-ou-tesouro-selic-qual-rende-mais.mdx),
+  com o vídeo normal no texto (`UkTZi0jeLqY` em `apps/web/src/lib/videos.ts`). Responde pelo percentual do CDI que empata
+  (101% ou mais: CDB; 98% ou menos: Tesouro; 100%: decide o valor) e linka as duas calculadoras.
+- **Correção de precisão sobre a fala:** "a virada fica perto de vinte mil reais" vale para 2 anos (R$ 19.400); em 1 ano, o
+  prazo do vídeo, ela fica em ~R$ 17.100, e em 6 meses em ~R$ 16 mil. O post dá os três. O vídeo continua certo no sentido
+  (com R$ 10 mil o Tesouro leva, com R$ 50 mil o CDB). As páginas do Tesouro Direto e do CDB passaram a dizer "entre R$ 16 mil e
+  R$ 20 mil, conforme o prazo" no mesmo dia.

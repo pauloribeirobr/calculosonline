@@ -258,6 +258,30 @@ export const blogRegistry: PostBlog[] = [
     calculadorasRelacionadas: ['tesouro-direto', 'cdb', 'tesouro-reserva', 'juros-compostos'],
     tempoLeituraMin: 4,
   },
+  {
+    // F98: post associado à V4 do canal (publicada em 01/12/2026), pela regra da F93. Não repete o bloco
+    // "Onde a conta vira" da calculadora do Tesouro Direto: responde pelo percentual do CDI que empata.
+    slug: 'cdb-ou-tesouro-selic-qual-rende-mais',
+    titulo: 'CDB ou Tesouro Selic: qual rende mais com o seu valor',
+    tituloSeo: 'CDB ou Tesouro Selic: Qual Rende Mais em 2026',
+    descricao:
+      'CDB de 100% do CDI ou Tesouro Selic: a conta com R$ 10 mil e R$ 50 mil, o percentual do CDI que empata, a taxa de custódia, a garantia e o resgate.',
+    resumo:
+      'Com R$ 10 mil por 1 ano, o Tesouro Selic devolve R$ 11.134,37 e o CDB de 100% do CDI, R$ 11.126,12. Com R$ 50 mil, a conta vira. Veja quanto do CDI o CDB precisa pagar.',
+    dataPublicacao: '2026-12-17',
+    dataAtualizacao: '2026-12-17',
+    palavrasChave: [
+      'cdb ou tesouro selic',
+      'cdb ou tesouro selic qual rende mais',
+      'cdb 100% do cdi ou tesouro selic',
+      'tesouro selic ou cdb',
+      'taxa de custódia tesouro selic',
+      'cdb ou tesouro direto',
+    ],
+    calculadoraPrincipal: 'tesouro-direto',
+    calculadorasRelacionadas: ['cdb', 'tesouro-reserva', 'poupanca'],
+    tempoLeituraMin: 5,
+  },
 ]
 
 export function findPost(slug: string): PostBlog | undefined {

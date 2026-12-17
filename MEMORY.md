@@ -16,6 +16,14 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — F98: post "CDB ou Tesouro Selic" (v0.52.0, working tree), fecha a pendência da V4 de 02/12.** O topo do
+  Google (bancos e blogs) responde "depende"; o post responde com a conta: CDB de 101% do CDI ou mais ganha do Tesouro Selic em
+  qualquer valor e prazo, de 98% ou menos perde, de 100% decide o valor (virada ~R$ 16 mil em 6 meses, ~R$ 17 mil em 1 ano,
+  ~R$ 19.400 em 2 anos). **Achado, corrigido no mesmo dia:** as páginas do Tesouro Direto e do CDB (v0.47.1) diziam que a virada fica "perto de
+  R$ 20 mil"; em 1 ano ela fica em R$ 17.100. Agora dizem "entre R$ 16 mil e R$ 20 mil, conforme o prazo" (decisão do Paulo).
+  O vídeo da V4 segue com "perto de vinte mil" (certo no sentido: R$ 10 mil Tesouro, R$ 50 mil CDB). Se a Selic ou o CDI mudarem, regerar os percentuais do post (dependem da distância de 0,10 ponto).
+  Depois do deploy: `pnpm --filter web indexnow /blog/cdb-ou-tesouro-selic-qual-rende-mais cdb tesouro-direto`. Pendências
+  da V1 (Tesouro Reserva: post novo ou vídeo na página) seguem em aberto.
 - **16/12/2026 — v0.51.0 no ar e IndexNow das 49 URLs do sitemap enviado (resposta 200).** Conferido em produção:
   `/feriados/capitais` 200, `/feriados` com a resposta no HTML (F96), H1 do Tesouro Reserva corrigido, `llms.txt` com as
   capitais e o vídeo da V5 no post da poupança (v0.49.2). O envio cobre também as rodadas de 02–03/12 que estavam sem

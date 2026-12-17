@@ -107,7 +107,7 @@ um novo; o roteiro nomeia o post no cabeçalho. Publicado o vídeo, ele entra no
 (título publicado, descrição, data, duração do arquivo final) e no post com `<VideoYouTube id="…" />`, que publica o
 `VideoObject` e só carrega o player no clique. Mapa até a V4: V1 → sem post (decidir: post novo ou a página do Tesouro
 Reserva); V2 → `decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe` ✅; V3 → `salario-depois-das-ferias-por-que-vem-menor` ✅;
-V4 → post novo "CDB ou Tesouro Selic" (a escrever); V7 → `rescisao-por-acordo-mutuo-quanto-voce-recebe` ou
+V4 → `cdb-ou-tesouro-selic-qual-rende-mais` ✅ (F98, 17/12); V5 → `quanto-rende-10-mil-na-poupanca` ✅; V7 → `rescisao-por-acordo-mutuo-quanto-voce-recebe` ou
 `direitos-trabalhistas-na-demissao-guia-completo`.
 
 **Entrega ao Paulo (regra de 01/12/2026):** quando o vídeo fica pronto, **todas** as informações de publicação vão

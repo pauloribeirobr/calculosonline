@@ -139,8 +139,12 @@ na F72 os feriados escritos de memória tinham três erros; na F80 o INSS dizia
 acessar daqui: o `WebFetch` no Planalto dá ECONNRESET e o gov.br (INSS,
 Previdência, Fazenda) pede login, mas **`curl -A 'Mozilla/5.0'` funciona no
 `planalto.gov.br` e no `gov.br/receitafederal`**, inclusive nos PDFs de
-Perguntas e Respostas do IRPF (`pdftotext -layout`). Dizer ao Paulo de onde veio
-o dado, sem esperar ele perguntar.
+Perguntas e Respostas do IRPF (`pdftotext -layout`). Em 16/12/2026 o Planalto
+passou a fechar a conexão também no `curl` comum e só respondeu com
+`curl --http1.1 -A 'Mozilla/5.0 (X11; Linux x86_64) Chrome/130'`. O
+`tesourodireto.com.br` devolve 403 a qualquer acesso automático (curl e
+WebFetch): o que só ele confirma não entra no texto sem o Paulo colar o trecho.
+Dizer ao Paulo de onde veio o dado, sem esperar ele perguntar.
 
 **Textos e FAQs com exemplo simples** (premissa de 26/10/2026). Toda resposta
 que envolve valor leva um exemplo com número saído do motor ("R$ 1.000 por 12

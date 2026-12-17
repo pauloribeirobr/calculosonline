@@ -60,6 +60,7 @@ Respondem a uma pergunta e linkam a calculadora; os números saem do mesmo motor
 - [Acerto trabalhista: o que entra e quando você recebe](https://calculosonline.com.br/blog/acerto-trabalhista-o-que-entra-e-quando-recebo): as verbas de cada tipo de saída e o prazo de 10 dias do art. 477 da CLT.
 - [Direitos trabalhistas na demissão: o guia completo](https://calculosonline.com.br/blog/direitos-trabalhistas-na-demissao-guia-completo): rescisão, 13º, férias e FGTS em cada tipo de saída.
 - [Quanto rendem R$ 10 mil na poupança](https://calculosonline.com.br/blog/quanto-rende-10-mil-na-poupanca): em 12 meses, R$ 10.836,11 na poupança, R$ 11.134,37 no Tesouro Selic e R$ 11.126,12 num CDB de 100% do CDI, já sem IR; o CDB passa a poupança a partir de 75% do CDI.
+- [CDB ou Tesouro Selic: qual rende mais](https://calculosonline.com.br/blog/cdb-ou-tesouro-selic-qual-rende-mais): em 12 meses, R$ 10 mil viram R$ 11.134,37 no Tesouro Selic e R$ 11.126,12 num CDB de 100% do CDI; com R$ 50 mil, o CDB passa (R$ 55.630,62 contra R$ 55.591,87) por causa da custódia; CDB de 101% do CDI ou mais rende mais em qualquer valor, de 98% ou menos rende menos.
 
 _Exemplos de investimento com a Selic a 13,75% e o CDI a 13,65% ao ano (Banco Central, dezembro de 2026); mudam quando os juros mudam. Exemplos trabalhistas com as tabelas de 2026._
 
