@@ -16,6 +16,10 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — Raio-X de 10–16/12 (`docs/semanas/2026-12-17.md`): 204 sessões de gente (160), 160 delas pelo Bing/Yahoo.**
+  O Tesouro Direto caiu no Google (de ~200 impressões/dia @ ~9 para ~30 @ 15–29, a partir de 09/12, sem mudança na página).
+  Propostas aguardando o Paulo: calculadoras de seguro-desemprego e de abono salarial 2027; nada no Tesouro Direto nem no
+  /feriados até 30/12.
 - **17/12/2026 — F98: post "CDB ou Tesouro Selic" (v0.52.0) e estaduais do Amapá/nota de Goiás (v0.52.1), no ar em 17/12 (push direto no `main`, IndexNow 200; sitemap reenviado ao Search Console pela API às 11:48, `dados/sitemap-gsc.mjs`).** Fecha a pendência da V4 de 02/12. O topo do
   Google (bancos e blogs) responde "depende"; o post responde com a conta: CDB de 101% do CDI ou mais ganha do Tesouro Selic em
   qualquer valor e prazo, de 98% ou menos perde, de 100% decide o valor (virada ~R$ 16 mil em 6 meses, ~R$ 17 mil em 1 ano,
@@ -1455,6 +1459,45 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-17 — Raio-X de 10 a 16/12: melhor semana de gente, e o Tesouro Direto caiu no Google sem mudar nada
+
+Pedido do Paulo ("continue, faça o raio-x agora. vamos tentar agilizar a entrega de valor"). Boletim em
+`docs/semanas/2026-12-17.md` (`node dados/semana.mjs`, sem `--serp`; 4 créditos avulsos do Serper). Quinta, fora do domingo:
+o GA4 repete 10–12/12 com o de 13/12. Sem gravação; Desempenho de IA do BWT e mapa de calor do Clarity sem export novo.
+
+**Números brutos.** GA4 10–16/12: 276 sessões (217; média 178), 245 usuários, 154 engajadas, 102 com cálculo (82), 280 cálculos
+(196), 4 compartilhamentos, 2 salvos, 13 `result_copied` (21), 8 erros de formulário (5 numa sessão só do CDB, 15/12 18h,
+Direct; 2 calorias via ChatGPT; 1 trabalhista completa), 0 exception, 19 resource_error (6 robôs na home EUA/Reino Unido,
+13 um por página no PC). Cálculo ÷ sessões 37,0%. Canais: Organic Search 174 (149), Direct 85 (62), AI Assistant 9 (5),
+Organic Video 4, Unassigned 4. Origens: `bing` 135 (105), Direct 85, `br.search.yahoo.com` 25 (16), `google` 14 (26),
+`chatgpt.com` 9, `youtube` 4. Direct do exterior 72 → **204 sessões de gente** (160). Por calculadora (na página / com
+cálculo): férias + 13º 45/32 (36/26), 13º 23/11, **INSS 22/18 (5/5)**, trabalhista completa 13/6, rescisão 11/8 (19/7),
+férias 10/6, salário líquido 9/7, poupança 9/4, Tesouro Reserva 8/6, CDB 7/6, FGTS 7/3, Tesouro Direto 5/5. Entradas: post
+do 13º proporcional 19 (10), post do salário depois das férias 10 (3), post do acordo mútuo 9 (0 engajada, robô).
+GSC 08–14/12: 11 cliques (28), 3.554 impressões (7.000; média 3.399), CTR 0,31%, posição 12,6. Tesouro Reserva 769 @ 6,7
+(1.690); margem 633 @ 6,3 (319); datas 466 @ 8,9 (1.620); Tesouro Direto 398 @ 14,9 (1.408 @ 9,2); post do 13º 2026 210 @ 10
+(23); porcentagem 206; poupança 155 @ 22; rescisão 148 @ 40,3; /feriados 48 @ 9,4. **Tesouro Direto por dia:** 223, 216, 168,
+190, 239, 164 (03–08/12, @ 8–10) → 63, 63, 31, 22, 26, 29, 38, 43 (09–16/12, @ 12–29); nenhuma mudança na página entre 03 e
+17/12. Total por dia 01–16/12: 1.253, 1.071, 1.046, 1.012, 710, 765, 1.143, 653, 469, 537, 470, 403, 400, 622, 751, 813.
+Indexação 49 de 50 (post F98 "Detectada"). BWT 09–15/12: 110 cliques (104), 4.427 impressões (6.247), CTR 2,5%; semana de
+11/12: /feriados 3 cliques / 3.116 impressões (529), 7º; férias + 13º 31 / 589 (4º); INSS 9 / 389 (153), 8º; post do 13º
+proporcional 17 / 370; FGTS 8 / 282; hora extra 5 / 178; trabalhista completa 10 / 173; "amanhã é feriado" 285 e mais 13
+variações, 0 clique. Bingbot 1.251 páginas, 9 4xx. Vídeos: V1 32 + 185, V2 96 + 608, V3 7 + 598, V4 4 + 101, V5 12 + 299;
+4 sessões do YouTube. Clarity: 215 sessões, clique morto 15,4% (17,7%), INSS no PC 28,6% (21), férias + 13º no PC 24,4% (41),
+post do 13º proporcional 23,8% (21); volta rápida 7,0% (4,0%). Serper 17/12: fora do top 10 em "simulador tesouro direto" e
+"calculadora tesouro direto" (oficial 4 dos 5 primeiros); "calculadora seguro desemprego" só 7 resultados, top 3 sijur,
+calculoexato, ceocont; "calcular abono salarial" genyo, carmelitas, caixa.gov.br, calculadorabrasil, gov.br.
+
+**Achados pela API:** o /blog passou no teste de resultados aprimorados (PASS, só a navegação estrutural, sem erro), que
+estava com o Paulo desde 04/12; o Dataset do INSS tem aviso em `spatialCoverage`; o /feriados foi rastreado pelo Google em
+10/12 (antes da F96); o GA4 não tem dimensão personalizada cadastrada (`calculator_slug`, `error_fields`, `resource_url`).
+
+**Propostas (aguardando o Paulo):** (1) calculadora de seguro-desemprego (leitura 10/02/2027); (2) calculadora do abono
+salarial 2027, junto com a virada (leitura 28/02/2027); (3) não mexer no Tesouro Direto até 30/12; (4) /feriados como está
+até 30/12. Manutenção: rodapé da seção 4 do `semana.mjs` (contraria a regra "só pela API"), `spatialCoverage` do INSS,
+escopo `analytics.edit` para as dimensões do GA4, `<select>` em 20/12. Acompanhamento: saíram velocidade, links internos,
+F84 e Tesouro Reserva "por mês"; JSON-LD passou.
 
 ### 2026-12-13 — F97: feriados das 27 capitais, só com fonte oficial
 

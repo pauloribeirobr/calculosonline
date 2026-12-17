@@ -369,7 +369,7 @@ else {
   if (fora.length) add('**Fora do índice:**', '', markdown(['URL', 'Estado', 'Na rodada anterior'], fora.map(([u, v]) => [u, v.estado, antI?.[u]?.estado ?? '—'])), '')
   const mudou = antI ? Object.entries(insp).filter(([u, v]) => antI[u] && antI[u].estado !== v.estado) : []
   if (mudou.length) add('**Mudou de estado desde a rodada anterior:**', '', markdown(['URL', 'Antes', 'Agora'], mudou.map(([u, v]) => [u, antI[u].estado, v.estado])), '')
-  add('_Fora do índice: pedir indexação no GSC (Inspeção de URL → "Solicitar indexação"); a API não faz o pedido._', '')
+  add('_Fora do índice: "Solicitar indexação" não existe na API e não é passo do Paulo (Search Console só pela API, regra de 17/12/2026). O que acelera é link interno de páginas já indexadas e o sitemap reenviado com o `<lastmod>` novo (`node dados/sitemap-gsc.mjs`); a próxima rodada mostra quando o Google leu._', '')
 }
 
 // ===== 5. Bing (Bing Webmaster Tools) =====
