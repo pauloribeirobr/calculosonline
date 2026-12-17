@@ -16,7 +16,7 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **17/12/2026 — F100: calculadora do abono salarial 2027 (v0.54.0, working tree).** Publicada com o mínimo de 2026 e
+- **17/12/2026 — F100: calculadora do abono salarial 2027 (v0.54.0), no ar em 17/12 às 16:49; IndexNow 200 e sitemap reenviado ao Search Console.** Publicada com o mínimo de 2026 e
   aviso (decisão do Paulo): **no dia do decreto do mínimo de 2027**, o motor troca sozinho, mas o MDX, o `llms.txt` e o
   `abono-salarial.spec.ts` precisam ser regerados (`docs/virada-2027.md`, passo 6). Calendário 2028 sai em dez/2027.
 - **17/12/2026 — F99: calculadora de seguro-desemprego (v0.53.0), no ar em 17/12 às 13:27; IndexNow 200 e sitemap reenviado ao Search Console.** Proposta 1 do Raio-X de 17/12, aprovada
