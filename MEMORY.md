@@ -16,7 +16,7 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **17/12/2026 — F99: calculadora de seguro-desemprego (v0.53.0, working tree).** Proposta 1 do Raio-X de 17/12, aprovada
+- **17/12/2026 — F99: calculadora de seguro-desemprego (v0.53.0), no ar em 17/12 às 13:27; IndexNow 200 e sitemap reenviado ao Search Console.** Proposta 1 do Raio-X de 17/12, aprovada
   no mesmo dia. Tabela de 2026 do MTE (vigência 11/01/2026) em `TABELAS_SEGURO_DESEMPREGO`; **a de 2027 sai perto de
   11/01/2027** e o piso muda no dia do mínimo novo (passos em `docs/virada-2027.md`). Leitura em 10/02/2027. Junto: rodapé
   da seção 4 do `semana.mjs` sem o "pedir indexação no GSC".
