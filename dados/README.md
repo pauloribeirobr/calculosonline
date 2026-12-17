@@ -6,8 +6,9 @@ relatórios para melhorar o projeto."* Substitui o export manual da pasta `gsc/`
 mapa de calor do Clarity continuam manuais.
 
 - **Sem dependência:** Node 24 (tem `fetch`), nada de `pnpm install`. Fora do build do site.
-- **Chaves fora do repo**, em `~/.config/calculosonline/` (`chmod 600`). Só leitura, com uma exceção: o reenvio do
-  sitemap ao Search Console (`sitemap-gsc.mjs`, desde 17/12/2026).
+- **Chaves fora do repo**, em `~/.config/calculosonline/` (`chmod 600`). Só leitura, com duas exceções, ambas de
+  17/12/2026: o reenvio do sitemap ao Search Console (`sitemap-gsc.mjs`) e o cadastro das dimensões personalizadas do
+  GA4 (`ga4-dimensoes.mjs`).
 - **Saídas** em `dados/saida/` (fora do git): CSV e JSON de cada consulta. O que precisa virar série fica versionado:
   `docs/semanas/<dia>.md` (boletim) e `docs/concorrentes/serp/<dia>.json` (rodada do Serper).
 
@@ -24,7 +25,8 @@ mapa de calor do Clarity continuam manuais.
 | `node dados/palavras-chave.mjs` | Lista de palavras-chave da concorrência (fixas + GSC de 90 dias) em `dados/leituras/palavras-chave.json` (uma vez por mês) |
 | `node dados/serp.mjs [--so "a,b"]` | Top 10 do Google Brasil de cada palavra, pelo Serper (1 crédito por palavra; uma rodada por dia) |
 | `node dados/sitemap-gsc.mjs [--listar]` | **Depois do deploy:** reenvia o `sitemap.xml` ao Search Console e mostra o estado (último envio, última leitura, URLs, erros); `--listar` só lê. Pede o token próprio (escopo `webmasters`) |
-| `node dados/autorizar.mjs` | Token OAuth próprio deste projeto (GA4 leitura; Search Console leitura e reenvio de sitemap). Necessário para o `sitemap-gsc.mjs`; o do Recibo Fácil é só leitura |
+| `node dados/ga4-dimensoes.mjs [--listar]` | Cadastra no GA4 as dimensões personalizadas `calculator_slug`, `error_fields` e `resource_url` (só as que faltam) e lista as da propriedade; `--listar` só lê. Pede o token próprio (escopo `analytics.edit`) |
+| `node dados/autorizar.mjs` | Token OAuth próprio deste projeto (GA4 leitura e cadastro de dimensões; Search Console leitura e reenvio de sitemap). Necessário para o `sitemap-gsc.mjs` e o `ga4-dimensoes.mjs`; o do Recibo Fácil é só leitura |
 
 Arquivos que o Raio-X lê em `dados/leituras/` (versionados, editados à mão): `videos.json` (vídeos do canal e campanha),
 `acompanhamento.json` (entrega, métrica, linha de base, data de leitura, status) e `calendario.json` (datas que mexem no
@@ -86,8 +88,9 @@ Refeito pela API o que o Paulo exportou do console em 25/10/2026 (`gsc/`):
   `palavras-chave.mjs` tira as consultas de data exata e trabalha com corte baixo (10 impressões em 90 dias).
 - **O tráfego vem do Bing**, não do Google: nos 28 dias até 16/11, `bing` + `br.search.yahoo.com` (que usa o índice do
   Bing) são ~60% das sessões. O GSC só mede o Google. O Bing Webmaster Tools continua manual (export do Paulo).
-- **`calculator_slug` não é dimensão no GA4** (não foi cadastrada como personalizada). Cada calculadora tem URL própria, então
-  `pagePath` resolve; cadastrar a dimensão só valeria para o hub, que calcula quatro coisas na mesma URL.
+- **`calculator_slug`, `error_fields` e `resource_url` viram dimensão no GA4 com o `ga4-dimensoes.mjs`** (17/12/2026; até
+  então nenhuma dimensão personalizada estava cadastrada). Na API, `customEvent:<parâmetro>`. O GA4 só conta **a partir do
+  cadastro**: leitura antes dessa data continua só por `pagePath`.
 - **Posição no Serper × GSC:** o Serper é busca de computador; o GSC mistura aparelhos. O Serper diz **quem** aparece; a
   posição do site que vale é a do GSC.
 

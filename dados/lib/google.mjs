@@ -1,5 +1,6 @@
 // F89 — acesso às APIs do Google com a conta do Paulo (OAuth), porte do F284 do Recibo Fácil. Leitura do GA4 e do GSC;
-// desde 17/12/2026, escrita no GSC só para reenviar o sitemap (dados/sitemap-gsc.mjs).
+// desde 17/12/2026, escrita no GSC só para reenviar o sitemap (dados/sitemap-gsc.mjs) e no GA4 só para cadastrar as
+// dimensões personalizadas (dados/ga4-dimensoes.mjs).
 // O token de atualização fica em ~/.config/calculosonline/google-oauth-token.json (ou, se não houver, no do Recibo Fácil:
 // é a mesma conta, ver lib/config.mjs); cada execução troca por um token de acesso de 1 hora.
 import { ARQ_CLIENTE, ARQ_TOKEN, falhar, lerJson } from './config.mjs'
@@ -7,8 +8,11 @@ import { ARQ_CLIENTE, ARQ_TOKEN, falhar, lerJson } from './config.mjs'
 // `webmasters` (e não `webmasters.readonly`) desde 17/12/2026, para o reenvio do sitemap depois do deploy (Paulo: "inclua o
 // escopo webmasters no autorizar.mjs"). Inclui a leitura, então o Raio-X e o gsc.mjs seguem iguais. Só vale para o token
 // gravado pelo dados/autorizar.mjs; o do Recibo Fácil (reserva, ver lib/config.mjs) continua só leitura.
+// `analytics.edit` desde 17/12/2026, para cadastrar as dimensões personalizadas do GA4 pela Admin API (Raio-X de 17/12,
+// manutenção; Paulo: "sim, faça o escopo do GA4"). Não lê relatório: o `analytics.readonly` fica para a Data API.
 export const ESCOPOS = [
   'https://www.googleapis.com/auth/analytics.readonly',
+  'https://www.googleapis.com/auth/analytics.edit',
   'https://www.googleapis.com/auth/webmasters',
 ]
 
