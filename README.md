@@ -98,8 +98,11 @@ O script lê o `sitemap.xml` de produção — não há lista de rotas duplicada
 não tem dependência nenhuma (usa só o `fetch` nativo do Node), por isso o
 workflow não precisa de `pnpm install` nem de build.
 
-**3. Google Search Console** — reenviar o sitemap basta. A Inspeção de URL só
-antecipa o recrawl em alguns dias e é opcional. O Google não usa IndexNow.
+**3. Google Search Console** — reenviar o sitemap basta:
+`node dados/sitemap-gsc.mjs` (desde 17/12/2026; pede uma vez `node dados/autorizar.mjs`,
+ver [`dados/README.md`](dados/README.md)) ou, no painel, **Sitemaps** → reenviar. A
+Inspeção de URL → Solicitar indexação só antecipa o recrawl em alguns dias, é
+opcional e só existe no painel. O Google não usa IndexNow.
 
 ### Publicar um post no blog
 

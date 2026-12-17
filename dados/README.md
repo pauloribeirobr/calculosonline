@@ -6,7 +6,8 @@ relatórios para melhorar o projeto."* Substitui o export manual da pasta `gsc/`
 mapa de calor do Clarity continuam manuais.
 
 - **Sem dependência:** Node 24 (tem `fetch`), nada de `pnpm install`. Fora do build do site.
-- **Chaves fora do repo**, em `~/.config/calculosonline/` (`chmod 600`), só leitura.
+- **Chaves fora do repo**, em `~/.config/calculosonline/` (`chmod 600`). Só leitura, com uma exceção: o reenvio do
+  sitemap ao Search Console (`sitemap-gsc.mjs`, desde 17/12/2026).
 - **Saídas** em `dados/saida/` (fora do git): CSV e JSON de cada consulta. O que precisa virar série fica versionado:
   `docs/semanas/<dia>.md` (boletim) e `docs/concorrentes/serp/<dia>.json` (rodada do Serper).
 
@@ -22,7 +23,8 @@ mapa de calor do Clarity continuam manuais.
 | `node dados/clarity-dias.mjs [--de …] [--ate …]` | Traz a coleta diária do servidor (rsync) e resume: dia a dia × GA4, aparelho, canal, atrito por página (não gasta chamada) |
 | `node dados/palavras-chave.mjs` | Lista de palavras-chave da concorrência (fixas + GSC de 90 dias) em `dados/leituras/palavras-chave.json` (uma vez por mês) |
 | `node dados/serp.mjs [--so "a,b"]` | Top 10 do Google Brasil de cada palavra, pelo Serper (1 crédito por palavra; uma rodada por dia) |
-| `node dados/autorizar.mjs` | Token OAuth próprio deste projeto (só se o do Recibo Fácil parar de valer) |
+| `node dados/sitemap-gsc.mjs [--listar]` | **Depois do deploy:** reenvia o `sitemap.xml` ao Search Console e mostra o estado (último envio, última leitura, URLs, erros); `--listar` só lê. Pede o token próprio (escopo `webmasters`) |
+| `node dados/autorizar.mjs` | Token OAuth próprio deste projeto (GA4 leitura; Search Console leitura e reenvio de sitemap). Necessário para o `sitemap-gsc.mjs`; o do Recibo Fácil é só leitura |
 
 Arquivos que o Raio-X lê em `dados/leituras/` (versionados, editados à mão): `videos.json` (vídeos do canal e campanha),
 `acompanhamento.json` (entrega, métrica, linha de base, data de leitura, status) e `calendario.json` (datas que mexem no
@@ -40,6 +42,12 @@ não tem os seus. As propriedades têm padrão no código: GA4 `537095884` ("cal
 `sc-domain:calculosonline.com.br`, conferidas pela API em 17/11/2026. Token vencido ou revogado: `node dados/autorizar.mjs`
 (grava em `~/.config/calculosonline/`).
 
+**Reenvio do sitemap (17/12/2026): uma autorização do Paulo.** O token do Recibo Fácil tem só `webmasters.readonly`, e o
+reenvio pede `webmasters`. `node dados/autorizar.mjs` (no terminal do Paulo, com navegador) pede `analytics.readonly` +
+`webmasters` e grava o token próprio em `~/.config/calculosonline/`, que passa a valer para todas as consultas (o do
+Recibo Fácil fica como está). Enquanto ele não existir, `sitemap-gsc.mjs` volta 403 com essa instrução e o `--listar`
+funciona. O único uso de escrita é o reenvio do sitemap: nada aqui apaga sitemap nem mexe em propriedade.
+
 **Serper: nada a fazer.** `SERPER_CHAVE` é da conta e vem do `~/.config/recibofacil/dados.env`. O saldo é **dividido com o
 Recibo Fácil** (2.418 créditos em 17/11/2026, e o boletim de lá gasta ~81 por semana): a rodada daqui fica fora do boletim
 por padrão (`--serp` liga) e tem teto de 120 por rodada.
@@ -51,7 +59,8 @@ no `~/.config/recibofacil/dados.env` desde 27/11/2026; são da conta e servem a 
 e consultas por semana (`GetPageStats`, `GetQueryStats`; o balde fecha na sexta) e rastreio por dia (`GetCrawlStats`).
 `GetCrawlIssues` volta vazio e o Desempenho de IA não está na API.
 
-**Inspeção de URL (indexação, Raio-X): nada a fazer.** Usa o mesmo escopo `webmasters.readonly`; cota de 2.000 por dia.
+**Inspeção de URL (indexação, Raio-X): nada a fazer.** Funciona com `webmasters.readonly` ou `webmasters`; cota de 2.000 por
+dia. É só leitura: a "Solicitar indexação" não existe na API para páginas comuns e segue manual no painel.
 
 **Clarity: um token por projeto** (o do Recibo Fácil não serve). Clarity → projeto "Calculos Online" → Configurações →
 Data Export → Gerar novo token de API → `CLARITY_TOKEN=` em `~/.config/calculosonline/dados.env` (`chmod 600`). Gravado

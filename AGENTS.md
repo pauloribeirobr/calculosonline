@@ -185,6 +185,20 @@ o Bing relê o conteúdo antigo. Atende Bing/Yandex, **não o Google**. A chave 
 constante em `route.ts` de propósito (é pública por protocolo); o segredo é
 `INTERNAL_API_KEY` na Vercel.
 
+**Depois de todo deploy, avisar também o Google Search Console** (Paulo,
+17/12/2026: *"Avise tbm o Google Search Console"*, *"Deixe registrado"*). O
+IndexNow não chega ao Google. No GSC: **Sitemaps** → reenviar
+`https://calculosonline.com.br/sitemap.xml`; para página nova ou muito mudada,
+também **Inspeção de URL** → **Solicitar indexação** (antecipa o recrawl em
+alguns dias). **O reenvio do sitemap é do assistente:** `node dados/sitemap-gsc.mjs`
+logo depois do IndexNow (escopo `webmasters` desde 17/12/2026; precisa do token
+próprio do projeto, gravado uma vez pelo Paulo com `node dados/autorizar.mjs`;
+sem ele, o script volta 403 e o reenvio fica com o Paulo no painel). **A
+Solicitar indexação é do Paulo, no painel:** não existe na API para páginas
+comuns (a Indexing API é só para vagas e transmissões ao vivo). Ao fechar a
+validação do deploy, o assistente entrega o resultado do IndexNow e do
+sitemap, e a lista de URLs para inspecionar.
+
 **GSC, GA4 e Clarity: a leitura sai da API** (F89, 17/11/2026, porte do F284
 do Recibo Fácil; comandos em [`dados/README.md`](dados/README.md)). Eu mesmo rodo
 `node dados/semana.mjs` (boletim em `docs/semanas/<dia>.md`), `dados/gsc.mjs`,

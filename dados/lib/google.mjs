@@ -1,11 +1,15 @@
-// F89 — acesso às APIs do Google com a conta do Paulo (OAuth, só leitura), porte do F284 do Recibo Fácil.
+// F89 — acesso às APIs do Google com a conta do Paulo (OAuth), porte do F284 do Recibo Fácil. Leitura do GA4 e do GSC;
+// desde 17/12/2026, escrita no GSC só para reenviar o sitemap (dados/sitemap-gsc.mjs).
 // O token de atualização fica em ~/.config/calculosonline/google-oauth-token.json (ou, se não houver, no do Recibo Fácil:
 // é a mesma conta, ver lib/config.mjs); cada execução troca por um token de acesso de 1 hora.
 import { ARQ_CLIENTE, ARQ_TOKEN, falhar, lerJson } from './config.mjs'
 
+// `webmasters` (e não `webmasters.readonly`) desde 17/12/2026, para o reenvio do sitemap depois do deploy (Paulo: "inclua o
+// escopo webmasters no autorizar.mjs"). Inclui a leitura, então o Raio-X e o gsc.mjs seguem iguais. Só vale para o token
+// gravado pelo dados/autorizar.mjs; o do Recibo Fácil (reserva, ver lib/config.mjs) continua só leitura.
 export const ESCOPOS = [
   'https://www.googleapis.com/auth/analytics.readonly',
-  'https://www.googleapis.com/auth/webmasters.readonly',
+  'https://www.googleapis.com/auth/webmasters',
 ]
 
 /** O cliente OAuth baixado do Google Cloud ({"installed": {client_id, client_secret, …}}). */

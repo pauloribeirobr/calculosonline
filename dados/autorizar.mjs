@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-// F89 — autoriza a conta do Paulo a ler o GA4 e o Search Console (porte do F284 do Recibo Fácil).
+// F89 — autoriza a conta do Paulo a ler o GA4 e o Search Console (porte do F284 do Recibo Fácil) e, desde 17/12/2026, a
+// reenviar o sitemap no Search Console (dados/sitemap-gsc.mjs).
 //
-// Só é preciso se o token do Recibo Fácil (~/.config/recibofacil/google-oauth-token.json, a mesma conta) parar de valer,
-// ou para ter um token próprio deste projeto. Uso:  node dados/autorizar.mjs
+// O token do Recibo Fácil (~/.config/recibofacil/google-oauth-token.json, a mesma conta) serve para a leitura, mas é só
+// leitura: o reenvio do sitemap pede o token próprio deste projeto, gravado por este script. Uso:  node dados/autorizar.mjs
 // Abre (ou mostra) o endereço de login do Google; depois de entrar e aceitar, o Google volta para um endereço local
 // (http://127.0.0.1:<porta>) que este script escuta. O token vai para ~/.config/calculosonline/google-oauth-token.json
-// (chmod 600). Escopos só de leitura: analytics.readonly e webmasters.readonly. Para revogar:
+// (chmod 600) e passa a valer para todas as consultas. Escopos: analytics.readonly e webmasters (leitura e escrita no
+// Search Console; o único uso de escrita é o reenvio do sitemap). Para revogar:
 // https://myaccount.google.com/permissions (ou apague o arquivo).
 import { createHash, randomBytes } from 'node:crypto'
 import { spawn } from 'node:child_process'
@@ -35,7 +37,9 @@ servidor.listen(0, '127.0.0.1', () => {
       code_challenge_method: 'S256',
       state: estado,
     })
-  console.log('\nAbra este endereço no navegador, entre com a sua conta do Google e aceite (só leitura):\n')
+  console.log(
+    '\nAbra este endereço no navegador, entre com a sua conta do Google e aceite (leitura do GA4; leitura e reenvio de sitemap no Search Console):\n',
+  )
   console.log(url + '\n')
   console.log('Se o Google avisar que o app não foi verificado: "Avançado" → "Acessar … (não seguro)". O app é seu.\n')
   spawn('xdg-open', [url], { stdio: 'ignore', detached: true }).on('error', () => {}).unref()
