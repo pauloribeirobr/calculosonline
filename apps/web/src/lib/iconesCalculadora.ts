@@ -32,6 +32,7 @@ import {
   ShieldCheckIcon,
   SunIcon,
   TagIcon,
+  UserMinusIcon,
   WalletIcon,
 } from '@heroicons/react/24/outline'
 import type { CategoriaCalc, IconeCalculadora } from '@/lib/identidadeVisual'
@@ -44,6 +45,8 @@ export const calculatorIcons: Record<IconeCalculadora, HeroIcon> = {
   decimoTerceiro: GiftIcon,
   horaExtra: ClockIcon,
   fgts: BanknotesIcon,
+  // F99: pessoa saindo, porque o benefício é de quem foi demitido.
+  seguroDesemprego: UserMinusIcon,
   salarioLiquido: BriefcaseIcon,
   inss: ShieldCheckIcon,
   irrf: ReceiptPercentIcon,

@@ -17,7 +17,7 @@ const CALCULADORAS = [
   'rescisao-trabalhista', 'ferias', 'decimo-terceiro', 'hora-extra', 'fgts',
   'salario-liquido', 'inss', 'irrf', 'irpf', 'das-mei', 'juros-compostos',
   'porcentagem', 'emprestimo', 'financiamento', 'cdb', 'poupanca',
-  'tesouro-direto', 'imc', 'calorias', 'margem-lucro',
+  'tesouro-direto', 'imc', 'calorias', 'margem-lucro', 'seguro-desemprego',
 ]
 
 test.describe('render no celular — sem rolagem horizontal', () => {

@@ -110,7 +110,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'Sair por acordo rende mais que pedir demissão e bem menos que ser mandado embora. Veja a comparação lado a lado, quanto some do FGTS e a divergência do aviso prévio que pode valer R$ 1.500.',
     dataPublicacao: '2026-09-08',
-    dataAtualizacao: '2026-12-01',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: [
       'rescisão por acordo mútuo',
       'cálculo rescisão comum acordo',
@@ -122,7 +122,7 @@ export const blogRegistry: PostBlog[] = [
       'saque de 80% do FGTS',
     ],
     calculadoraPrincipal: 'rescisao-trabalhista',
-    calculadorasRelacionadas: ['fgts', 'decimo-terceiro', 'ferias', 'salario-liquido'],
+    calculadorasRelacionadas: ['fgts', 'seguro-desemprego', 'decimo-terceiro', 'ferias', 'salario-liquido'],
     tempoLeituraMin: 8,
   },
   {
@@ -191,7 +191,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'Rescisão, 13º, férias e FGTS não são quatro contas independentes — a rescisão já embute três delas. Somar os quatro dá R$ 41.129 onde a pessoa recebe R$ 19.977. Veja o que realmente entra e o que é dupla contagem.',
     dataPublicacao: '2026-09-08',
-    dataAtualizacao: '2026-12-01',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: [
       'direitos trabalhistas na demissão',
       'calculadora trabalhista',
@@ -202,7 +202,7 @@ export const blogRegistry: PostBlog[] = [
       'verbas trabalhistas',
     ],
     calculadoraPrincipal: 'rescisao-trabalhista',
-    calculadorasRelacionadas: ['decimo-terceiro', 'ferias', 'fgts', 'salario-liquido'],
+    calculadorasRelacionadas: ['decimo-terceiro', 'ferias', 'fgts', 'seguro-desemprego', 'salario-liquido'],
     // Intenção agregada: o CTA vai para o hub do F58, não para uma calculadora.
     ctaHub: true,
     tempoLeituraMin: 10,

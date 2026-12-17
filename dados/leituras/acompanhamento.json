@@ -112,6 +112,13 @@
       "base": "post novo: zero. Serper 16/12 (computador): 'cdb ou tesouro selic' com o site fora do top 10 (1º Santander, 2º C6, 3º YouTube)",
       "leitura": "2027-01-20",
       "status": "no ar em 17/12 (post 200 com vídeo, links e frase nova nas duas calculadoras conferidos em produção); IndexNow e sitemap no Search Console em 17/12; 17/12: inspeção \"Detectada, mas não indexada no momento\" (1º dia)"
+    },
+    {
+      "entrega": "F99 — calculadora de seguro-desemprego (v0.53.0; Raio-X de 17/12, proposta 1)",
+      "medir": "Impressões e cliques no BWT e no GSC de /calculadora/seguro-desemprego e das consultas \"calculadora seguro desemprego\", \"seguro desemprego valor\", \"quantas parcelas seguro desemprego\"; sessões e sessões com cálculo no GA4; cliques da rescisão para a página nova",
+      "base": "página nova: zero. Serper 17/12 (computador): \"calculadora seguro desemprego\" com o site fora (só 7 resultados; 1º sijur, 2º calculoexato, 3º ceocont)",
+      "leitura": "2027-02-10",
+      "status": "pronta no working tree em 17/12 (typecheck e lint ok; testes com o Paulo)"
     }
   ]
 }

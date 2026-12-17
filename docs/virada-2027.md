@@ -41,6 +41,19 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
 2. Teste em `tabelas.test.ts`: salário mínimo de 2027 = valor do decreto; `getTabelasVigentes` em 31/12 e 01/01.
 3. **DAS MEI** (5% do mínimo + ICMS/ISS): `das-mei.mdx` (4 linhas com 2026, 2 valores de tabela), título e FAQ.
 4. Post "salário mínimo 2027" (possibilidade 2 do Raio-X de 13/12), se aprovado.
+5. **Seguro-desemprego (F99):** o piso da parcela é o mínimo em vigor no pagamento e sai de `getTabelasDoDia`, então muda
+   sozinho com `TABELAS_2027`. Os textos não: em `seguro-desemprego.mdx`, R$ 1.621, o limite do piso (R$ 2.026,24 =
+   mínimo ÷ 0,8 − 1 centavo), as linhas de R$ 1.621 e R$ 2.000 da tabela de referência e o exemplo da Ana; no
+   `seguro-desemprego.spec.ts` e no `llms.txt`, os mesmos. Regerar pelo motor.
+
+## Dia da tabela do seguro-desemprego (MTE, perto de 11/01)
+
+1. Nova entrada em `TABELAS_SEGURO_DESEMPREGO` (`packages/core/src/trabalhista/seguro-desemprego.ts`) com a vigência, as
+   duas faixas, a parcela no limite da faixa 1 e o teto publicados, e o link da notícia do MTE. Até ela entrar, o motor
+   segue com as faixas de 2026 (que valem até a vigência da nova), com o piso do mínimo de 2027.
+2. Testes do core (`seguro-desemprego.test.ts`): a tabela de 2027 como a publicada; as faixas fecham.
+3. Regerar pelo motor o `seguro-desemprego.mdx` (tabela, tabela de referência, exemplos, FAQ), o `llms.txt` e o
+   `seguro-desemprego.spec.ts`; "2026" → "2027" no título e nos textos; `dataAtualizacao`.
 
 ## Dia da portaria do INSS
 

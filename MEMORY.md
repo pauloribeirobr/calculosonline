@@ -16,6 +16,10 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — F99: calculadora de seguro-desemprego (v0.53.0, working tree).** Proposta 1 do Raio-X de 17/12, aprovada
+  no mesmo dia. Tabela de 2026 do MTE (vigência 11/01/2026) em `TABELAS_SEGURO_DESEMPREGO`; **a de 2027 sai perto de
+  11/01/2027** e o piso muda no dia do mínimo novo (passos em `docs/virada-2027.md`). Leitura em 10/02/2027. Junto: rodapé
+  da seção 4 do `semana.mjs` sem o "pedir indexação no GSC".
 - **17/12/2026 — Raio-X de 10–16/12 (`docs/semanas/2026-12-17.md`): 204 sessões de gente (160), 160 delas pelo Bing/Yahoo.**
   O Tesouro Direto caiu no Google (de ~200 impressões/dia @ ~9 para ~30 @ 15–29, a partir de 09/12, sem mudança na página).
   Propostas aguardando o Paulo: calculadoras de seguro-desemprego e de abono salarial 2027; nada no Tesouro Direto nem no
@@ -1459,6 +1463,19 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-17 — F99: seguro-desemprego, e a parcela em centavos
+
+Paulo: *"sim, faça a calculadora de seguro-desemprego e corrija o rodapé"*. Fontes lidas em 17/12: Lei 7.998/1990 no
+Planalto (`curl --http1.1`), Resolução CODEFAT 957/2022 (PDF revisado do portal do FAT, `portalfat.mte.gov.br`) e a
+notícia do MTE de 12/01/2026 com a tabela de 2026 (gov.br respondeu ao `curl` com UA de navegador). Duas decisões de
+leitura: (1) **centavos, sem arredondar para o real**: o art. 4º §4º da lei manda arredondar "para a unidade inteira
+imediatamente superior", mas o MTE publica a tabela com centavos (R$ 1.777,74; teto R$ 2.518,65) e a Resolução 957 não
+arredonda; se aparecer extrato oficial com parcela inteira, rever. (2) **Piso pelo mínimo do dia**, de `getTabelasDoDia`:
+entre 01/01 e a tabela nova do MTE (~11/01), vale a faixa de 2026 com o mínimo de 2027, que é o que a lei manda (o mínimo
+em vigor no pagamento, Resolução 957 art. 18). A rescisão indireta dá direito (Resolução 957 arts. 2º e 35). Exemplos do
+MDX rodados no motor: R$ 3.000 / 24 meses / 1º pedido = 5 × R$ 2.166,66 = R$ 10.833,30; R$ 2.000 = piso R$ 1.621 (média
+até R$ 2.026,24 cai no piso); teto a partir de R$ 3.703,99. Serper: 2 créditos (seguro-desemprego e abono).
 
 ### 2026-12-17 — Raio-X de 10 a 16/12: melhor semana de gente, e o Tesouro Direto caiu no Google sem mudar nada
 

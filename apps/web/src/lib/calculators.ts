@@ -110,7 +110,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     icone: 'rescisao',
     fonteJuridica:
       'CLT arts. 146 e 477–487 | Lei 4.090/1962 | Lei 12.506/2011 | Lei 8.036/1990 | Decreto 3.048/1999 | Lei 8.134/1990',
-    dataAtualizacao: '2026-12-01',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: [
       'rescisão trabalhista',
       'calcular rescisão',
@@ -129,10 +129,13 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     // do aviso prévio — e porque a página nova do F68 nasce sem link nenhum,
     // que num site de AS 2 é o mesmo que nascer invisível (escultura de link
     // interno do F43).
+    // `seguro-desemprego` (F99): é a pergunta seguinte de quem acabou de ser
+    // demitido.
     relacionadas: [
       'ferias',
       'ferias-e-decimo-terceiro',
       'fgts',
+      'seguro-desemprego',
       'decimo-terceiro',
       'hora-extra',
       'datas',
@@ -317,9 +320,43 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'fgts',
     fonteJuridica: 'Lei 8.036/1990 | Lei 13.932/2019',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: ['FGTS', 'multa FGTS', 'saque aniversário FGTS', 'calcular FGTS'],
-    relacionadas: ['rescisao-trabalhista', 'hora-extra', 'ferias', 'decimo-terceiro'],
+    relacionadas: [
+      'rescisao-trabalhista',
+      'seguro-desemprego',
+      'hora-extra',
+      'ferias',
+      'decimo-terceiro',
+    ],
+  },
+  {
+    // F99 (Raio-X de 17/12/2026, proposta 1): a pergunta seguinte à rescisão.
+    // Tabela de 2026 do MTE (vigência a partir de 11/01/2026); a de 2027 sai
+    // em janeiro, pelo INPC, e entra em `TABELAS_SEGURO_DESEMPREGO` (core).
+    slug: 'seguro-desemprego',
+    titulo: 'Seguro-Desemprego',
+    tituloLongo: 'Calculadora de Seguro-Desemprego',
+    descricaoCurta: 'Quantas parcelas e quanto vale cada uma.',
+    descricao:
+      'Calculadora de seguro-desemprego 2026: veja quantas parcelas você recebe (3, 4 ou 5) e o valor de cada uma pela média dos últimos salários, com a tabela oficial do MTE.',
+    categoria: 'trabalhista',
+    icone: 'seguroDesemprego',
+    fonteJuridica: 'Lei 7.998/1990, arts. 3º a 5º | Resolução CODEFAT 957/2022',
+    dataAtualizacao: '2026-12-17',
+    palavrasChave: [
+      'seguro-desemprego',
+      'calcular seguro-desemprego',
+      'valor do seguro-desemprego',
+      'parcelas do seguro-desemprego',
+    ],
+    sinonimos: [
+      'calculadora seguro desemprego',
+      'simulador de seguro-desemprego',
+      'quantas parcelas do seguro-desemprego',
+      'tabela do seguro-desemprego 2026',
+    ],
+    relacionadas: ['rescisao-trabalhista', 'fgts', 'ferias-e-decimo-terceiro', 'salario-liquido'],
   },
   {
     slug: 'salario-liquido',

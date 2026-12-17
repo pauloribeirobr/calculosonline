@@ -71,6 +71,13 @@ const ENTRADAS: Record<string, Record<string, unknown>> = {
     diasDescanso: 5,
   },
   fgts: { salarioBruto: 3000, mesesTrabalhados: 12, saldoAtual: 5000, modalidade: 'rescisao' },
+  'seguro-desemprego': {
+    salario1: 3000,
+    salario2: 0,
+    salario3: 0,
+    mesesTrabalhados: 24,
+    solicitacao: '1',
+  },
   'salario-liquido': {
     salarioBruto: 3000,
     numeroDependentesIRRF: 0,

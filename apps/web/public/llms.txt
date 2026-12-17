@@ -10,6 +10,7 @@
 - [Férias + 13º](https://calculosonline.com.br/calculadora/ferias-e-decimo-terceiro): as duas contas juntas — recibo de férias líquido, 1ª e 2ª parcelas do 13º e o total que entra. As duas são tributadas em separado, e o total não inclui o salário do mês. Exemplo: salário de R$ 3.000, ano inteiro, 30 dias de férias em dezembro — R$ 3.631,40 no recibo de férias, R$ 1.500,00 de 1ª parcela e R$ 1.251,40 de 2ª: **R$ 6.382,80**.
 - [Hora Extra](https://calculosonline.com.br/calculadora/hora-extra): Acréscimo de 50% (dias úteis) ou 100% (domingos/feriados) sobre o valor da hora normal.
 - [FGTS](https://calculosonline.com.br/calculadora/fgts): Depósito mensal (8%), saldo acumulado, multa rescisória e saque-aniversário.
+- [Seguro-Desemprego](https://calculosonline.com.br/calculadora/seguro-desemprego): quantas parcelas (3, 4 ou 5, pelos meses de carteira nos últimos 36 e pelo número do pedido) e o valor de cada uma pela média dos 3 últimos salários, com a tabela de 2026 do Ministério do Trabalho (até R$ 2.222,17: média × 0,8; até R$ 3.703,99: R$ 1.777,74 + metade do excedente; acima: teto de R$ 2.518,65; nunca abaixo do mínimo de R$ 1.621). Exemplo da página: salário de R$ 3.000, 24 meses de carteira, 1º pedido — **5 parcelas de R$ 2.166,66, total R$ 10.833,30**.
 - [Salário Líquido](https://calculosonline.com.br/calculadora/salario-liquido): Salário bruto menos INSS, IRRF e vale-transporte, com o redutor do IR de 2026 (Lei 15.270/2025: IRRF zero até R$ 5.000). Exemplo: R$ 5.000 brutos — INSS R$ 501,51, IRRF R$ 0,00, **líquido R$ 4.498,49**.
 - [Calculadora Trabalhista Completa](https://calculosonline.com.br/calculadora-trabalhista-completa): preenche os dados uma vez e mostra rescisão, 13º, férias e FGTS juntos, para os quatro tipos de saída.
 
@@ -66,7 +67,7 @@ _Exemplos de investimento com a Selic a 13,75% e o CDI a 13,65% ao ano (Banco Ce
 
 ## Modelo de negócio
 
-- **100% gratuito, sem cadastro:** todas as 23 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
+- **100% gratuito, sem cadastro:** todas as 24 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
 - **Sem anúncios intrusivos:** o site ainda não monetiza por anúncios (AdSense em avaliação).
 
 ## Diferenciais
