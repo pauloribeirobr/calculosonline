@@ -18,7 +18,8 @@ que não cabe em nenhum dos outros três.
 
 - **17/12/2026 — Dimensões personalizadas do GA4 cadastradas** (`calculator_slug`, `error_fields`, `resource_url`, escopo
   de evento; `dados/ga4-dimensoes.mjs`, token com `analytics.edit` desde 17:47). Contam **a partir de 17/12**: no Raio-X
-  de 24/12 já dá para ler o erro de formulário por campo (`customEvent:error_fields`) e o de recurso pela URL. Se o
+  de 24/12 já dá para ler o erro de formulário por campo (`customEvent:error_fields`) e o de recurso pela URL: o
+  `semana.mjs` (seção 7) já traz as três tabelas desde 17/12, só da semana (sem comparação). Se o
   `autorizar.mjs` "não gravar", rodar daqui em segundo plano com log: as duas primeiras tentativas do Paulo não chegaram
   ao "✓ Token gravado".
 - **17/12/2026 — Post do salário de 2027 pronto fora do site (`docs/rascunhos/salario-2027/`) e Dataset `Place` (v0.54.1).**

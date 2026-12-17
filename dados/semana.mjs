@@ -128,8 +128,9 @@ add(
   '',
 )
 
-// Por calculadora: cada uma tem URL própria, então pagePath faz o papel do calculator_slug (que não está cadastrado como
-// dimensão personalizada no GA4; conferido em 17/11/2026).
+// Por calculadora: cada uma tem URL própria, então pagePath faz o papel do calculator_slug. Ele virou dimensão em 17/12/2026,
+// mas só conta dali em diante; o pagePath segue aqui porque compara com semanas anteriores. O hub, que calcula quatro coisas
+// na mesma URL, é separado pelo calculator_slug na seção 7.
 const calc = porFaixa(
   await ga4(
     {
@@ -478,6 +479,77 @@ add(
       ['Formulário com erro de validação', s('calculator_validation_error', 's0', 1), s('calculator_validation_error', 's1', 1), +m4('calculator_validation_error', 1).toFixed(0)],
     ],
   ),
+  '',
+)
+
+// Detalhe pelas dimensões personalizadas (cadastradas em 17/12/2026 pelo dados/ga4-dimensoes.mjs; Paulo: "sim, ensine o
+// Raio-X a ler as dimensões novas"). O GA4 só as preenche a partir do cadastro: antes, o valor vem "(not set)". Por isso
+// só a semana do boletim, sem comparação: a anterior não tem o dado. Até 17/12, o Raio-X separava erro de validação só por
+// página, e no de 17/12 5 dos 8 eram uma sessão só, sem saber em que campo.
+const DIMS_DESDE = '2026-12-17'
+const SEM_VALOR = '(not set)'
+const doEvento = (nome, extra = []) => {
+  const exprs = [{ filter: { fieldName: 'eventName', stringFilter: { matchType: 'EXACT', value: nome } } }, ...extra]
+  return exprs.length === 1 ? exprs[0] : { andGroup: { expressions: exprs } }
+}
+const curto = (t, n = 70) => (t.length > n ? `${t.slice(0, n - 1)}…` : t)
+const so = (rows) => rows.filter((r) => r.dims.some((d) => d !== SEM_VALOR)).sort((a, b) => b.vals[0] - a.vals[0])
+// Eventos da semana sem nenhuma dimensão preenchida (anteriores ao cadastro, ou ainda não processados pelo GA4, que leva
+// até 48 h): contados à parte para o boletim não dizer "nenhum" quando houve evento sem o dado.
+const semDado = (rows) => rows.filter((r) => r.dims.every((d) => d === SEM_VALOR)).reduce((t, r) => t + r.vals[0], 0)
+const vazio = (rows, nada) => (semDado(rows) ? `_${semDado(rows)} evento(s) na semana sem o valor (antes do cadastro ou ainda não processados)._` : `_${nada}_`)
+const parcial = R0.startDate < DIMS_DESDE ? ` Semana com dias antes de 17/12/2026: o que veio antes do cadastro aparece como "${SEM_VALOR}" e fica de fora.` : ''
+
+const errosCampo = await ga4(
+  {
+    dimensions: [{ name: 'customEvent:calculator_slug' }, { name: 'customEvent:error_fields' }],
+    metrics: [{ name: 'eventCount' }, { name: 'sessions' }],
+    dimensionFilter: doEvento('calculator_validation_error'),
+  },
+  [R0],
+)
+const errosVistos = so(errosCampo)
+add(`**Formulário com erro, por calculadora e campo** (\`calculator_slug\` × \`error_fields\`, semana).${parcial}`, '')
+add(
+  errosVistos.length
+    ? markdown(['Calculadora', 'Campos com erro', 'Eventos', 'Sessões'], errosVistos.slice(0, 15).map((r) => [r.dims[0], curto(r.dims[1], 60), r.vals[0], r.vals[1]]))
+    : vazio(errosCampo, 'Nenhum erro de validação na semana.'),
+  '',
+)
+
+const recursos = await ga4(
+  { dimensions: [{ name: 'customEvent:resource_url' }], metrics: [{ name: 'eventCount' }, { name: 'sessions' }], dimensionFilter: doEvento('resource_error') },
+  [R0],
+)
+const recursosVistos = so(recursos)
+add(
+  '**Recurso que não carregou, por URL** (`resource_url`, semana; o GA4 guarda até 100 caracteres). Terceiros (Clarity, gtag) com',
+  'muitas sessões e nenhum padrão de página costumam ser bloqueador de anúncio; recurso do próprio site é defeito.',
+  '',
+)
+add(
+  recursosVistos.length
+    ? markdown(['URL', 'Eventos', 'Sessões'], recursosVistos.slice(0, 10).map((r) => [curto(r.dims[0]), r.vals[0], r.vals[1]]))
+    : vazio(recursos, 'Nenhum recurso que não carregou na semana.'),
+  '',
+)
+
+// O hub calcula quatro coisas na mesma URL: só o calculator_slug diz qual delas a pessoa usou.
+const hubLinhas = await ga4(
+  {
+    dimensions: [{ name: 'customEvent:calculator_slug' }],
+    metrics: [{ name: 'eventCount' }, { name: 'sessions' }],
+    dimensionFilter: doEvento('calculator_calculated', [
+      { filter: { fieldName: 'pagePath', stringFilter: { matchType: 'BEGINS_WITH', value: '/calculadora-trabalhista-completa' } } },
+    ]),
+  },
+  [R0],
+)
+const hub = so(hubLinhas)
+add(
+  '**Cálculos no hub trabalhista, por calculadora** (`calculator_slug`, semana):',
+  '',
+  hub.length ? markdown(['Calculadora', 'Cálculos', 'Sessões'], hub.map((r) => [r.dims[0], r.vals[0], r.vals[1]])) : vazio(hubLinhas, 'Nenhum cálculo no hub na semana.'),
   '',
 )
 

@@ -42,8 +42,9 @@ seções e o mesmo ritual do projeto Calculos Online. O modelo completo (código
       do Bingbot com 4xx/5xx (GetCrawlStats). O Desempenho de IA não está na API: o boletim avisa e dá o passo a passo do
       export manual.
    6. Concorrência e posição no Google (Serper, só com `--serp`; o crédito é dividido entre os projetos).
-   7. Saúde, comportamento e velocidade: erros do GA4, Clarity (clique morto, volta rápida, rolagem, por página) e
-      PageSpeed das 5 maiores páginas de entrada, uma vez por mês.
+   7. Saúde, comportamento e velocidade: erros do GA4 (desde 17/12/2026 com o detalhe das dimensões personalizadas:
+      erro de formulário por calculadora e campo, recurso que não carregou pela URL, cálculos do hub por calculadora),
+      Clarity (clique morto, volta rápida, rolagem, por página) e PageSpeed das 5 maiores páginas de entrada, uma vez por mês.
    8. Acompanhamento das entregas: `dados/leituras/acompanhamento.json` (entrega, o que medir, linha de base, data de
       leitura, status), marcando o que vence na semana e o que venceu.
    9. Calendário das próximas 6 semanas: `dados/leituras/calendario.json` (datas que mexem no tráfego deste negócio, com a
