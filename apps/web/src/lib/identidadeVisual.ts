@@ -35,6 +35,7 @@ export type IconeCalculadora =
   | 'horaExtra'
   | 'fgts'
   | 'seguroDesemprego'
+  | 'abonoSalarial'
   | 'salarioLiquido'
   | 'inss'
   | 'irrf'

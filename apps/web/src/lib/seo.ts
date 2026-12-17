@@ -154,7 +154,9 @@ const TITLE_TEMPLATE_LEN = ' | Calculos Online'.length
 
 export function buildCalculatorTitle(calc: CalculadoraRegistro): string {
   const base = calc.tituloLongo.replace(/\s*2026$/, '')
-  const nome = calc.atemporal ? base : `${base} 2026`
+  // `anoTitulo` (F100): a página cujo ano é o do pagamento, não o de hoje — o abono salarial pago
+  // em 2027 já é buscado como "abono 2027" em dezembro de 2026.
+  const nome = calc.atemporal ? base : `${base} ${calc.anoTitulo ?? 2026}`
 
   // "sem Cadastro" é o USP do produto (Plano de Negócios, 1.2) e fica sempre
   // que couber. Quando não cabe, sai — custa 14 caracteres e rendeu 4

@@ -16,6 +16,9 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — F100: calculadora do abono salarial 2027 (v0.54.0, working tree).** Publicada com o mínimo de 2026 e
+  aviso (decisão do Paulo): **no dia do decreto do mínimo de 2027**, o motor troca sozinho, mas o MDX, o `llms.txt` e o
+  `abono-salarial.spec.ts` precisam ser regerados (`docs/virada-2027.md`, passo 6). Calendário 2028 sai em dez/2027.
 - **17/12/2026 — F99: calculadora de seguro-desemprego (v0.53.0), no ar em 17/12 às 13:27; IndexNow 200 e sitemap reenviado ao Search Console.** Proposta 1 do Raio-X de 17/12, aprovada
   no mesmo dia. Tabela de 2026 do MTE (vigência 11/01/2026) em `TABELAS_SEGURO_DESEMPREGO`; **a de 2027 sai perto de
   11/01/2027** e o piso muda no dia do mínimo novo (passos em `docs/virada-2027.md`). Leitura em 10/02/2027. Junto: rodapé
@@ -1463,6 +1466,18 @@ reestruturação de 25/07, prioridade mais baixa que grupos 1-2):
   trabalho · simulador de aposentadoria simples
 
 ## Diário
+
+### 2026-12-17 — F100: abono salarial 2027, e a linha de 5 meses do MTE
+
+Paulo: *"faça a calculadora do abono salarial 2027"*. Resumo e pergunta antes (regra do AGENTS): publicar já com o mínimo
+de 2026 e aviso, ou esperar o decreto; Paulo: *"sim, publique agora com o mínimo de 2026 e aviso"*. O calendário de 2027
+já tinha saído (MTE, 09/12/2026): limite R$ 2.874,00 (= R$ 2.766 de 2026 × INPC de 2025, 3,90%), 1º pagamento 15/02/2027,
+consulta a partir de 05/02. **Diferença com o MTE:** a tabela oficial do abono de 2026 diz R$ 675 para 5 meses; o art. 9º,
+§4º da Lei 7.998/1990 manda arredondar para o real acima, e as outras 11 linhas da mesma tabela seguem isso (1 mês =
+R$ 136, de 135,08); 5 meses = 675,42 → R$ 676. Fiquei com a lei e expliquei na página; se o extrato real de 2027 vier
+com o arredondamento comum, rever. A notícia do MTE de 2026 também diz "1/12 do salário mínimo vigente no ano-base",
+mas a própria tabela usa o mínimo de 2026 (o do pagamento), como manda a lei. Serper: 0 crédito novo (a consulta do
+abono entrou na rodada de seguro-desemprego).
 
 ### 2026-12-17 — F99: seguro-desemprego, e a parcela em centavos
 

@@ -78,6 +78,12 @@ const ENTRADAS: Record<string, Record<string, unknown>> = {
     mesesTrabalhados: 24,
     solicitacao: '1',
   },
+  'abono-salarial': {
+    mesesTrabalhados: 12,
+    mediaMensal: 2000,
+    pisCincoAnos: 'sim',
+    mesNascimento: '1',
+  },
   'salario-liquido': {
     salarioBruto: 3000,
     numeroDependentesIRRF: 0,

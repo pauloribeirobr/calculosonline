@@ -21,6 +21,7 @@ import {
   DocumentTextIcon,
   FireIcon,
   GiftIcon,
+  GiftTopIcon,
   HeartIcon,
   HomeModernIcon,
   IdentificationIcon,
@@ -47,6 +48,8 @@ export const calculatorIcons: Record<IconeCalculadora, HeroIcon> = {
   fgts: BanknotesIcon,
   // F99: pessoa saindo, porque o benefício é de quem foi demitido.
   seguroDesemprego: UserMinusIcon,
+  // F100: o presente visto de cima, para não repetir o glifo do 13º (GiftIcon).
+  abonoSalarial: GiftTopIcon,
   salarioLiquido: BriefcaseIcon,
   inss: ShieldCheckIcon,
   irrf: ReceiptPercentIcon,

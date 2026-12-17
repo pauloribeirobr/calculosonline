@@ -5,6 +5,7 @@
  *  - F58: panorama trabalhista (encadeia os quatro a partir de um input só)
  *  - F69: férias + 13º na mesma conta (intenção combinada)
  *  - F99: seguro-desemprego (parcelas e valor)
+ *  - F100: abono salarial (PIS/Pasep)
  */
 export * from './salario-liquido'
 export * from './hora-extra'
@@ -15,3 +16,4 @@ export * from './rescisao'
 export * from './fgts'
 export * from './panorama'
 export * from './seguro-desemprego'
+export * from './abono-salarial'

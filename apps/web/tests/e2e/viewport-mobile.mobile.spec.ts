@@ -18,6 +18,7 @@ const CALCULADORAS = [
   'salario-liquido', 'inss', 'irrf', 'irpf', 'das-mei', 'juros-compostos',
   'porcentagem', 'emprestimo', 'financiamento', 'cdb', 'poupanca',
   'tesouro-direto', 'imc', 'calorias', 'margem-lucro', 'seguro-desemprego',
+  'abono-salarial',
 ]
 
 test.describe('render no celular — sem rolagem horizontal', () => {

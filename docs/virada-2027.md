@@ -45,6 +45,10 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    sozinho com `TABELAS_2027`. Os textos não: em `seguro-desemprego.mdx`, R$ 1.621, o limite do piso (R$ 2.026,24 =
    mínimo ÷ 0,8 − 1 centavo), as linhas de R$ 1.621 e R$ 2.000 da tabela de referência e o exemplo da Ana; no
    `seguro-desemprego.spec.ts` e no `llms.txt`, os mesmos. Regerar pelo motor.
+6. **Abono salarial 2027 (F100):** o motor usa o mínimo do dia do pagamento e tira o aviso de "mínimo provisório"
+   sozinho quando `TABELAS_2027` entrar. Os textos não: em `abono-salarial.mdx`, o parágrafo do aviso, a tabela de 1 a
+   12 meses (mínimo × meses ÷ 12, arredondado para o real acima), os exemplos e o FAQ; no `abono-salarial.spec.ts` e no
+   `llms.txt`, os mesmos. Regerar pelo motor.
 
 ## Dia da tabela do seguro-desemprego (MTE, perto de 11/01)
 

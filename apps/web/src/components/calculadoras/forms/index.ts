@@ -7,6 +7,7 @@ import { FeriasDecimoTerceiroForm } from './FeriasDecimoTerceiroForm'
 import { HoraExtraForm } from './HoraExtraForm'
 import { FGTSForm } from './FGTSForm'
 import { SeguroDesempregoForm } from './SeguroDesempregoForm'
+import { AbonoSalarialForm } from './AbonoSalarialForm'
 import { SalarioLiquidoForm } from './SalarioLiquidoForm'
 import { INSSForm } from './INSSForm'
 import { IRRFForm } from './IRRFForm'
@@ -32,6 +33,7 @@ const FORMS: Record<string, ComponentType<FormProps>> = {
   'hora-extra': HoraExtraForm,
   fgts: FGTSForm,
   'seguro-desemprego': SeguroDesempregoForm,
+  'abono-salarial': AbonoSalarialForm,
   'salario-liquido': SalarioLiquidoForm,
   inss: INSSForm,
   irrf: IRRFForm,

@@ -119,6 +119,13 @@
       "base": "página nova: zero. Serper 17/12 (computador): \"calculadora seguro desemprego\" com o site fora (só 7 resultados; 1º sijur, 2º calculoexato, 3º ceocont)",
       "leitura": "2027-02-10",
       "status": "no ar em 17/12 (13:27; página, links da rescisão, do FGTS e dos 2 posts, sitemap com 51 URLs, llms.txt e imagem social conferidos em produção); IndexNow 200 (6 URLs) e sitemap reenviado ao Search Console às 13:27; inspeção: página nova \"Detectada, mas não indexada\""
+    },
+    {
+      "entrega": "F100 — calculadora do abono salarial PIS/Pasep 2027 (v0.54.0; Raio-X de 17/12, proposta 2), no ar com o mínimo de 2026 e aviso",
+      "medir": "Impressões e cliques no BWT e no GSC de /calculadora/abono-salarial e das consultas \"abono salarial 2027\", \"calendário pis 2027\", \"calcular abono salarial\", \"quem tem direito ao abono salarial\"; sessões e sessões com cálculo no GA4, sobretudo de 05/02 (consulta oficial) a 15/02/2027 (1º pagamento)",
+      "base": "página nova: zero. Serper 17/12 (computador): \"calcular abono salarial\" com o site fora (genyo, carmelitas, caixa.gov.br, calculadorabrasil, gov.br)",
+      "leitura": "2027-02-28",
+      "status": "pronta no working tree em 17/12 (typecheck e lint ok; testes com o Paulo). No dia do decreto do mínimo de 2027: regerar valores do MDX, llms.txt e abono-salarial.spec.ts"
     }
   ]
 }

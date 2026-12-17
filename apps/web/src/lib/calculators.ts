@@ -68,6 +68,12 @@ export interface CalculadoraRegistro {
    * Ver diário 2026-08-09 no `MEMORY.md`.
    */
   atemporal?: boolean
+  /**
+   * Ano do título quando não é o corrente (F100): o abono salarial pago em 2027 é buscado como
+   * "abono 2027" desde a divulgação do calendário, em dezembro de 2026. Sem o campo, o título
+   * leva o ano das tabelas vigentes (`buildCalculatorTitle`).
+   */
+  anoTitulo?: number
   /** Formato do valor principal exibido no resultado */
   formatoResultado?: ResultadoFormato
   /** Slot AdSense específico — fallback para variáveis de ambiente */
@@ -356,7 +362,42 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'quantas parcelas do seguro-desemprego',
       'tabela do seguro-desemprego 2026',
     ],
-    relacionadas: ['rescisao-trabalhista', 'fgts', 'ferias-e-decimo-terceiro', 'salario-liquido'],
+    relacionadas: [
+      'rescisao-trabalhista',
+      'fgts',
+      'abono-salarial',
+      'ferias-e-decimo-terceiro',
+      'salario-liquido',
+    ],
+  },
+  {
+    // F100 (Raio-X de 17/12/2026, proposta 2): abono pago em 2027, ano-base 2025. Publicado antes
+    // do decreto do mínimo de 2027, com o de 2026 e aviso (decisão do Paulo, 17/12/2026); o motor
+    // troca sozinho quando `TABELAS_2027` entrar.
+    slug: 'abono-salarial',
+    titulo: 'Abono Salarial',
+    tituloLongo: 'Calculadora do Abono Salarial PIS/Pasep',
+    anoTitulo: 2027,
+    descricaoCurta: 'Quem tem direito, quanto e quando recebe.',
+    descricao:
+      'Calculadora do abono salarial PIS/Pasep 2027: veja se você tem direito, quanto recebe pelos meses trabalhados em 2025 e a data do pagamento pelo mês de nascimento.',
+    categoria: 'trabalhista',
+    icone: 'abonoSalarial',
+    fonteJuridica: 'Constituição, art. 239, §3º (EC 135/2024) | Lei 7.998/1990, art. 9º',
+    dataAtualizacao: '2026-12-17',
+    palavrasChave: [
+      'abono salarial 2027',
+      'PIS 2027',
+      'calcular abono salarial',
+      'calendário do abono salarial',
+    ],
+    sinonimos: [
+      'calculadora PIS',
+      'quanto vou receber de PIS',
+      'abono PIS/Pasep',
+      'quem tem direito ao abono salarial',
+    ],
+    relacionadas: ['salario-liquido', 'seguro-desemprego', 'rescisao-trabalhista', 'fgts'],
   },
   {
     slug: 'salario-liquido',
@@ -372,7 +413,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'salarioLiquido',
     fonteJuridica: 'Decreto 11.936/2024 (INSS) | RIR/2018 (IRRF)',
-    dataAtualizacao: '2026-11-27',
+    dataAtualizacao: '2026-12-17',
     palavrasChave: [
       'salário líquido',
       'calcular salário líquido',
@@ -399,6 +440,8 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'hora-extra',
       'fgts',
       'rescisao-trabalhista',
+      // F100: quem ganha até ~1,8 mínimo, o público do salário líquido, é quem tem abono.
+      'abono-salarial',
     ],
     featured: true,
   },
