@@ -16,6 +16,10 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — F101: calculadora de aposentadoria por idade do INSS (v0.55.0, working tree).** Pedida pelo Paulo depois
+  da leitura dos dados (Bing: "calcular benefícios inss" em 4,3 sem página própria). Regra por idade (EC 103, arts. 18/19)
+  e valor (art. 26); transição fora do resultado, com aviso, que dá mês e valor quando pontos ou idade progressiva vencem
+  antes. Piso e teto do texto mudam na virada (`docs/virada-2027.md`, passo 7). Leitura em 17/02/2027.
 - **17/12/2026 — Dimensões personalizadas do GA4 cadastradas** (`calculator_slug`, `error_fields`, `resource_url`, escopo
   de evento; `dados/ga4-dimensoes.mjs`, token com `analytics.edit` desde 17:47). Contam **a partir de 17/12**: no Raio-X
   de 24/12 já dá para ler o erro de formulário por campo (`customEvent:error_fields`) e o de recurso pela URL: o

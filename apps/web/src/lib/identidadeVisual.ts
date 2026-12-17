@@ -36,6 +36,7 @@ export type IconeCalculadora =
   | 'fgts'
   | 'seguroDesemprego'
   | 'abonoSalarial'
+  | 'aposentadoria'
   | 'salarioLiquido'
   | 'inss'
   | 'irrf'

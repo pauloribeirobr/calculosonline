@@ -12,6 +12,7 @@ import {
   BriefcaseIcon,
   BuildingLibraryIcon,
   BuildingStorefrontIcon,
+  CakeIcon,
   CalendarDaysIcon,
   ChartBarIcon,
   CircleStackIcon,
@@ -50,6 +51,8 @@ export const calculatorIcons: Record<IconeCalculadora, HeroIcon> = {
   seguroDesemprego: UserMinusIcon,
   // F100: o presente visto de cima, para não repetir o glifo do 13º (GiftIcon).
   abonoSalarial: GiftTopIcon,
+  // F101: o bolo de aniversário, porque a regra é a da idade.
+  aposentadoria: CakeIcon,
   salarioLiquido: BriefcaseIcon,
   inss: ShieldCheckIcon,
   irrf: ReceiptPercentIcon,

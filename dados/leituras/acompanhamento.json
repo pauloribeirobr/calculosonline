@@ -126,6 +126,13 @@
       "base": "página nova: zero. Serper 17/12 (computador): \"calcular abono salarial\" com o site fora (genyo, carmelitas, caixa.gov.br, calculadorabrasil, gov.br)",
       "leitura": "2027-02-28",
       "status": "no ar em 17/12 (16:49; título com 2027, aviso do mínimo, limite, calendário, FAQPage, links do salário líquido e do seguro-desemprego, sitemap com 52 URLs, llms.txt e imagem social conferidos em produção); IndexNow 200 (3 URLs) e sitemap reenviado ao Search Console às 16:49; inspeção: página nova \"Detectada, mas não indexada\" (o seguro-desemprego foi indexado às 16:15 do mesmo dia). No dia do decreto do mínimo de 2027: regerar valores do MDX, llms.txt e abono-salarial.spec.ts"
+    },
+    {
+      "entrega": "F101 — calculadora de aposentadoria por idade do INSS (v0.55.0; leitura de 17/12 dos dados do Bing e do GSC)",
+      "medir": "Impressões e cliques no BWT e no GSC de /calculadora/aposentadoria e das consultas \"calculadora de aposentadoria\", \"simulador de aposentadoria\", \"calcular aposentadoria\", \"calcular benefícios inss\", \"quando vou me aposentar\"; sessões e sessões com cálculo no GA4 (calculator_slug = aposentadoria)",
+      "base": "página nova: zero. Bing (14 semanas até 17/12): \"calcular benefícios inss\" 34 impressões, posição 4,3, 3 cliques, caindo em /calculadora/inss",
+      "leitura": "2027-02-17",
+      "status": "pronta no working tree em 17/12 (typecheck e lint ok; testes com o Paulo)"
     }
   ]
 }

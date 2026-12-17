@@ -84,6 +84,15 @@ const ENTRADAS: Record<string, Record<string, unknown>> = {
     pisCincoAnos: 'sim',
     mesNascimento: '1',
   },
+  aposentadoria: {
+    sexo: 'feminino',
+    dataNascimento: '1964-05-10',
+    anosContribuicao: 20,
+    mesesContribuicao: 0,
+    mediaSalarios: 2500,
+    contribuiaAntesReforma: 'sim',
+    continuaContribuindo: 'nao',
+  },
   'salario-liquido': {
     salarioBruto: 3000,
     numeroDependentesIRRF: 0,

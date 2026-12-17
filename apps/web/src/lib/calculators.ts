@@ -400,6 +400,34 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     relacionadas: ['salario-liquido', 'seguro-desemprego', 'rescisao-trabalhista', 'fgts'],
   },
   {
+    // F101: aposentadoria por idade, com a data em que a pessoa alcança e o valor. As regras de transição por tempo de
+    // contribuição ficam fora do resultado, com aviso (Paulo, 17/12/2026: "faça a calculadora de aposentadoria com o aviso").
+    slug: 'aposentadoria',
+    titulo: 'Aposentadoria',
+    tituloLongo: 'Calculadora de Aposentadoria do INSS',
+    descricaoCurta: 'Quando você se aposenta por idade e quanto recebe.',
+    descricao:
+      'Calcule a aposentadoria por idade do INSS: a data em que você cumpre idade e tempo de contribuição e o valor pela média dos salários, com as regras da reforma de 2019.',
+    categoria: 'trabalhista',
+    icone: 'aposentadoria',
+    fonteJuridica: 'EC 103/2019, arts. 18, 19 e 26 | Lei 8.213/1991, arts. 25 e 33',
+    dataAtualizacao: '2026-12-17',
+    palavrasChave: [
+      'calculadora de aposentadoria',
+      'simulador de aposentadoria INSS',
+      'calcular aposentadoria por idade',
+      'valor da aposentadoria',
+      'quando vou me aposentar',
+    ],
+    sinonimos: [
+      'simular aposentadoria',
+      'cálculo da aposentadoria pelo INSS',
+      'quanto vou receber de aposentadoria',
+      'calcular benefício do INSS',
+    ],
+    relacionadas: ['inss', 'salario-liquido', 'das-mei', 'abono-salarial'],
+  },
+  {
     slug: 'salario-liquido',
     titulo: 'Salário Líquido',
     // F76 — "Online" pelo mesmo molde do F67. O `buildCalculatorTitle` corta o
@@ -475,7 +503,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'calcular contribuição do INSS',
       'tabela do INSS 2026',
     ],
-    relacionadas: ['salario-liquido', 'irrf', 'decimo-terceiro', 'fgts', 'das-mei'],
+    relacionadas: ['aposentadoria', 'salario-liquido', 'irrf', 'decimo-terceiro', 'fgts', 'das-mei'],
   },
   {
     slug: 'irrf',

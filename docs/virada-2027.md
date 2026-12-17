@@ -52,6 +52,12 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    sozinho quando `TABELAS_2027` entrar. Os textos não: em `abono-salarial.mdx`, o parágrafo do aviso, a tabela de 1 a
    12 meses (mínimo × meses ÷ 12, arredondado para o real acima), os exemplos e o FAQ; no `abono-salarial.spec.ts` e no
    `llms.txt`, os mesmos. Regerar pelo motor.
+7. **Aposentadoria (F101):** o piso e o teto vêm do `getTabelasDoDia` e mudam sozinhos. Os textos não: no
+   `aposentadoria.mdx`, o exemplo da Cida e a FAQ do piso (R$ 1.621) e o "salário mínimo (R$ 1.621)"; no
+   `aposentadoria.spec.ts`, o caso da Cida; no `llms.txt`, nada (o exemplo não usa o mínimo). O teto (R$ 8.475,55) muda
+   na portaria do INSS: mesmo arquivo, mesmo spec (caso do teto). As tabelas de pontos e de idade progressiva da página
+   trazem 2026 e 2027: em 2027, trocar a coluna de 2026 pela de 2028 (93 → 95 e 103 → 105 pontos; 60 anos e 6 meses e
+   65 anos), conferindo na fonte do INSS.
 
 ## Dia da tabela do seguro-desemprego (MTE, perto de 11/01)
 

@@ -12,6 +12,7 @@
 - [FGTS](https://calculosonline.com.br/calculadora/fgts): Depósito mensal (8%), saldo acumulado, multa rescisória e saque-aniversário.
 - [Seguro-Desemprego](https://calculosonline.com.br/calculadora/seguro-desemprego): quantas parcelas (3, 4 ou 5, pelos meses de carteira nos últimos 36 e pelo número do pedido) e o valor de cada uma pela média dos 3 últimos salários, com a tabela de 2026 do Ministério do Trabalho (até R$ 2.222,17: média × 0,8; até R$ 3.703,99: R$ 1.777,74 + metade do excedente; acima: teto de R$ 2.518,65; nunca abaixo do mínimo de R$ 1.621). Exemplo da página: salário de R$ 3.000, 24 meses de carteira, 1º pedido — **5 parcelas de R$ 2.166,66, total R$ 10.833,30**.
 - [Abono Salarial PIS/Pasep 2027](https://calculosonline.com.br/calculadora/abono-salarial): quem tem direito (média de até R$ 2.874 por mês em 2025, ao menos 30 dias trabalhados, PIS/Pasep há 5 anos ou mais), quanto recebe (1/12 do salário mínimo por mês trabalhado em 2025, em reais inteiros arredondados para cima) e a data do pagamento pelo mês de nascimento (de 15/02 a 16/08/2027; saque até 30/12/2027). O mínimo de 2027 ainda não foi publicado: os valores usam o de 2026 (R$ 1.621) e sobem no dia do decreto. Exemplo da página: 12 meses = R$ 1.621; 6 meses = R$ 811.
+- [Aposentadoria do INSS](https://calculosonline.com.br/calculadora/aposentadoria): aposentadoria por idade pela reforma de 2019 (EC 103/2019): a partir de quando você pode pedir (62 anos para a mulher, 65 para o homem; 15 anos de contribuição, ou 20 para o homem que começou depois de 13/11/2019) e quanto recebe (60% da média dos salários desde julho de 1994, mais 2% por ano acima de 15 anos para a mulher ou 20 para o homem, entre o salário mínimo e o teto do INSS). Avisa quando a regra de transição de pontos ou de idade mínima progressiva permite pedir antes; os pedágios não entram na conta. Exemplo da página: mulher de 62 anos, 20 anos de contribuição e média de R$ 2.500 recebe R$ 1.750 (70%).
 - [Salário Líquido](https://calculosonline.com.br/calculadora/salario-liquido): Salário bruto menos INSS, IRRF e vale-transporte, com o redutor do IR de 2026 (Lei 15.270/2025: IRRF zero até R$ 5.000). Exemplo: R$ 5.000 brutos — INSS R$ 501,51, IRRF R$ 0,00, **líquido R$ 4.498,49**.
 - [Calculadora Trabalhista Completa](https://calculosonline.com.br/calculadora-trabalhista-completa): preenche os dados uma vez e mostra rescisão, 13º, férias e FGTS juntos, para os quatro tipos de saída.
 
@@ -68,7 +69,7 @@ _Exemplos de investimento com a Selic a 13,75% e o CDI a 13,65% ao ano (Banco Ce
 
 ## Modelo de negócio
 
-- **100% gratuito, sem cadastro:** todas as 25 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
+- **100% gratuito, sem cadastro:** todas as 26 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
 - **Sem anúncios intrusivos:** o site ainda não monetiza por anúncios (AdSense em avaliação).
 
 ## Diferenciais
