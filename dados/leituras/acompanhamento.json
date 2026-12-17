@@ -20,7 +20,7 @@
       "medir": "Cliques e impressões do /feriados no BWT (seção 5 do Raio-X), sobretudo na semana do próximo feriado",
       "base": "semana de 20/11: 1.036 impressões, 1 clique, posição 8. Semana de 04/12: 529 impressões, 1 clique, 8º; família \"amanhã é feriado\" (semana de 11/12) ~1.300 impressões, 0 cliques, 6º–8º",
       "leitura": "2026-12-30",
-      "status": "F96 pronta no working tree em 13/12; falta o deploy (antes de 20/12) e o IndexNow do /feriados. Antes dela, o robô recebia \"Conferindo a data de hoje…\". Próximo feriado nacional: 25/12"
+      "status": "F96 no ar (conferido em 16/12: o HTML já traz a resposta); IndexNow das 49 URLs do sitemap em 16/12 (200). Antes dela, o robô recebia \"Conferindo a data de hoje…\". Próximo feriado nacional: 25/12"
     },
     {
       "entrega": "Links internos para as páginas fora do índice (v0.46.2, no ar em 27/11)",
@@ -83,35 +83,35 @@
       "medir": "Impressões, posição e cliques no GSC de /calculadora/rescisao-trabalhista e das consultas \"cálculo de rescisão\", \"calculo rescisão\", \"calculadora trabalhista\"; sessões com cálculo da rescisão no GA4",
       "base": "GSC 22–28/11: página 425 impressões @ 38,6, 2 cliques; \"cálculo de rescisão\" 18 @ 76,6; \"calculo rescisão\" 9 @ 64,9; \"calculadora trabalhista\" 21 @ 49,4. GA4 24–30/11: 9 sessões na página, 6 com cálculo",
       "leitura": "2026-12-29",
-      "status": "no ar em 01/12 (408 e2e verdes); IndexNow pendente em 02/12 (rescisão, hub e os 3 posts)"
+      "status": "no ar em 01/12 (408 e2e verdes); IndexNow pendente em 02/12 (rescisão, hub e os 3 posts); IndexNow das 49 URLs do sitemap em 16/12 (200)"
     },
     {
       "entrega": "Canal: V4 (CDB ou Tesouro Selic), publicada em 01/12; v0.47.1 (virada perto de R$ 20 mil nas páginas do Tesouro Direto e do CDB) no ar no mesmo dia",
       "medir": "Visualizações e sessões da campanha v4-cdb-ou-tesouro-selic; GSC de /calculadora/tesouro-direto e /calculadora/cdb",
       "base": "0 (publicada em 01/12, ~23h)",
       "leitura": "2026-12-29",
-      "status": "em andamento; falta o IndexNow da v0.47.1 (tesouro-direto, cdb); 13/12: normal 3, Short 101; 0 sessão"
+      "status": "em andamento; IndexNow das 49 URLs do sitemap em 16/12 (200), inclui tesouro-direto e cdb; 13/12: normal 3, Short 101; 0 sessão"
     },
     {
       "entrega": "F93 — vídeo do canal dentro do post (v0.48.0): V2 no post do 13º, V3 no do salário depois das férias",
       "medir": "GSC: impressões dos dois posts na aba Vídeos / com miniatura (relatório de vídeos do Search Console); visualizações das V2 e V3 com origem em site incorporado (YouTube Studio)",
       "base": "0 (nenhuma página do site marcava vídeo antes de 01/12)",
       "leitura": "2026-12-29",
-      "status": "no ar em 01/12; IndexNow pendente"
+      "status": "no ar em 01/12; IndexNow das 49 URLs do sitemap em 16/12 (200)"
     },
     {
       "entrega": "F94 e F95 — TR na poupança (v0.48.1) e post \"Quanto rendem R$ 10 mil na poupança\" (v0.49.0)",
       "medir": "GSC: impressões e posição de /calculadora/poupanca e do post; consultas \"quanto rende 10 mil na poupança\"; BWT da poupança",
       "base": "GSC 18–24/11: poupança 18 @ 22; post: 0 (novo)",
       "leitura": "2026-12-30",
-      "status": "no ar em 03/12 (post 200 e R$ 10.836,11 na página da poupança, conferidos); IndexNow a confirmar com o Paulo"
+      "status": "no ar em 03/12 (post 200 e R$ 10.836,11 na página da poupança, conferidos); IndexNow das 49 URLs do sitemap em 16/12 (200)"
     },
     {
       "entrega": "Canal: V5 (R$ 10 mil na poupança), publicada em 03/12; vídeo no post na v0.49.2",
       "medir": "Visualizações e sessões da campanha v5-poupanca-10-mil; impressões do post com vídeo no GSC",
       "base": "0 (publicada em 03/12, ~18h45)",
       "leitura": "2026-12-31",
-      "status": "em andamento; v0.49.2 pronta no working tree em 03/12, falta o deploy e o IndexNow do post; 13/12: normal 11, Short 298; 0 sessão"
+      "status": "em andamento; v0.49.2 no ar (vídeo no post conferido em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200); 13/12: normal 11, Short 298; 0 sessão"
     },
     {
       "entrega": "Virada 2027 no dia da publicação (Raio-X de 13/12, proposta 2): motor pronto na v0.50.2; tabelas, exemplos e títulos de INSS, salário líquido e IRRF quando saírem o decreto e a portaria (docs/virada-2027.md)",
@@ -125,14 +125,14 @@
       "medir": "Sessões de assistentes de IA no GA4 (seção 2 do Raio-X) e as páginas de entrada delas; Desempenho de IA do BWT, quando houver export",
       "base": "GA4 06–12/12: chatgpt.com 10 sessões, 8 engajadas (férias + 13º 5, datas 4, CDB 1); semana anterior 5",
       "leitura": "2027-01-13",
-      "status": "pronto no working tree em 13/12; falta o deploy"
+      "status": "no ar (llms.txt conferido em produção em 16/12)"
     },
     {
       "entrega": "F97 — /feriados/capitais: feriados estaduais e municipais das 27 capitais, e o quadro do /feriados dizendo em quais capitais hoje/amanhã é feriado local (v0.51.0, Raio-X de 13/12, possibilidade 1)",
       "medir": "GSC e BWT da página nova (impressões e cliques de 'feriado municipal', 'feriado <cidade>', 'corpus christi é feriado'); cliques do /feriados para /feriados/capitais no GA4",
       "base": "página nova: zero. BWT semana de 06–12/12: ~1.300 impressões de 'amanhã é feriado' no /feriados, posição 6–8",
       "leitura": "2027-01-20",
-      "status": "pronto no working tree em 13/12; falta o deploy e o IndexNow"
+      "status": "no ar (/feriados/capitais 200 em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200)"
     }
   ]
 }

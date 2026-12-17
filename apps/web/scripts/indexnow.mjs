@@ -14,7 +14,8 @@
  *   pnpm --filter web indexnow ferias inss  # só essas calculadoras
  *   pnpm --filter web indexnow /feriados /blog/13-salario-proporcional-como-calcular  # caminho exato (27/11/2026)
  *
- * Sem argumentos, envia a home, as institucionais e as 20 calculadoras.
+ * Sem argumentos, envia todas as URLs do sitemap de produção (calculadoras,
+ * hub, feriados, blog, categorias e institucionais: 49 em 16/12/2026).
  */
 
 const SITE = process.env.SITE_URL ?? 'https://calculosonline.com.br'

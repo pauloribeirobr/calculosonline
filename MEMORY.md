@@ -16,6 +16,10 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **16/12/2026 — v0.51.0 no ar e IndexNow das 49 URLs do sitemap enviado (resposta 200).** Conferido em produção:
+  `/feriados/capitais` 200, `/feriados` com a resposta no HTML (F96), H1 do Tesouro Reserva corrigido, `llms.txt` com as
+  capitais e o vídeo da V5 no post da poupança (v0.49.2). O envio cobre também as rodadas de 02–03/12 que estavam sem
+  confirmação, então **não há IndexNow pendente**. Leituras seguem as datas do `acompanhamento.json`.
 - **13/12/2026 — F97: feriados estaduais e municipais das 27 capitais (v0.51.0).** `/feriados/capitais`, 99 feriados, cada
   um com fonte oficial lida em 13/12. Pendentes: estaduais do Amapá e de Goiás (sem ato oficial lido). Revisar em 15/01/2027
   com os decretos de 2027; leitura de tráfego em 20/01/2027. Regra nova no `AGENTS.md`: resumir e pedir confirmação antes
