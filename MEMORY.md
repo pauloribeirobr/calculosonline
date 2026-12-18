@@ -16,7 +16,10 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **17/12/2026 — `/feriados` diz o ponto facultativo (v0.55.2, working tree).** Paulo: *"sim, faça a resposta do dia com o
+- **17/12/2026 — `/feriados` diz o ponto facultativo (v0.55.2), no ar em 17/12 às 21:08** (código novo conferido nos chunks
+  da página; IndexNow 200; sitemap reenviado; inspeção: /feriados indexada, rastreada em 10/12; a aposentadoria passou de
+  "não reconhecida" a "Detectada, mas não indexada").
+  Commit `587c472`; core 102/102 e e2e `feriados.spec.ts` 34/34. Paulo: *"sim, faça a resposta do dia com o
   ponto facultativo"*. Em 23/12 e 30/12 a resposta do dia (título, H1, descrição, quadro) passa a dizer "ponto facultativo
   a partir das 13h" (Portaria MGI nº 11.460/2025), com a nota "vale para o serviço público federal; a empresa privada não é
   obrigada a dar folga". Em 2027, até a portaria sair, só Carnaval e Corpus Christi (`facultativoDoDia`); quando ela sair
