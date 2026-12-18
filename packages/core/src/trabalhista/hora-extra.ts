@@ -54,6 +54,11 @@ export interface HoraExtraParams {
    * quem lê o holerite já recebe horas noturnas convertidas.
    */
   horaNoturnaReduzida?: boolean
+  /**
+   * Horas extras de cada dia, como digitadas ("1h30 45min 2:15"). Quando vem, a soma substitui
+   * `quantidadeHoras` e `quantidadeMinutos` (18/12/2026; leitura em `lerHorasPorDia`).
+   */
+  horasPorDia?: string
 }
 
 export interface HoraExtraResultado {
@@ -70,6 +75,9 @@ export interface HoraExtraResultado {
   valorDsr: number
   /** `valorTotal + valorDsr`. É este o número apresentado como resultado. */
   valorTotalComDsr: number
+  /** Com `horasPorDia`: quantos lançamentos foram somados e o total em minutos. */
+  diasSomados?: number
+  minutosSomados?: number
 }
 
 const JORNADAS: Record<Exclude<TipoJornada, 'personalizada'>, number> = {
@@ -99,14 +107,103 @@ const ADICIONAL_NOTURNO = 0.2
 /** CLT art. 73 §1º: a hora noturna dura 52min30s, não 60min. */
 const MINUTOS_HORA_NOTURNA = 52.5
 
-export function calcularHoraExtra(
-  params: HoraExtraParams,
-): ResultadoOuErro<HoraExtraResultado> {
+/** Até dois lançamentos por dia num mês de 31 dias. */
+export const MAX_LANCAMENTOS_POR_DIA = 62
+
+export interface HorasPorDiaLidas {
+  /** Minutos de cada lançamento, na ordem digitada. */
+  minutos: number[]
+  /** Trechos que não deu para ler, como foram digitados. */
+  invalidos: string[]
+  /** Números sem unidade acima de 24 (lidos como horas, mas um dia não tem tanto). */
+  acimaDe24h: string[]
+}
+
+/**
+ * Lê as horas extras dia a dia como a pessoa as tem no cartão de ponto (18/12/2026).
+ *
+ * **Por quê.** No Bing, 17 dos 39 cliques da página em 14 semanas vieram de buscas por somar
+ * ou contar horas ("calculo hora extra soma horas", "calculadora hora extra online gratis
+ * subtração", "985 minutos da quanto de horas extras"), e só 29% das sessões calculavam: o
+ * formulário pedia o total do mês já somado.
+ *
+ * **O que aceita**, separado por espaço, ponto e vírgula, "+" ou quebra de linha: `1:30`,
+ * `1h30`, `1h30min`, `1 hora e 30`, `45min`, `45 minutos`, `2h`, e número sem unidade como
+ * horas (`2`, `1,5`). Número sem unidade acima de 24 vira erro, porque quem digita "30"
+ * quase sempre quis dizer 30 minutos.
+ */
+export function lerHorasPorDia(texto: string): HorasPorDiaLidas {
+  const normalizado = texto
+    .toLowerCase()
+    .replace(/(\d)\s*(?:horas|hora|hrs|hr)\b/g, '$1h')
+    .replace(/(\d)\s*(?:minutos|minuto|mins|min)\b/g, '$1m')
+    .replace(/(\d)\s+(h|m)\b/g, '$1$2')
+    // "1h e 30" e "1h 30m" são um dia só; "1h 30" não (o 30 sem unidade vira erro, abaixo).
+    .replace(/h\s*e\s*(\d{1,2})(?!\d)/g, 'h$1')
+    .replace(/h\s+(\d{1,2}m)\b/g, 'h$1')
+    .replace(/,\s+/g, ' ')
+  const trechos = normalizado.split(/[\s;+\n]+/).filter((t) => t !== '')
+  const minutos: number[] = []
+  const invalidos: string[] = []
+  const acimaDe24h: string[] = []
+  for (const t of trechos) {
+    let m: RegExpMatchArray | null
+    if ((m = t.match(/^(\d{1,3}):([0-5]\d)$/))) {
+      minutos.push(Number(m[1]) * 60 + Number(m[2]))
+    } else if ((m = t.match(/^(\d{1,3})h(?:([0-5]?\d)m?)?$/))) {
+      minutos.push(Number(m[1]) * 60 + Number(m[2] ?? 0))
+    } else if ((m = t.match(/^(\d{1,4})m$/))) {
+      minutos.push(Number(m[1]))
+    } else if ((m = t.match(/^(\d{1,2})[.,](\d{1,2})h$/))) {
+      minutos.push(Math.round(Number(`${m[1]}.${m[2]}`) * 60))
+    } else if ((m = t.match(/^(\d{1,3})(?:[.,](\d{1,2}))?$/))) {
+      const horas = Number(`${m[1]}.${m[2] ?? 0}`)
+      if (horas > 24) acimaDe24h.push(t)
+      else minutos.push(Math.round(horas * 60))
+    } else {
+      invalidos.push(t)
+    }
+  }
+  return { minutos, invalidos, acimaDe24h }
+}
+
+/** "16h25", "0h45", "2h". */
+export function formatarHorasMinutos(totalMinutos: number): string {
+  const h = Math.floor(totalMinutos / 60)
+  const m = totalMinutos % 60
+  return m > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`
+}
+
+export function calcularHoraExtra(params: HoraExtraParams): ResultadoOuErro<HoraExtraResultado> {
   const erros: ErroValidacao[] = []
   const erroSalario = validarSalario(params.salarioBruto)
   if (erroSalario) erros.push(erroSalario)
 
-  const minutos = params.quantidadeMinutos ?? 0
+  // Dia a dia: a soma dos lançamentos vira as horas e os minutos do mês.
+  const somadas = params.horasPorDia !== undefined ? lerHorasPorDia(params.horasPorDia) : null
+  const totalSomado = somadas ? somadas.minutos.reduce((t, m) => t + m, 0) : 0
+  if (somadas) {
+    if (somadas.invalidos.length > 0) {
+      erros.push({
+        campo: 'horasPorDia',
+        mensagem: `Não entendi ${somadas.invalidos.map((t) => `"${t}"`).join(', ')}. Escreva cada dia como 1h30, 1:30, 45min ou 2h.`,
+      })
+    }
+    if (somadas.acimaDe24h.length > 0) {
+      erros.push({
+        campo: 'horasPorDia',
+        mensagem: `${somadas.acimaDe24h.map((t) => `"${t}"`).join(', ')} ${somadas.acimaDe24h.length > 1 ? 'passam' : 'passa'} de 24 horas num dia. Se eram minutos, escreva ${somadas.acimaDe24h[0]}min.`,
+      })
+    }
+    if (somadas.minutos.length > MAX_LANCAMENTOS_POR_DIA) {
+      erros.push({
+        campo: 'horasPorDia',
+        mensagem: `Use no máximo ${MAX_LANCAMENTOS_POR_DIA} lançamentos (dois por dia num mês de 31 dias).`,
+      })
+    }
+  }
+
+  const minutos = somadas ? totalSomado % 60 : (params.quantidadeMinutos ?? 0)
   if (!Number.isFinite(minutos) || minutos < 0 || minutos >= 60) {
     erros.push({
       campo: 'quantidadeMinutos',
@@ -116,9 +213,15 @@ export function calcularHoraExtra(
 
   // Horas e minutos são validados juntos: "0h" é válido desde que haja
   // minutos, e vice-versa. O que não pode é o total ser zero.
-  const horas = Number.isFinite(params.quantidadeHoras) ? params.quantidadeHoras : 0
+  const horas = somadas
+    ? Math.floor(totalSomado / 60)
+    : Number.isFinite(params.quantidadeHoras)
+      ? params.quantidadeHoras
+      : 0
   const horasInformadas = horas + (Number.isFinite(minutos) ? minutos / 60 : 0)
-  if (horas < 0 || horasInformadas <= 0) {
+  if (somadas && erros.length === 0 && totalSomado <= 0) {
+    erros.push({ campo: 'horasPorDia', mensagem: 'Informe as horas extras de ao menos um dia' })
+  } else if (!somadas && (horas < 0 || horasInformadas <= 0)) {
     erros.push({
       campo: 'quantidadeHoras',
       mensagem: 'Quantidade de horas deve ser maior que zero',
@@ -126,7 +229,10 @@ export function calcularHoraExtra(
   }
 
   if ((params.adicionalNegociado ?? 0) < 0) {
-    erros.push({ campo: 'adicionalNegociado', mensagem: 'Adicional negociado não pode ser negativo' })
+    erros.push({
+      campo: 'adicionalNegociado',
+      mensagem: 'Adicional negociado não pode ser negativo',
+    })
   }
 
   if (params.dsr) {
@@ -169,8 +275,7 @@ export function calcularHoraExtra(
 
   // Hora noturna reduzida: 52min30s de relógio já valem 1 hora de pagamento,
   // então cada hora cheia trabalhada rende 60/52,5 ≈ 1,1429 hora paga.
-  const fatorHoraReduzida =
-    ehNoturna && params.horaNoturnaReduzida ? 60 / MINUTOS_HORA_NOTURNA : 1
+  const fatorHoraReduzida = ehNoturna && params.horaNoturnaReduzida ? 60 / MINUTOS_HORA_NOTURNA : 1
   const horasTotais = arredondar(horasInformadas * fatorHoraReduzida)
 
   const adicionalMinimo = ADICIONAIS_MINIMOS[params.tipoHora]
@@ -196,7 +301,25 @@ export function calcularHoraExtra(
   const rotuloQuantidade =
     minutos > 0 ? `${horas}h${String(minutos).padStart(2, '0')}` : `${horas}h`
 
-  const detalhamento: ItemDetalhamento[] = [
+  const detalhamento: ItemDetalhamento[] = []
+  if (somadas) {
+    const partes = somadas.minutos.map(formatarHorasMinutos)
+    // Um lançamento só (ex.: "985min", o total do mês em minutos): a fórmula é a conversão.
+    const lista =
+      partes.length === 1
+        ? `${somadas.minutos[0]} min`
+        : partes.length > 10
+          ? `${partes.slice(0, 10).join(' + ')} + …`
+          : partes.join(' + ')
+    detalhamento.push({
+      descricao: `Horas extras somadas (${somadas.minutos.length} ${somadas.minutos.length === 1 ? 'dia' : 'dias'})`,
+      valor: arredondar(totalSomado / 60),
+      tipo: 'neutro',
+      valorTexto: formatarHorasMinutos(totalSomado),
+      formula: `${lista} = ${formatarHorasMinutos(totalSomado)}`,
+    })
+  }
+  detalhamento.push(
     { descricao: 'Salário Bruto', valor: params.salarioBruto, tipo: 'neutro' },
     {
       descricao: 'Jornada Mensal',
@@ -210,7 +333,7 @@ export function calcularHoraExtra(
       tipo: 'neutro',
       formula: `${formatarBRL(params.salarioBruto)} ÷ ${jornadaMensal}h`,
     },
-  ]
+  )
 
   if (adicionalNoturnoAplicado > 0) {
     detalhamento.push({
@@ -289,6 +412,7 @@ export function calcularHoraExtra(
         adicionalNoturnoAplicado,
         valorDsr,
         valorTotalComDsr,
+        ...(somadas ? { diasSomados: somadas.minutos.length, minutosSomados: totalSomado } : {}),
       },
     },
   }

@@ -21,6 +21,8 @@ const ADICIONAIS_PRESET = { '60': 0.6, '70': 0.7, '80': 0.8, '100': 1.0 } as con
 const schema = z.object({
   salarioBruto: z.number().positive('Salário deve ser positivo').default(0),
   jornadaMensalHoras: z.enum(['44h', '40h', '36h', '30h']).default('44h'),
+  modoHoras: z.enum(['total', 'dias']).default('total'),
+  horasPorDia: z.string().max(500, 'Use no máximo 500 caracteres').default(''),
   quantidadeHoras: z.number().min(0, 'Não pode ser negativo').default(0),
   quantidadeMinutos: z
     .number()
@@ -54,11 +56,13 @@ export function HoraExtraForm({ onResult, onError, isLoading, sharedData, autoSu
           ? data.adicionalPersonalizado / 100
           : ADICIONAIS_PRESET[data.adicional]
 
+    const diaADia = data.modoHoras === 'dias'
     const r = calcularHoraExtra({
       salarioBruto: data.salarioBruto,
       jornadaMensalHoras: data.jornadaMensalHoras,
-      quantidadeHoras: data.quantidadeHoras,
-      quantidadeMinutos: data.quantidadeMinutos,
+      quantidadeHoras: diaADia ? 0 : data.quantidadeHoras,
+      quantidadeMinutos: diaADia ? 0 : data.quantidadeMinutos,
+      ...(diaADia ? { horasPorDia: data.horasPorDia } : {}),
       tipoHora: data.tipoHora,
       ...(adicionalNegociado !== undefined ? { adicionalNegociado } : {}),
       ...(data.tipoHora === 'noturna' && data.horaNoturnaReduzida === 'sim'
@@ -92,12 +96,31 @@ export function HoraExtraForm({ onResult, onError, isLoading, sharedData, autoSu
             { value: '30h', label: '30 horas/semana' },
           ],
         },
+        // 18/12/2026: no Bing, 17 dos 39 cliques em 14 semanas vieram de "somar horas extras",
+        // "apurar hora extra", "985 minutos dá quanto": quem tem o cartão de ponto não tem o
+        // total do mês, e só 29% das sessões calculavam.
+        modoHoras: {
+          label: 'Como você tem as horas extras?',
+          type: 'radio',
+          options: [
+            { value: 'total', label: 'Já tenho o total do mês' },
+            { value: 'dias', label: 'Vou somar dia a dia' },
+          ],
+        },
+        horasPorDia: {
+          label: 'Horas extras de cada dia',
+          type: 'text',
+          placeholder: '1h30 45min 2h 1:15',
+          hint: 'Separe os dias com espaço. Vale 1h30, 1:30, 45min ou 2h. A soma aparece no resultado.',
+          showWhen: (v) => v.modoHoras === 'dias',
+        },
         quantidadeHoras: {
           label: 'Horas extras',
           type: 'stepper',
           min: 0,
           suffix: 'horas',
           quickAdd: QUICK_ADD_HORAS,
+          showWhen: (v) => v.modoHoras !== 'dias',
         },
         // Cartão de ponto marca "1h30", não "1,5". Antes do F48 a conversão
         // para decimal ficava por conta do usuário.
@@ -105,6 +128,7 @@ export function HoraExtraForm({ onResult, onError, isLoading, sharedData, autoSu
           label: 'Minutos',
           suffix: 'min',
           hint: 'Some os minutos quebrados: "1h30" é 1 hora + 30 minutos.',
+          showWhen: (v) => v.modoHoras !== 'dias',
           quickAdd: [
             { label: '+5', value: 5 },
             { label: '+10', value: 10 },

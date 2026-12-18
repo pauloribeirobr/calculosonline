@@ -289,7 +289,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'horaExtra',
     fonteJuridica: 'CLT art. 59 | CF/88 art. 7º, XVI',
-    dataAtualizacao: '2026-11-27',
+    dataAtualizacao: '2026-12-18',
     palavrasChave: ['hora extra', 'calcular hora extra', 'adicional hora extra'],
     // F67 — a cauda média onde o AS 2 alcança. O `calculadora.com.br`, com
     // AS 14, está em **pos. 5** em `calcular hora extra online` e 10 em

@@ -16,6 +16,12 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **18/12/2026 — F102: hora extra com soma dia a dia (v0.56.0, working tree).** Paulo: *"sim, faça a soma dia a dia na
+  hora extra"*. Causa provável dos 29% de sessões com cálculo: no Bing, 17 dos 39 cliques da página em 14 semanas vieram
+  de buscas por somar ou contar horas, e o formulário pedia o total do mês. Agora "Vou somar dia a dia" + texto
+  (`1h30 45min 2h 1:15`), lido por `lerHorasPorDia`. Exemplo da página: 6h20 → R$ 129,45; 985 min = 16h25 → R$ 335,79.
+  Ler a taxa de cálculo no Raio-X (24/12 e ~14/01). Se funcionar, a F73 (calculadora de horas, 165K/KD 19) ganha argumento.
+
 - **17/12/2026 — `<select>` nativos: decidido não mexer (item de 20/12 fechado antes).** Paulo: *"sim, feche o item de 20/12
   e anote a hora extra"*. Clarity 26/11–16/12 no PC: Tesouro Reserva, sem `<select>`, 31,3% de clique morto; férias + 13º
   29,8%; 13º 11,5% (eram 40% em novembro, com os mesmos `<select>`). GA4, sessões com cálculo: INSS 77%, Tesouro Reserva

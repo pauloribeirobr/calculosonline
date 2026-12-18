@@ -124,3 +124,66 @@ test.describe('chips de valor rápido em campos stepper (F50)', () => {
     await expect(prazo).toHaveValue('1')
   })
 })
+
+// 18/12/2026: soma dia a dia. No Bing, 17 dos 39 cliques da página em 14 semanas vieram de
+// buscas por somar ou contar horas ("calculo hora extra soma horas", "985 minutos da quanto de
+// horas extras"), e só 29% das sessões calculavam: o formulário pedia o total do mês.
+test.describe('hora extra — soma dia a dia', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/calculadora/hora-extra')
+  })
+
+  test('o campo dos dias aparece só no modo dia a dia, no lugar de horas e minutos', async ({
+    page,
+  }) => {
+    const dias = page.getByLabel('Horas extras de cada dia')
+    await expect(dias).toBeHidden()
+    await expect(page.getByLabel('Horas extras', { exact: true })).toBeVisible()
+
+    await page.getByLabel('Vou somar dia a dia').check()
+    await expect(dias).toBeVisible()
+    await expect(page.getByLabel('Horas extras', { exact: true })).toBeHidden()
+    await expect(page.getByLabel('Minutos', { exact: true })).toBeHidden()
+  })
+
+  test('o exemplo da página: 1h30 + 45min + 2h + 1h15 + 50min = 6h20 → R$ 129,45', async ({
+    page,
+  }) => {
+    await page.getByLabel('Salário Bruto').fill('300000')
+    await page.getByLabel('Vou somar dia a dia').check()
+    await page.getByLabel('Horas extras de cada dia').fill('1h30 45min 2h 1h15 50min')
+    await page.getByRole('button', { name: 'Calcular Hora Extra' }).click()
+
+    const resultado = page.getByRole('region', { name: 'Resultado do cálculo' })
+    await expect(resultado.getByText('R$ 129,45').first()).toBeVisible()
+    await expect(resultado.getByText('Horas extras somadas (5 dias)')).toBeVisible()
+    await expect(resultado.getByText('1h30 + 0h45 + 2h + 1h15 + 0h50 = 6h20')).toBeVisible()
+  })
+
+  test('985 minutos são 16h25 → R$ 335,79', async ({ page }) => {
+    await page.getByLabel('Salário Bruto').fill('300000')
+    await page.getByLabel('Vou somar dia a dia').check()
+    await page.getByLabel('Horas extras de cada dia').fill('985min')
+    await page.getByRole('button', { name: 'Calcular Hora Extra' }).click()
+
+    await expect(
+      page.getByRole('region', { name: 'Resultado do cálculo' }).getByText('R$ 335,79').first(),
+    ).toBeVisible()
+  })
+
+  test('"30" sem unidade avisa que passa de 24 horas e sugere 30min', async ({ page }) => {
+    await page.getByLabel('Salário Bruto').fill('300000')
+    await page.getByLabel('Vou somar dia a dia').check()
+    await page.getByLabel('Horas extras de cada dia').fill('30')
+    await page.getByRole('button', { name: 'Calcular Hora Extra' }).click()
+
+    await expect(page.getByText('Se eram minutos, escreva 30min.')).toBeVisible()
+  })
+
+  test('a página explica a soma com o exemplo do motor', async ({ page }) => {
+    await expect(
+      page.getByRole('heading', { name: 'Como somar as horas extras do mês' }),
+    ).toBeVisible()
+    await expect(page.getByText('985 minutos são 16h25')).toBeVisible()
+  })
+})

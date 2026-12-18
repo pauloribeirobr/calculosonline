@@ -20,7 +20,7 @@
       "medir": "Sessões com cálculo ÷ sessões de /calculadora/hora-extra (GA4); erro de formulário por campo (customEvent:calculator_slug × customEvent:error_fields, seção 7 do semana.mjs); clique morto no Clarity e 2–3 gravações",
       "base": "26/11–16/12: 24 sessões, 7 com cálculo (29%), 0 erro de validação; Clarity PC 13,6% de clique morto (22). Para comparar: férias + 13º 66%, rescisão 50%, férias 48%",
       "leitura": "2026-12-24",
-      "status": "olhar no Raio-X de 24/12: o formulário pede 5 escolhas antes de calcular (jornada, tipo, adicional, hora noturna, DSR); ver se o problema é o formulário, o erro de algum campo ou quem chega só para ler"
+      "status": "18/12: a causa provável é outra: no Bing, 17 dos 39 cliques em 14 semanas vieram de buscas por somar ou contar horas, e o formulário pedia o total do mês. Entregue a F102 (v0.56.0, soma dia a dia). Ler a taxa de cálculo no Raio-X de 24/12 (ainda pouco dado) e de novo em ~14/01; base 29%"
     },
     {
       "entrega": "F70 — clique morto (o valor clicado copia)",
