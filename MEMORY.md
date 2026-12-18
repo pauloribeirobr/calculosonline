@@ -16,6 +16,12 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **17/12/2026 — `<select>` nativos: decidido não mexer (item de 20/12 fechado antes).** Paulo: *"sim, feche o item de 20/12
+  e anote a hora extra"*. Clarity 26/11–16/12 no PC: Tesouro Reserva, sem `<select>`, 31,3% de clique morto; férias + 13º
+  29,8%; 13º 11,5% (eram 40% em novembro, com os mesmos `<select>`). GA4, sessões com cálculo: INSS 77%, Tesouro Reserva
+  74%, férias + 13º 66%. O clique morto não acompanha o `<select>` nem derruba o uso; formulário novo segue com `radio`
+  para poucas opções. **Anotado para o Raio-X de 24/12: a hora extra**, só 29% das sessões calculam (7 de 24; 0 erro de
+  validação), item no `acompanhamento.json`.
 - **17/12/2026 — `/feriados` diz o ponto facultativo (v0.55.2), no ar em 17/12 às 21:08** (código novo conferido nos chunks
   da página; IndexNow 200; sitemap reenviado; inspeção: /feriados indexada, rastreada em 10/12; a aposentadoria passou de
   "não reconhecida" a "Detectada, mas não indexada").

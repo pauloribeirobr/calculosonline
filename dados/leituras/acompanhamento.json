@@ -16,11 +16,18 @@
       "status": "F96 no ar (conferido em 16/12: o HTML já traz a resposta); IndexNow das 49 URLs do sitemap em 16/12 (200). Antes dela, o robô recebia \"Conferindo a data de hoje…\". Próximo feriado nacional: 25/12. 17/12: v0.55.2 (a resposta do dia diz também o ponto facultativo; em 23/12 e 30/12 o título passa a \"Não, Ponto Facultativo\" e o H1 a \"é ponto facultativo a partir das 13h\"); ler a família \"amanhã é feriado\" nos dias 23 e 30/12 sabendo disso"
     },
     {
+      "entrega": "Hora extra: só 29% das sessões calculam (anotada em 17/12, na análise dos <select>; não é entrega, é investigação)",
+      "medir": "Sessões com cálculo ÷ sessões de /calculadora/hora-extra (GA4); erro de formulário por campo (customEvent:calculator_slug × customEvent:error_fields, seção 7 do semana.mjs); clique morto no Clarity e 2–3 gravações",
+      "base": "26/11–16/12: 24 sessões, 7 com cálculo (29%), 0 erro de validação; Clarity PC 13,6% de clique morto (22). Para comparar: férias + 13º 66%, rescisão 50%, férias 48%",
+      "leitura": "2026-12-24",
+      "status": "olhar no Raio-X de 24/12: o formulário pede 5 escolhas antes de calcular (jornada, tipo, adicional, hora noturna, DSR); ver se o problema é o formulário, o erro de algum campo ou quem chega só para ler"
+    },
+    {
       "entrega": "F70 — clique morto (o valor clicado copia)",
       "medir": "Clique morto da ferias-e-decimo-terceiro no PC (Clarity) e result_copied (GA4)",
       "base": "62,5% em 17/11 → 31,7% em 25/11 → 34,9% em 27/11",
       "leitura": "2026-12-20",
-      "status": "passou; o resto é <select> nativo, decidir depois de 20/12. 40,4% em 23–29/11 (amostra 52), na semana de mais uso; result_copied 16 (2); 01/12: 35,8% em 24–30/11 (amostra 53); result_copied 17 (2); 17/12: 24,4% em 10–16/12 (amostra 41); INSS no PC 28,6% (21); result_copied 13 (21)"
+      "status": "passou; o resto é <select> nativo, decidir depois de 20/12. 40,4% em 23–29/11 (amostra 52), na semana de mais uso; result_copied 16 (2); 01/12: 35,8% em 24–30/11 (amostra 53); result_copied 17 (2); 17/12: 24,4% em 10–16/12 (amostra 41); INSS no PC 28,6% (21); result_copied 13 (21). **Encerrada em 17/12** (decisão do Paulo: não mexer nos <select> nativos). Clarity 26/11–16/12 no PC: Tesouro Reserva, sem <select>, 31,3% (16); férias + 13º 29,8% (124); 13º 11,5% (26), eram 40% em nov com os mesmos <select>. GA4, sessões com cálculo: férias + 13º 66%, INSS 77%, Tesouro Reserva 74%. O clique morto não acompanha o <select> nem derruba o uso. Sai na próxima rodada"
     },
     {
       "entrega": "F83 — simulador do Tesouro Reserva, no ar em 25/11",

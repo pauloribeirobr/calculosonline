@@ -3,7 +3,7 @@
   "eventos": [
     { "data": "2026-11-30", "o_que": "Prazo da 1ª parcela do 13º", "efeito": "Pico de 13º e de férias + 13º; depois cai a 1ª parcela e sobe a dúvida da 2ª", "fonte": "Lei 4.749/1965, art. 2º" },
     { "data": "2026-12-18", "o_que": "2ª parcela do 13º (20/12 cai no domingo e antecipa para sexta, 18/12)", "efeito": "Última semana de pico do 13º; V2 do canal no auge", "fonte": "Lei 4.749/1965, art. 1º" },
-    { "data": "2026-12-20", "o_que": "Decisão sobre os <select> nativos (clique morto)", "efeito": "Combinado no boletim de 25/11: não mexer antes", "fonte": "MEMORY.md, Diário de 25/11" },
+    { "data": "2026-12-20", "o_que": "Decisão sobre os <select> nativos (clique morto)", "efeito": "Decidido em 17/12 (Paulo): não mexer; o clique morto não acompanha o <select> nem derruba o uso (acompanhamento, F70)", "fonte": "MEMORY.md, Diário de 25/11" },
     { "data": "2026-12-25", "o_que": "Natal (feriado nacional, sexta-feira)", "efeito": "Pico de \"amanhã é feriado\" no Bing em 24/12; o /feriados precisa responder no snippet antes disso (proposta 1 do Raio-X de 13/12)", "fonte": "Lei 662/1949" },
     { "data": "2026-12-29", "o_que": "Decreto do salário mínimo de 2027 (fim de dezembro)", "efeito": "Entra TABELAS_2027 com o mínimo novo; DAS MEI e piso do autônomo mudam em 01/01 (roteiro em docs/virada-2027.md, proposta 2 do Raio-X de 13/12)", "fonte": "Decreto presidencial (Planalto e DOU)", "aprox": true },
     { "data": "2026-12-30", "o_que": "Portaria MGI dos pontos facultativos de 2027", "efeito": "Entra em PORTARIAS_ANUAIS e na página /feriados/2027 (Carnaval, Corpus Christi, vésperas); passo a passo em docs/virada-2027.md. Não publicada em 13/12", "fonte": "Diário Oficial da União (a de 2026 saiu em 30/12/2025)", "aprox": true },
