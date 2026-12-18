@@ -16,7 +16,9 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **18/12/2026 — F102: hora extra com soma dia a dia (v0.56.0, working tree).** Paulo: *"sim, faça a soma dia a dia na
+- **18/12/2026 — F102: hora extra com soma dia a dia (v0.56.0), no ar em 18/12 às 00:32** (seção, campo e `llms.txt`
+  conferidos em produção; IndexNow 200; sitemap reenviado; inspeção: indexada, último rastreamento em 29/10). Commit
+  `8f8829f`; core 748/748, e2e 73/73 + mobile 2/2. Paulo: *"sim, faça a soma dia a dia na
   hora extra"*. Causa provável dos 29% de sessões com cálculo: no Bing, 17 dos 39 cliques da página em 14 semanas vieram
   de buscas por somar ou contar horas, e o formulário pedia o total do mês. Agora "Vou somar dia a dia" + texto
   (`1h30 45min 2h 1:15`), lido por `lerHorasPorDia`. Exemplo da página: 6h20 → R$ 129,45; 985 min = 16h25 → R$ 335,79.
