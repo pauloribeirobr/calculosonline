@@ -153,14 +153,14 @@
       "medir": "Impressões, cliques e posição no BWT e no GSC de /calculadora/horas e das consultas \"calculadora de horas\", \"somar horas\", \"contar horas\", \"contador de horas\"; sessões e sessões com cálculo no GA4 (calculator_slug = horas); se as buscas por somar horas saem de /calculadora/hora-extra para a página nova",
       "base": "página nova: zero. Bing (14 semanas até 17/12): 17 dos 39 cliques da hora extra vieram de buscas por somar ou contar horas",
       "leitura": "2027-02-18",
-      "status": "pronta em 18/12 (testes ok, Paulo); falta o deploy"
+      "status": "no ar em 18/12 (conferida em produção às 23:58); IndexNow 200 e sitemap reenviado em 19/12 às 00:01; inspeção: horas ainda desconhecida do Google"
     },
     {
       "entrega": "F104 — post \"Quanto rendem R$ 500 por mês\" (v0.59.0) e juros compostos com a taxa em % (v0.58.1)",
       "medir": "Impressões, cliques e posição no GSC e no BWT de /blog/quanto-rende-500-reais-por-mes e das consultas \"quanto rende 500 reais por mês\", \"investir 500 reais por mês\"; sessões com cálculo no GA4 (calculator_slug = juros-compostos) antes e depois da taxa em %; origem youtube com utm_campaign = v6-500-por-mes",
       "base": "post novo: zero. Juros compostos: a tirar no Raio-X de 24/12, período anterior ao deploy",
       "leitura": "2027-02-18",
-      "status": "pronto em 18/12 (testes ok, Paulo); falta o deploy"
+      "status": "no ar em 18/12 (conferidos em produção às 23:58); IndexNow 200 e sitemap reenviado em 19/12 às 00:01; inspeção: post detectado, não indexado; juros-compostos indexada (rastreada em 10/12)"
     }
   ]
 }

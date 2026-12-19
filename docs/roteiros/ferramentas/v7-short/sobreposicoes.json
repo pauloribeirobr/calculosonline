@@ -1,0 +1,12 @@
+{
+ "gancho": "DEMISSÃO|OU ACORDO?",
+ "rotulos": {
+  "exemplo": "R$ 3.000 · 5 ANOS",
+  "demitido": "DEMITIDO",
+  "acordo": "ACORDO",
+  "pedido": "PEDIU DEMISSÃO"
+ },
+ "cta": {
+  "pagina": "/calculadora-trabalhista-completa"
+ }
+}

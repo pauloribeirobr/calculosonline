@@ -1,0 +1,164 @@
+{
+ "nome": "v6-short",
+ "sobreposicoes": "sobreposicoes",
+ "voz_antes": true,
+ "guia_cabecalho": "# Short da V6 — linha do tempo de `v6-short-tela-montada.mp4`\n\nTela gravada em **produção** num celular emulado de 360 × 640 com escala 3 (1080 × 1920), seguindo `docs/roteiros/v6-500-por-mes.md` §2 (texto aprovado em 18/12/2026). Voz antes da tela (`voz/v6-short.json`); o fecho é o `10-cta` do Short da V1. Abre com 1,3 s do clipe de IA 9:16.\n\n- **{TOTAL}**, 30 fps, sem abertura e sem tela final. Gancho, rótulos e cartão final na imagem.\n- GA4, Clarity, AdSense e Vercel Analytics bloqueados; nada salvo.\n",
+ "guia_rodape": "## Saídas\n\n`v6-short-final-voz.mp4` (voz, trilha e legenda queimada) sai do `short-voz.py`.",
+ "blocos": [
+  {
+   "id": "gancho",
+   "origem": "clipe",
+   "arquivo": "/home/paulo/Vídeos/calculosonline/calculosonline-v6-short/ia/hf_20261219_021002_8b272695-4ee0-46b0-94b5-0fb80fb6c626.mp4",
+   "de": 0.7,
+   "duracao": 1.3,
+   "tela": "Clipe de IA: a moeda cai no pote · texto `R$ 500 POR MÊS`",
+   "fala": "Quinhentos reais por mês. Quanto vira em vinte anos?",
+   "rotulos": [
+    [
+     "gancho.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "gancho-pagina",
+   "origem": "bruta",
+   "de": "01-gancho",
+   "ate": "02-cinco",
+   "duracao": 2.65,
+   "tela": "O formulário: taxa 0,8 e aporte de R$ 500 · o mesmo texto",
+   "rotulos": [
+    [
+     "gancho.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "cinco",
+   "origem": "bruta",
+   "de": "02-cinco",
+   "ate": "02-cinco-resultado",
+   "duracao": 1.0,
+   "tela": "60 meses; calcular",
+   "fala": "Em cinco anos, trinta e oito mil.",
+   "rotulos": [
+    [
+     "rotulo-cinco.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "cinco-resultado",
+   "origem": "bruta",
+   "de": "02-cinco-resultado",
+   "ate": "03-dez",
+   "duracao": 1.5,
+   "tela": "Resultado: R$ 38.311,93",
+   "rotulos": [
+    [
+     "rotulo-cinco.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "dez",
+   "origem": "bruta",
+   "de": "03-dez",
+   "ate": "03-dez-resultado",
+   "duracao": 1.0,
+   "tela": "120 meses; calcular",
+   "fala": "Em dez, passa de cem mil.",
+   "rotulos": [
+    [
+     "rotulo-dez.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "dez-resultado",
+   "origem": "bruta",
+   "de": "03-dez-resultado",
+   "ate": "04-vinte",
+   "duracao": 1.5,
+   "tela": "Resultado: R$ 100.108,73",
+   "rotulos": [
+    [
+     "rotulo-dez.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "vinte",
+   "origem": "bruta",
+   "de": "04-vinte",
+   "ate": "04-vinte-resultado",
+   "duracao": 1.1,
+   "tela": "240 meses; calcular",
+   "fala": "Em vinte, passa de trezentos e sessenta mil. E só cento e vinte mil saíram do seu bolso.",
+   "rotulos": [
+    [
+     "rotulo-vinte.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "vinte-resultado",
+   "origem": "bruta",
+   "de": "04-vinte-resultado",
+   "ate": "04-vinte-aportes",
+   "duracao": 2.4,
+   "tela": "Resultado: R$ 360.565,61",
+   "rotulos": [
+    [
+     "rotulo-vinte.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "vinte-aportes",
+   "origem": "bruta",
+   "de": "04-vinte-aportes",
+   "ate": "05-fecho",
+   "duracao": 2.9,
+   "tela": "Aportes Mensais: R$ 120.000,00",
+   "rotulos": [
+    [
+     "rotulo-vinte.png",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "id": "fecho",
+   "origem": "bruta",
+   "de": "05-fecho",
+   "ate": "fim",
+   "duracao": 3.8,
+   "tela": "O campo da taxa",
+   "fala": "É uma taxa de exemplo, sem o imposto. Simule com a sua."
+  },
+  {
+   "id": "cta",
+   "origem": "cta",
+   "duracao": 4.7,
+   "tela": "Cartão final: logo, calculosonline.com.br, /calculadora/juros-compostos e \"Link fixado nos comentários\"",
+   "fala": "Cálculos Online ponto com ponto bê-érre. Link fixado nos comentários."
+  }
+ ]
+}

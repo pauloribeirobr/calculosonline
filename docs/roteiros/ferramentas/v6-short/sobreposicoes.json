@@ -1,0 +1,11 @@
+{
+ "gancho": "R$ 500|POR MÊS",
+ "rotulos": {
+  "cinco": "5 ANOS",
+  "dez": "10 ANOS",
+  "vinte": "20 ANOS"
+ },
+ "cta": {
+  "pagina": "/calculadora/juros-compostos"
+ }
+}

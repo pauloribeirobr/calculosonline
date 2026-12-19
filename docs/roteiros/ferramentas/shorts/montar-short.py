@@ -49,6 +49,16 @@ for i, b in enumerate(cfg['blocos']):
             filtros.append(f"[{ult}][{k + 1}]overlay=0:0:enable='between(t,{ini:.3f},{fi:.3f})'[v{k + 1}]"); ult = f'v{k + 1}'
         run([*entradas, '-filter_complex', ';'.join(filtros), '-map', f'[{ult}]', *ENC, saida])
         print(f"{b['id']:12s} bruta {z - a:5.1f}s → {dur:4.1f}s ({fator:.2f}×{' + quadro parado' if z - a < dur else ''})")
+    elif b['origem'] == 'clipe':
+        # Clipe de IA vertical (a partir da V6 e da V7, 19/12/2026: 1,3 s na abertura, como no Recibo Fácil): sem o som,
+        # ampliado para 1080 × 1920, de `de` a `de + duracao`, com as sobreposições do bloco por cima do bloco inteiro.
+        entradas = ['-ss', f"{b['de']:.3f}", '-i', b['arquivo']]
+        filtros = [f"[0]scale=1080:1920:flags=lanczos,fps=30,trim=duration={dur:.3f},setpts=PTS-STARTPTS[v0]"]; ult = 'v0'
+        for k, (png, *_r) in enumerate(b.get('rotulos', [])):
+            entradas += ['-i', f'{SOB}/{png}']
+            filtros.append(f"[{ult}][{k + 1}]overlay=0:0[v{k + 1}]"); ult = f'v{k + 1}'
+        run([*entradas, '-filter_complex', ';'.join(filtros), '-map', f'[{ult}]', '-t', f'{dur:.3f}', *ENC, saida])
+        print(f"{b['id']:12s} clipe {b['de']:.2f}s +{dur:.1f}s")
     elif b['origem'] == 'pdf':
         # O PDF baixado em tela cheia, como abre no celular: página na largura, desce devagar.
         # "pagina" (opcional, 1 por padrão): a folha mostrada. V6, 19/11/2026: o distrato tem as assinaturas e as

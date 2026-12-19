@@ -3,7 +3,7 @@
 **Página:** https://calculosonline.com.br/calculadora-trabalhista-completa (a rescisão sozinha está em `/calculadora/rescisao-trabalhista`)
 **Post associado (regra F93):** `direitos-trabalhistas-na-demissao-guia-completo` (mesmo exemplo, R$ 19.977,38)
 **Feature:** F91, pauta aprovada em 25/11/2026; roteiro a partir da F92.
-**Escrito em:** 18/12/2026, no molde da V5 | **Status:** ✅ texto aprovado em 18/12/2026; voz gerada, falta o Paulo ouvir
+**Escrito em:** 18/12/2026, no molde da V5 | **Status:** ✅ texto aprovado em 18/12/2026; voz aprovada e vídeos prontos em 19/12, falta publicar
 
 Duas versões: **vídeo normal** (horizontal, ~1:40 + 10 s de tela final) e **Short** (vertical, ~30 s).
 O público é quem está pensando em sair do emprego, ou recebeu uma proposta de acordo.
@@ -48,7 +48,7 @@ básicos, a leitura mais praticada. Por isso a fala diz que o aviso "também dim
 # 1. VÍDEO NORMAL (~1:40 + tela final)
 
 ### Gancho
-**Tela:** clipe de IA (1,3 s), depois o topo da página.
+**Tela:** clipe de IA (1,3 s), depois a tabela "O que muda conforme o motivo da saída", que é este mesmo exemplo: linha da demissão, linha do pedido e a diferença de R$ 11.154,17.
 > "Pedir demissão, fazer acordo ou ser demitido. Neste exemplo, a diferença passa de onze mil reais. Vamos ver a conta."
 
 > **Abertura de 1 s.**
@@ -74,7 +74,7 @@ básicos, a leitura mais praticada. Por isso a fala diz que o aviso "também dim
 > "E na justa causa, a pessoa perde também o décimo terceiro e as férias proporcionais. Ficam o salário do mês e as férias que ela já tinha completado."
 
 ### O que não aparece no acerto
-**Tela:** página `/calculadora/seguro-desemprego`, com o exemplo de R$ 3.000 e 24 meses.
+**Tela:** página `/calculadora/seguro-desemprego`, com R$ 3.000 e 36 meses (os 5 anos de casa enchem os 36 que o campo aceita; as parcelas são as mesmas 5 dos 24 meses).
 > "Um cuidado. Se a empresa ofereceu um acordo no lugar da demissão, some o seguro-desemprego. Neste exemplo, seriam até cinco parcelas, e elas não aparecem no acerto."
 
 ### Fechamento
@@ -160,6 +160,15 @@ descartado. Crachá, caneca e caixa sem nenhuma escrita.
   Aviso prévio (Lei 12.506/2011): https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm
   Seguro-desemprego (Lei 7.998/1990): https://www.planalto.gov.br/ccivil_03/leis/l7998.htm
 
+  Capítulos:
+  0:00 Quanto muda no acerto
+  0:18 Demissão sem justa causa
+  0:30 Acordo
+  0:43 Pedido de demissão
+  0:56 Justa causa
+  1:06 O seguro-desemprego, que não aparece no acerto
+  1:17 Faça a conta com os seus dados
+
   A cena de abertura foi criada com IA.
   Conteúdo educativo. Confira o seu caso com o sindicato ou um advogado.
   ```
@@ -167,7 +176,7 @@ descartado. Crachá, caneca e caixa sem nenhuma escrita.
 - **Thumbnail:** fundo escuro, `DEMISSÃO OU ACORDO?`, três valores lado a lado (demitido, acordo, pediu); selo `R$ 11 MIL DE DIFERENÇA`.
 - **Categoria:** Educação. **Público:** não é para crianças.
 - **Conteúdo alterado ou sintético: Sim**, por causa do clipe de abertura.
-- **Tela final no Studio:** definir depois do corte final.
+- **Tela final no Studio:** de **1:25** até o fim (1:35), no lado direito: o vídeo da V2 (2ª parcela do 13º) e o botão de inscrição.
 
 ### Short
 - **Título:** `Pedir demissão, acordo ou ser demitido: quanto muda? #rescisão #demissão`
@@ -181,4 +190,13 @@ descartado. Crachá, caneca e caixa sem nenhuma escrita.
 
 - 18/12: texto, números e prompt escritos. Não depende de mudança no site. Texto aprovado (*"textos aprovados"*) e voz
   gerada (normal 1.162 caracteres, 8 falas, ~77 s; Short 280, 6 falas, ~18 s). Clipes
-  aprovados. **Falta:** Paulo ouvir a voz → gravação → montagem → thumbnail → publicar → vídeo no post e em `videos.ts`.
+  aprovados. Voz aprovada
+  em 19/12 (*"audios aprovados. Pode começar a gravas as telas com os videos"*).
+- 19/12, **gravação em produção** (analytics bloqueados): sondas e tomadas descartadas 11:06–11:35; final 11:43–11:45 (normal) e 11:45
+  (Short). As tomadas das 11:13–11:24 atrasaram porque outra sessão rodava testes na máquina: gravar só com a máquina livre.
+  - **Normal:** `ferramentas/v7/` → `~/Vídeos/calculosonline/calculosonline-v7/v7-final-voz.mp4` (1920×1080, **1:35**, −15,9 LUFS).
+  - **Short:** `ferramentas/v7-short/` → `~/Vídeos/calculosonline/calculosonline-v7-short/v7-short-final-voz.mp4` (1080×1920, **26 s**, 10 legendas).
+  - **Thumbnail:** `~/Vídeos/calculosonline/calculosonline-v7/v7-thumbnail.png`.
+  - Quadros conferidos: os quatro valores iguais aos do roteiro, nenhum dado pessoal nem nome de empresa. Links com UTM: 200 e
+    `canonical` limpo. O painel "Se fosse demitido" e os saques são desenhados por cima, só no vídeo.
+  - **Falta:** publicar (Paulo) → vídeo no post e em `videos.ts`.

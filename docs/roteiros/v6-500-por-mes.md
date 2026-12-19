@@ -157,6 +157,14 @@ descartado. As moedas têm um relevo leve, sem número nem letra legível. Viera
   Imposto de renda na renda fixa (Lei 11.033/2004): https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l11033.htm
   Calculadora do Cidadão, para conferir a conta (Banco Central): https://www3.bcb.gov.br/CALCIDADAO/publico/exibirFormAplicacaoDepositosRegulares.do?method=exibirFormAplicacaoDepositosRegulares
 
+  Capítulos:
+  0:00 R$ 500 por mês
+  0:17 Em 5 e em 10 anos
+  0:29 Em 20 anos
+  0:39 Juro sobre juro
+  0:52 O imposto e a inflação
+  1:04 Simule com o seu valor
+
   A cena de abertura foi criada com IA.
   Conteúdo educativo. Não é recomendação de investimento.
   ```
@@ -164,12 +172,12 @@ descartado. As moedas têm um relevo leve, sem número nem letra legível. Viera
 - **Thumbnail:** fundo escuro, `R$ 500 POR MÊS`, três barras (5, 10 e 20 anos) com o valor; selo `20 ANOS: R$ 360 MIL`.
 - **Categoria:** Educação. **Público:** não é para crianças.
 - **Conteúdo alterado ou sintético: Sim**, por causa do clipe de abertura (sem o clipe, seria "Não").
-- **Tela final no Studio:** definir depois do corte final.
+- **Tela final no Studio:** de **1:11** até o fim (1:21), no lado direito: o vídeo da V5 (R$ 10 mil na poupança) e o botão de inscrição.
 
 ### Short
 - **Título:** `R$ 500 por mês: quanto vira em 20 anos? #jurosCompostos #investimentos`
 - **Descrição:** `R$ 500 por mês em 5, 10 e 20 anos, com taxa de exemplo de 0,8% ao mês, sem descontar o imposto. A cena de abertura foi criada com IA.` + `https://calculosonline.com.br/calculadora/juros-compostos?utm_source=youtube&utm_medium=short&utm_campaign=v6-500-por-mes`
-- **Comentário fixado:** `Simule o seu em https://calculosonline.com.br/calculadora/juros-compostos`
+- **Comentário fixado:** `Simule o seu em https://calculosonline.com.br/calculadora/juros-compostos?utm_source=youtube&utm_medium=short&utm_campaign=v6-500-por-mes`
 - **Vídeo relacionado:** a V6 normal. **Conteúdo alterado ou sintético: Sim.**
 
 ---
@@ -178,4 +186,14 @@ descartado. As moedas têm um relevo leve, sem número nem letra legível. Viera
 
 - 18/12: texto, números e prompt escritos. Texto aprovado (*"textos aprovados"*), voz gerada (normal 972
   caracteres, 8 falas, ~64 s; Short 257, 5 falas, ~17 s) e taxa em porcentagem pronta (v0.58.1). Post escrito (F104) e
-  clipes aprovados. **Falta:** Paulo ouvir a voz → deploy → gravação → montagem → thumbnail → publicar → vídeo no post e em `videos.ts`.
+  clipes aprovados. Deploy feito em 18/12. Voz aprovada em 19/12.
+- 19/12, **gravação em produção** (v0.59.0, analytics bloqueados): sondas 11:35 e 12:03; normal 12:04–12:05 e, a final, 12:21–12:23; Short
+  12:05–12:06 e, a final, 12:16–12:17.
+  - **Normal:** `ferramentas/v6/` → `~/Vídeos/calculosonline/calculosonline-v6/v6-final-voz.mp4` (1920×1080, **1:21**, −15,8 LUFS).
+  - **Short:** `ferramentas/v6-short/` → `~/Vídeos/calculosonline/calculosonline-v6-short/v6-short-final-voz.mp4` (1080×1920, **24 s**, 10 legendas).
+  - **Thumbnail:** `~/Vídeos/calculosonline/calculosonline-v6/v6-thumbnail.png`.
+  - Quadros conferidos: valores iguais aos do roteiro, nenhum nome de banco. Links com UTM: 200 e `canonical` limpo.
+  - **Falha do site vista na gravação:** na "Evolução mês a mês", ao rolar, o título "Mês" some atrás dos números da 1ª coluna (o
+    `thead` fixo não tem `z-index`; `packages/ui/src/CalculatorResult/index.tsx:397`). Aparece de 0:44 a 0:52. Corrigida na v0.59.1;
+    **regravar a normal depois do deploy** (o Short não mostra a tabela).
+  - **Falta:** publicar (Paulo) → vídeo no post e em `videos.ts`.

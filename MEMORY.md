@@ -16,22 +16,36 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **19/12/2026 — v0.59.1: título da tabela mês a mês e data dos vídeos; testes ok (Paulo, 19/12), aguardando o deploy.** O Search
+  Console avisou por e-mail (não crítico) que o `uploadDate` dos vídeos ia sem hora e sem fuso. Vídeo novo entra em `videos.ts` com
+  **data, hora e fuso de Brasília** (`2026-12-01T23:10:27-03:00`), lidos no `uploadDate` da página pública do YouTube, que vem no
+  fuso do Pacífico. **Depois do deploy:** conferir em produção, regravar a V6 normal, IndexNow das 5 páginas com vídeo, sitemap e
+  inspeção.
+- **19/12/2026 — V6 e V7 do canal prontas (normal, Short e thumbnail); falta o Paulo publicar.** Arquivos, capítulos e textos nos
+  roteiros. **Publicar a V7 antes da tabela nova do INSS (~12/01).** Publicadas, entram em `videos.ts` e nos posts
+  (`quanto-rende-500-reais-por-mes` e `direitos-trabalhistas-na-demissao-guia-completo`). **Acessos meus em produção** em 19/12, das
+  11:06 às 12:23, com GA4, Clarity e Vercel bloqueados. A V6 normal será **regravada depois do
+  deploy da v0.59.1** (o título "Mês" da tabela some na gravação atual, de 0:44 a 0:52).
 - **18/12/2026 — V6 e V7 do canal: textos aprovados e voz gerada (Paulo: *"textos aprovados, pode gerar a voz e corrigir os
-  juros compostos"*); falta ele ouvir.** Roteiros `docs/roteiros/v6-500-por-mes.md` e `v7-demissao-acordo-ou-pedido.md`; 2.671
+  juros compostos"*); voz aprovada em 19/12.** Roteiros `docs/roteiros/v6-500-por-mes.md` e `v7-demissao-acordo-ou-pedido.md`; 2.671
   caracteres, saldo do ElevenLabs antes: 20.390. Pela primeira vez neste canal, um **clipe de IA da Higgsfield** na abertura, no
   processo da V7 do Recibo Fácil (o Paulo gera, o assistente confere). **A V7 pode ser gravada já, e precisa sair antes da
-  tabela nova do INSS (~12/01).** A V6 espera o deploy (v0.58.1 + v0.59.0).
+  tabela nova do INSS (~12/01).** O deploy da V6 (v0.58.1 + v0.59.0) saiu em 18/12.
   Post da V6 escrito (F104, `quanto-rende-500-reais-por-mes`). **Os 4 clipes da Higgsfield foram conferidos e aprovados** em 18/12;
   trechos escolhidos nos roteiros.
-- **18/12/2026 — juros compostos com a taxa em % (v0.58.1), testes ok (Paulo); falta o deploy.** Ficou fora da F84:
+- **18/12/2026 — juros compostos com a taxa em % (v0.58.1), no ar em 18/12.** Commit `1a60c8e`. Ficou fora da F84:
   quem digitava `1` recebia 100% ao mês. Link antigo (`taxaJuros`) é convertido. **Empréstimo e financiamento ainda pedem
-  decimal**; a V8 (Price ou SAC) vai precisar deles em %. Depois do deploy: IndexNow e sitemap com `juros-compostos`.
+  decimal**; a V8 (Price ou SAC) vai precisar deles em %. IndexNow e sitemap: ver o deploy na F73, abaixo.
 
-- **18/12/2026 — F73: calculadora de horas (v0.58.0), testes ok (Paulo); falta o deploy.**
+- **18/12/2026 — F73: calculadora de horas (v0.58.0), no ar em 18/12, com os juros compostos e a F104 (v0.59.0).** Commits `9007594`, `1a60c8e` e `9e05875`.
+  Conferido em produção às 23:58, no PC e no celular (três modos, link antigo dos juros, chips novos, post). Em 19/12 às 00:01:
+  IndexNow 200 de 8 URLs e sitemap reenviado (53 URLs). Inspeção: indexadas `hora-extra` (rastreada em 29/10), `datas` (06/12),
+  `juros-compostos` (10/12) e `seguro-desemprego` (17/12); **o Google ainda não conhece** `horas`, `abono-salarial` e
+  `aposentadoria`; o post está "detectado, não indexado". Rever a inspeção no próximo deploy.
   Paulo: *"Faça a F73 e na sequencia os videos V6 e V7 [...] E sim inclua o F103"*. Três modos numa página só: somar e
   subtrair, tempo entre dois horários, hora ↔ decimal. A condição registrada em 23/09 (só gastar a F73 se a cauda de datas
   respondesse) foi superada pela decisão do Paulo e pelos cliques de "somar horas" que a hora extra já recebia (F102).
-  Depois do deploy: IndexNow (`horas`, `hora-extra`, `datas`), sitemap e inspeção. O texto do Excel se apoia no artigo da
+  O texto do Excel se apoia no artigo da
   Microsoft lido pelo resultado da busca (o site não abre pelo leitor daqui). **Achado:** pela regra do
   `quick-add-cobertura.spec.ts`, 6 campos de F99–F101 estão sem chip (abono, aposentadoria, seguro-desemprego); o Paulo
   rodou os testes (165 passaram, 2 falharam: esta e um localizador ambíguo do `calculadora-horas.spec.ts`) e as duas foram
