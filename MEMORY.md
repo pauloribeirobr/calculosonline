@@ -16,6 +16,9 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **19/12/2026 — Raio-X ampliado e acesso à DataForSEO** (pedido do Paulo em outra sessão; revisado e commitado a pedido dele). As
+  regras estão no `AGENTS.md` (dois canais, palavras propostas, concorrentes, backlinks). Acesso conferido em 19/12: saldo de
+  US$ 50,81, sem gasto. **Falta no código, se o Paulo pedir:** GSC por aparelho no `semana.mjs`, SERP de celular e backlinks.
 - **19/12/2026 — V6 e V7 do canal publicadas pelo Paulo.** V7: normal `8GQldLGF82M` (13:24), Short `Dwj9HUBsrH8` (13:27), no post
   `direitos-trabalhistas-na-demissao-guia-completo` (v0.59.2). V6: normal `aC4voGhk6CQ` (16:18, a regravada na v0.59.1), Short
   `02y_llA-sr4` (16:29), no post `quanto-rende-500-reais-por-mes` (v0.59.3). **As duas versões no ar**, conferidas em produção às

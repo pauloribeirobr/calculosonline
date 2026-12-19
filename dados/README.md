@@ -24,6 +24,7 @@ mapa de calor do Clarity continuam manuais.
 | `node dados/clarity-dias.mjs [--de …] [--ate …]` | Traz a coleta diária do servidor (rsync) e resume: dia a dia × GA4, aparelho, canal, atrito por página (não gasta chamada) |
 | `node dados/palavras-chave.mjs` | Lista de palavras-chave da concorrência (fixas + GSC de 90 dias) em `dados/leituras/palavras-chave.json` (uma vez por mês) |
 | `node dados/serp.mjs [--so "a,b"]` | Top 10 do Google Brasil de cada palavra, pelo Serper (1 crédito por palavra; uma rodada por dia) |
+| `node dados/dataforseo.mjs` | Confere o acesso à DataForSEO e mostra o saldo, sem gastar |
 | `node dados/sitemap-gsc.mjs [--listar]` | **Depois do deploy:** reenvia o `sitemap.xml` ao Search Console e mostra o estado (último envio, última leitura, URLs, erros); `--listar` só lê. Pede o token próprio (escopo `webmasters`) |
 | `node dados/ga4-dimensoes.mjs [--listar]` | Cadastra no GA4 as dimensões personalizadas `calculator_slug`, `error_fields` e `resource_url` (só as que faltam) e lista as da propriedade; `--listar` só lê. Pede o token próprio (escopo `analytics.edit`) |
 | `node dados/autorizar.mjs` | Token OAuth próprio deste projeto (GA4 leitura e cadastro de dimensões; Search Console leitura e reenvio de sitemap). Necessário para o `sitemap-gsc.mjs` e o `ga4-dimensoes.mjs`; o do Recibo Fácil é só leitura |
@@ -53,6 +54,10 @@ funciona. O único uso de escrita é o reenvio do sitemap: nada aqui apaga sitem
 **Serper: nada a fazer.** `SERPER_CHAVE` é da conta e vem do `~/.config/recibofacil/dados.env`. O saldo é **dividido com o
 Recibo Fácil** (2.418 créditos em 17/11/2026, e o boletim de lá gasta ~81 por semana): a rodada daqui fica fora do boletim
 por padrão (`--serp` liga) e tem teto de 120 por rodada.
+
+**DataForSEO (19/12/2026): nada a fazer.** `DATAFORSEO_LOGIN` e `DATAFORSEO_SENHA` (a senha da API, não a de entrar no site) são da
+conta e vêm do `~/.config/recibofacil/dados.env`. É pago por uso, com saldo dividido entre os projetos (US$ 50,81 em 19/12/2026).
+O cliente é o `lib/dataforseo.mjs`, igual ao do Recibo Fácil: mudou num, copiar para os outros.
 
 **PageSpeed e BWT (Raio-X): nada a fazer.** `PAGESPEED_CHAVE` (Google Cloud, projeto `recibofacil-dados`, chave restrita à
 PageSpeed Insights API; o token OAuth não serve) e `BWT_CHAVE` (bing.com/webmasters → Configurações → Acesso à API) estão

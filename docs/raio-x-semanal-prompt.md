@@ -67,6 +67,11 @@ seções e o mesmo ritual do projeto Calculos Online. O modelo completo (código
 1. Rodar `node dados/semana.mjs --serp`.
 2. Ler junto o que é manual (Desempenho de IA do BWT, mapa de calor do Clarity). Faltando, me pedir com o passo a passo.
 3. Entrar nos concorrentes que estão acima (seção 6) para entender o que fazem bem, validar e pensar em melhorias.
+   Desde 19/12/2026, com cinco blocos (o detalhe está no AGENTS.md do Calculos Online, "Raio-X ampliado"): (a) a nossa
+   posição no GSC separada por aparelho (computador × celular); (b) palavra nova só vira proposta com volume (Semrush),
+   top 10 (Serper) e GSC conferidos; (c) o que cada concorrente tem de diferente; (d) de onde vêm os backlinks deles e os
+   indícios de link pago; (e) proposta com métrica e data, no acompanhamento.json. Custo: primeiro o que é grátis, depois
+   o que já está pago; API paga por uso (DataForSEO) ou assinatura nova só com a minha decisão.
 4. Escrever a seção 10: o que os números dizem (números absolutos junto das porcentagens: volume pequeno engana), até 5
    mudanças com hipótese, métrica, linha de base e data de leitura, a manutenção da vez e 1 a 5 possibilidades novas.
    Mudança aprovada entra em `acompanhamento.json`.

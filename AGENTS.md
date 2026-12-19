@@ -238,6 +238,47 @@ Raio-X semanal e execute"*). Pedido como "faça o Raio-X" (ou "avaliação seman
 O prompt para replicar o Raio-X nos outros projetos está em
 [`docs/raio-x-semanal-prompt.md`](docs/raio-x-semanal-prompt.md).
 
+**Raio-X ampliado: dois canais, palavras propostas, concorrentes e backlinks**
+(19/12/2026). Pedido do Paulo (pelo chat do Claude, fora deste repositório, para
+todos os projetos com Raio-X), com a regra *"preferência de custo mais baixo"*.
+Detalha o passo 3 acima e não muda os limites do passo 4:
+1. **Os dois canais (computador e celular).** A nossa posição sai do GSC separada
+   por aparelho (dimensão `device`), por página e por consulta: é grátis e é a API
+   que o boletim já usa. Quem aparece acima: o Serper só devolve computador; para
+   o celular, conferência manual do Paulo ou uma API de SERP que aceite aparelho.
+   No Bing (de onde vem a maior parte do tráfego), a leitura segue a do BWT.
+2. **Palavras-chave propostas.** Palavra nova (calculadora, página ou ideia da
+   seção 10) só vira proposta depois de três checagens: volume e dificuldade
+   (Semrush, export do Paulo), quem está no top 10 (Serper) e se o site já aparece
+   para ela no GSC e no BWT. Sem volume medido, dizer que a demanda não foi
+   validada.
+3. **Entrar nos concorrentes.** Em quem está acima: o que a página tem que a nossa
+   não tem (campos da calculadora, memória de cálculo, tabela do ano, perguntas
+   respondidas, dados estruturados, anúncios). Fica em `docs/concorrentes/`, nunca
+   no site.
+4. **Backlinks e links pagos.** Para os mesmos concorrentes: de quais domínios vêm
+   os links, com qual âncora e para qual página; e os **indícios** de link pago
+   (`rel="sponsored"`, seção de publieditorial, portal que vende pacote, a mesma
+   âncora em vários portais na mesma época). Nenhuma fonte marca um link como
+   pago: escrever "indício", com o motivo. Fonte de hoje: export de backlinks do
+   Semrush, que o Paulo põe em `gsc/`. Registrar em `docs/concorrentes/`.
+5. **Propor e monitorar.** As propostas seguem a seção 10 (hipótese, métrica, linha
+   de base, data de leitura) e entram no `acompanhamento.json`; a posição por
+   aparelho das palavras mexidas entra na leitura.
+
+**Custo, nesta ordem:** (a) o que é grátis e já está ligado (GSC, BWT, ler a página
+do concorrente); (b) o que já está pago (crédito do Serper, Semrush do Paulo por
+export); (c) pago por uso, por último: DataForSEO (SERP com `device: mobile`,
+volume de palavras e backlinks; sem mensalidade, recarga mínima de US$ 50). Conta
+aberta pelo Paulo em 19/12/2026, com saldo dividido entre os projetos;
+`node dados/dataforseo.mjs` mostra o saldo sem gastar. Assinatura nova (conector do Semrush,
+Ahrefs) não entra sem decisão dele.
+**O que falta no código (cadastrar como F quando o Paulo pedir):** o
+`dados/semana.mjs` ainda não separa o GSC por aparelho (conferido em 19/12/2026), e
+não existe leitura de backlinks nem de SERP de celular (da DataForSEO só há o
+acesso e o saldo). Até lá, o bloco 1 sai por
+consulta à API do GSC feita na sessão, e o bloco 4, por export manual.
+
 **Ciclo "avalie / leia a pasta gsc".** Desde o F89, começa pelo boletim da API
 (acima), e a pasta `gsc/` fica para o que a API não cobre. Paulo põe exports de
 BWT, Semrush e mapas de calor do Clarity (e, antes do F89, de GSC e GA4) em `gsc/`
