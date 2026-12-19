@@ -25,6 +25,9 @@ for (const { caminho, video } of PAGINAS) {
       expect(obj, 'sem VideoObject').toBeTruthy()
       expect(obj.name).toBe(VIDEOS[video].titulo)
       expect(obj.uploadDate).toBe(VIDEOS[video].publicado)
+      // Data, hora e fuso: só a data gera aviso no Search Console (19/12/2026).
+      expect(obj.uploadDate).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/)
+      expect(Number.isNaN(Date.parse(obj.uploadDate))).toBe(false)
       expect(obj.embedUrl).toBe(`https://www.youtube.com/embed/${video}`)
       expect(obj.thumbnailUrl[0]).toContain(video)
       expect(obj.duration).toMatch(/^PT(\d+M)?\d+S$/)

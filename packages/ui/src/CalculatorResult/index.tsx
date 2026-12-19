@@ -394,7 +394,8 @@ export function CalculatorResult({
           </summary>
           <div className="max-h-96 overflow-auto border-t border-gray-100">
             <table className="w-full border-separate border-spacing-0 text-xs tabular-nums sm:text-sm">
-              <thead className="sticky top-0 bg-gray-50 text-gray-600">
+              {/* z-[1]: sem ele, a 1ª coluna fixa do corpo cobre o título "Mês" ao rolar. Abaixo do z-10 do menu do site. */}
+              <thead className="sticky top-0 z-[1] bg-gray-50 text-gray-600">
                 <tr>
                   {evolucao.colunas.map((coluna) => (
                     <th

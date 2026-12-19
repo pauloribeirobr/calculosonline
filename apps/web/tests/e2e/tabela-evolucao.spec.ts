@@ -24,6 +24,24 @@ test.describe('F86 — tabela de evolução', () => {
     await expect(tabela.locator('tbody tr').last()).toContainText('11.126,12')
   })
 
+  test('ao rolar a tabela, o título da 1ª coluna continua visível', async ({ page }) => {
+    await page.goto(
+      `/calculadora/juros-compostos?d=${encodeShareData({ principal: 0, taxa: 0.8, periodoTaxa: 'mensal', prazoMeses: 240, aporteMensal: 500 })}`,
+    )
+    const tabela = await abrirTabela(page, /Evolução mês a mês/)
+    await tabela.locator('tbody tr').nth(150).scrollIntoViewIfNeeded()
+    // O elemento que o visitante vê no lugar do título: antes era o número do mês, que passava por cima.
+    const noTopo = await tabela
+      .locator('thead th')
+      .first()
+      .evaluate((th) => {
+        const r = th.getBoundingClientRect()
+        const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return el?.closest('th, td')?.textContent
+      })
+    expect(noTopo).toBe('Mês')
+  })
+
   test('Financiamento SAC de 120 meses: uma linha por parcela, saldo final zerado', async ({
     page,
   }) => {
