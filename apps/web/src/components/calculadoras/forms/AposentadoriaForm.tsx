@@ -3,7 +3,11 @@
 import { z } from 'zod'
 import { CalculatorForm } from '@calculosonline/ui'
 import { calcularAposentadoria } from '@calculosonline/core/trabalhista'
-import { QUICK_ADD_SALARIO } from '@/lib/quickAddPresets'
+import {
+  QUICK_ADD_IDADE,
+  QUICK_ADD_MESES_RESTANTES,
+  QUICK_ADD_SALARIO,
+} from '@/lib/quickAddPresets'
 import type { FormProps } from './types'
 
 // F101 — aposentadoria por idade do INSS. Escolhas em `radio`, não em `select` (o `<select>` nativo é o que sobra de
@@ -56,6 +60,7 @@ export function AposentadoriaForm({ onResult, onError, isLoading, sharedData, au
           type: 'stepper',
           suffix: 'anos',
           max: 60,
+          quickAdd: QUICK_ADD_IDADE,
           hint: 'Está no extrato do Meu INSS (CNIS). Conta todo período com contribuição, com ou sem carteira',
         },
         mesesContribuicao: {
@@ -63,6 +68,7 @@ export function AposentadoriaForm({ onResult, onError, isLoading, sharedData, au
           type: 'stepper',
           suffix: 'meses',
           max: 11,
+          quickAdd: QUICK_ADD_MESES_RESTANTES,
         },
         mediaSalarios: {
           label: 'Média dos salários de contribuição',

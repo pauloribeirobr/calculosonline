@@ -3,7 +3,7 @@
 import { z } from 'zod'
 import { CalculatorForm } from '@calculosonline/ui'
 import { calcularAbonoSalarial } from '@calculosonline/core/trabalhista'
-import { QUICK_ADD_SALARIO } from '@/lib/quickAddPresets'
+import { QUICK_ADD_MESES_DO_ANO, QUICK_ADD_SALARIO } from '@/lib/quickAddPresets'
 import type { FormProps } from './types'
 
 // F100 — abono salarial 2027 (ano-base 2025). PIS e mês de nascimento em `radio`, não em `select`
@@ -42,6 +42,7 @@ export function AbonoSalarialForm({
           type: 'stepper',
           suffix: 'meses',
           max: 12,
+          quickAdd: QUICK_ADD_MESES_DO_ANO,
           hint: '15 dias ou mais contam como mês inteiro',
         },
         mediaMensal: {

@@ -3,7 +3,7 @@
 import { z } from 'zod'
 import { CalculatorForm } from '@calculosonline/ui'
 import { calcularSeguroDesemprego } from '@calculosonline/core/trabalhista'
-import { QUICK_ADD_SALARIO } from '@/lib/quickAddPresets'
+import { QUICK_ADD_MESES_SEGURO, QUICK_ADD_SALARIO } from '@/lib/quickAddPresets'
 import type { FormProps } from './types'
 
 // F99 — seguro-desemprego. A solicitação é `radio`, não `select`: o `<select>`
@@ -49,12 +49,14 @@ export function SeguroDesempregoForm({
           label: 'Penúltimo salário',
           prefix: 'R$',
           type: 'currency',
+          quickAdd: QUICK_ADD_SALARIO,
           hint: 'Deixe em branco se for igual ao último',
         },
         salario3: {
           label: 'Antepenúltimo salário',
           prefix: 'R$',
           type: 'currency',
+          quickAdd: QUICK_ADD_SALARIO,
           hint: 'Deixe em branco se for igual ao último',
         },
         mesesTrabalhados: {
@@ -62,6 +64,7 @@ export function SeguroDesempregoForm({
           type: 'stepper',
           suffix: 'meses',
           max: 36,
+          quickAdd: QUICK_ADD_MESES_SEGURO,
           hint: '15 dias ou mais contam como mês inteiro',
         },
         solicitacao: {

@@ -282,6 +282,29 @@ export const blogRegistry: PostBlog[] = [
     calculadorasRelacionadas: ['cdb', 'tesouro-reserva', 'poupanca'],
     tempoLeituraMin: 5,
   },
+  {
+    // F104: post associado à V6 do canal. O vídeo entra no texto depois de publicado.
+    slug: 'quanto-rende-500-reais-por-mes',
+    titulo: 'Quanto rendem R$ 500 por mês em 5, 10 e 20 anos',
+    tituloSeo: 'Quanto Rendem R$ 500 por Mês em 5, 10 e 20 Anos',
+    descricao:
+      'Quanto viram R$ 500 por mês em 1, 5, 10 e 20 anos, com três taxas e na poupança. Veja quando os juros passam o que você guardou e o peso do imposto e da inflação.',
+    resumo:
+      'Com taxa de 0,8% ao mês, R$ 500 por mês viram R$ 100.108,73 em 10 anos e R$ 360.565,61 em 20. Veja a conta ano a ano, na poupança e em dinheiro de hoje.',
+    dataPublicacao: '2026-12-18',
+    dataAtualizacao: '2026-12-18',
+    palavrasChave: [
+      'quanto rende 500 reais por mês',
+      'investir 500 reais por mês',
+      '500 reais por mês durante 10 anos',
+      '500 reais por mês na poupança',
+      'guardar 500 reais por mês',
+      'juros compostos com aporte mensal',
+    ],
+    calculadoraPrincipal: 'juros-compostos',
+    calculadorasRelacionadas: ['poupanca', 'cdb', 'tesouro-direto'],
+    tempoLeituraMin: 4,
+  },
 ]
 
 export function findPost(slug: string): PostBlog | undefined {

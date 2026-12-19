@@ -34,7 +34,7 @@ test.describe('cluster trabalhista — rotas e listagem', () => {
     await page.goto('/blog')
     await expect(page.getByRole('article')).toHaveCount(blogRegistry.length)
     // 5 do F22/F60 + 1 do F65 (salário depois das férias) + 1 do F95 (poupança) + 1 do F98 (CDB ou Tesouro Selic).
-    expect(blogRegistry).toHaveLength(8)
+    expect(blogRegistry).toHaveLength(9)
   })
 
   test('o sitemap inclui os 4 posts novos', async ({ page }) => {

@@ -46,6 +46,29 @@ export const QUICK_ADD_MESES: QuickAddButton[] = [
   { label: '+60', value: 60 },
 ]
 
+/**
+ * Meses em campo de faixa curta (18/12/2026): o chip DEFINE o valor. Somando, "+6" num campo que já
+ * abre em 12 de no máximo 12 não faria nada.
+ */
+export const QUICK_ADD_MESES_RESTANTES: QuickAddButton[] = [
+  { label: '3', value: 3, modo: 'definir', titulo: '3 meses' },
+  { label: '6', value: 6, modo: 'definir', titulo: '6 meses' },
+  { label: '9', value: 9, modo: 'definir', titulo: '9 meses' },
+]
+
+export const QUICK_ADD_MESES_DO_ANO: QuickAddButton[] = [
+  ...QUICK_ADD_MESES_RESTANTES,
+  { label: '12', value: 12, modo: 'definir', titulo: 'O ano inteiro' },
+]
+
+/** Os pontos em que muda o direito ou o número de parcelas do seguro-desemprego. */
+export const QUICK_ADD_MESES_SEGURO: QuickAddButton[] = [
+  { label: '6', value: 6, modo: 'definir', titulo: '6 meses' },
+  { label: '9', value: 9, modo: 'definir', titulo: '9 meses' },
+  { label: '12', value: 12, modo: 'definir', titulo: '12 meses' },
+  { label: '24', value: 24, modo: 'definir', titulo: '24 meses' },
+]
+
 export const QUICK_ADD_DIAS: QuickAddButton[] = [
   { label: '+1', value: 1 },
   { label: '+5', value: 5 },
