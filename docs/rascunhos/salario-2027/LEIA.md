@@ -27,7 +27,8 @@ decreto**, junto com o passo 4 do `docs/virada-2027.md`.
    se o decreto não fechar com a conta, **parar** e escrever a linha 2027 só com o que o decreto diz),
    `⟦CONTA_2027⟧` (1.621 × 1,0489 × (1 + ganho), com centavos), `⟦EXEMPLO_HORA⟧` (88 × horário).
 3. Pelo motor, **depois de `TABELAS_2027` entrar** (passo 1 do `virada-2027.md`): `⟦ABONO_6⟧` e `⟦ABONO_1⟧`
-   (`valorAbonoSalarial`), `⟦DAS_INSS⟧`, `⟦DAS_COMERCIO⟧`, `⟦DAS_SERVICOS⟧`, `⟦DAS_AMBOS⟧` (calculadora do DAS MEI).
+   (`valorAbonoSalarial`), `⟦DAS_INSS⟧`, `⟦DAS_COMERCIO⟧`, `⟦DAS_SERVICOS⟧`, `⟦DAS_AMBOS⟧` (calculadora do DAS MEI, com o R$ 1 de CBS e IBS
+   que o motor soma desde 01/01/2027, F103: calcular com data de 2027).
 4. `⟦TETO_INSS_CELULA⟧` = "Sai em janeiro". Apagar os comentários `{/* ETAPA 2 ... */}` só no dia da portaria
    (deixar até lá: são o roteiro da etapa 2).
 5. Reler a Receita (`gov.br/receitafederal/.../tabelas/2027`, que dava 404 em 17/12) e o Planalto: se saiu lei que mexe
@@ -122,7 +123,7 @@ test.describe('Post salário mínimo, INSS e IRRF 2027', () => {
       expect(texto, valor).toContain(valor)
     }
     const main = page.locator('main')
-    for (const href of ['l14663', 'l15077', 'lcp200', 'd12797', 'l15270', 'sidra.ibge.gov.br', 'l8212cons', 'del5452']) {
+    for (const href of ['l14663', 'l15077', 'lcp200', 'd12797', 'l15270', 'lcp214', 'lcp238', 'sidra.ibge.gov.br', 'l8212cons', 'del5452']) {
       await expect(main.locator(`a[href*="${href}"]`).first(), href).toBeAttached()
     }
   })

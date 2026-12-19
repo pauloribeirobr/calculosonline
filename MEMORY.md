@@ -16,6 +16,20 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **18/12/2026 — F103: MEI 2027 no DAS (v0.57.0), testes ok (Paulo), aguardando deploy.** Teto de R$ 110 mil, até 2
+  empregados e R$ 1,00 de CBS/IBS, que entram sozinhos em 01/01. **Decisão do Paulo:** manter ICMS e ISS por atividade,
+  com aviso, até o PGMEI de janeiro mostrar a guia (a lei nova não repete a separação; o anexo traz total de R$ 7,00).
+  Fontes: LC 238 e LC 214 no Planalto; a Resolução CGSN 196 tem link da Receita; a **195 e a 198 foram lidas só no
+  LegisWeb** (o DOU não responde daqui), e a página cita o ministério e a Secom no lugar delas. O aumento do teto depende
+  de a renúncia estar no Orçamento (LC 238, art. 3º): o relatório da receita da CMO diz que os R$ 1,6 bi já constavam da
+  proposta de 2027; falta a sanção da LOA. **Para o F90 (CBS/IBS):** já existe alíquota oficial de 2027, 10,5%
+  ([Resolução do Senado 61/2026](https://www2.camara.leg.br/legin/fed/ressen/2026/resolucao-61-10-dezembro-2026-800467-publicacaooriginal-182479-pl.html));
+  o piloto da Receita devolvia 11,3% em 18/12, então não serve de fonte.
+
+- **18/12/2026 — DAS MEI: totais da tabela corrigidos (v0.56.1), no mesmo commit da F103, aguardando deploy.** Estavam no ar com o mínimo
+  de 2025 (R$ 76,90/80,90/81,90) desde a F64; o certo é R$ 82,05/86,05/87,05. O motor não mudou. O `das-mei.spec.ts`
+  novo compara texto e calculadora, aqui e na `margem-lucro`, para a troca do mínimo em 2027 não repetir o erro.
+
 - **18/12/2026 — F102: hora extra com soma dia a dia (v0.56.0), no ar em 18/12 às 00:32** (seção, campo e `llms.txt`
   conferidos em produção; IndexNow 200; sitemap reenviado; inspeção: indexada, último rastreamento em 29/10). Commit
   `8f8829f`; core 748/748, e2e 73/73 + mobile 2/2. Paulo: *"sim, faça a soma dia a dia na

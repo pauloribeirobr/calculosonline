@@ -588,7 +588,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'dasMei',
     fonteJuridica: 'LC 123/2006 art. 18-A | Resolução CGSN 140/2018',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-18',
     palavrasChave: ['DAS MEI', 'calcular MEI', 'imposto MEI', 'boleto MEI 2026'],
     dataset: {
       nome: 'Valores do DAS MEI 2026',
@@ -830,7 +830,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'negocios',
     icone: 'margemLucro',
     fonteJuridica: 'Contabilidade de custos',
-    dataAtualizacao: '2026-01-01',
+    dataAtualizacao: '2026-12-18',
     palavrasChave: [
       'margem de lucro',
       'calcular markup',

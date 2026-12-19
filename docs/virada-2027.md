@@ -39,7 +39,15 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
    reais para quem ganha perto do mínimo). A alternativa é segurar `TABELAS_2027` até a portaria; o DAS MEI e o piso de
    contribuição do autônomo ficariam com o mínimo de 2026 em janeiro.
 2. Teste em `tabelas.test.ts`: salário mínimo de 2027 = valor do decreto; `getTabelasVigentes` em 31/12 e 01/01.
-3. **DAS MEI** (5% do mínimo + ICMS/ISS): `das-mei.mdx` (4 linhas com 2026, 2 valores de tabela), título e FAQ.
+3. **DAS MEI** (5% do mínimo + ICMS/ISS): `das-mei.mdx` (4 linhas com 2026, 2 valores de tabela), título e FAQ; e a faixa do DAS em
+   `margem-lucro.mdx`. **O teto (R$ 110 mil) e o R$ 1,00 de CBS/IBS entram sozinhos em 01/01/2027** (`REGRAS_MEI`, F103),
+   sem esperar o decreto; o aviso de mínimo provisório sai sozinho com `TABELAS_2027`. Trocar à mão: o exemplo de "Quanto
+   o DAS aumenta em 2027" (R$ 83,05 e R$ 87,05, com o mínimo de 2026), que o `das-mei.spec.ts` compara com a calculadora
+   e acusa quando `TABELAS_2027` entrar; a tabela "Composição do DAS" (nova linha de CBS + IBS); e a faixa da
+   `margem-lucro.mdx`, que o teste só confere em 2026.
+   **Conferir no PGMEI de janeiro** se ICMS e ISS seguem por atividade: a redação nova não traz "caso seja contribuinte"
+   e o anexo mostra um total único de R$ 7,00. Se seguirem, tirar o aviso do motor e da página; se não, corrigir o motor.
+   Em março, tirar o prazo de 29/01 ("Passei de R$ 81 mil em 2026").
 4. **Post "Salário mínimo, INSS e IRRF 2027: o que muda no seu salário"** (possibilidade 1 do Raio-X de 17/12, aprovada):
    escrito em 17/12 e guardado em `docs/rascunhos/salario-2027/`. Seguir a etapa 1 do `LEIA.md` (preencher os `⟦...⟧`
    do decreto e do motor, copiar para `content/blog/`, entrada no `blogRegistry`, e2e). A etapa 2 é no dia da portaria

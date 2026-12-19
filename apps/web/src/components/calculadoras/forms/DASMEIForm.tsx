@@ -42,7 +42,7 @@ export function DASMEIForm({ onResult, onError, isLoading, sharedData, autoSubmi
           label: 'Faturamento anual (opcional)',
           prefix: 'R$',
           type: 'currency',
-          hint: 'Para verificar se está dentro do teto MEI (R$ 81.000)',
+          hint: 'Para verificar se está dentro do teto do MEI (R$ 81.000 em 2026 e R$ 110.000 em 2027)',
           quickAdd: QUICK_ADD_VALOR_GRANDE,
         },
       }}
