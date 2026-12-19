@@ -66,6 +66,14 @@ export const VIDEOS: Record<string, VideoCanal> = {
     publicado: '2026-12-01T23:10:27-03:00',
     duracaoSeg: 99,
   },
+  '8GQldLGF82M': {
+    id: '8GQldLGF82M',
+    titulo: 'Pedir demissão, acordo ou ser demitido: quanto muda no acerto',
+    descricao:
+      'O mesmo salário, o mesmo tempo de casa e quatro motivos de saída: quanto a empresa paga em cada um, o que acontece com o FGTS e quem tem seguro-desemprego.',
+    publicado: '2026-12-19T13:24:24-03:00',
+    duracaoSeg: 96,
+  },
 }
 
 export function findVideo(id: string): VideoCanal | undefined {

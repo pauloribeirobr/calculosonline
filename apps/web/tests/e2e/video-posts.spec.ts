@@ -13,6 +13,7 @@ const PAGINAS = [
   { caminho: '/blog/salario-depois-das-ferias-por-que-vem-menor', video: '7Zc5sA6v814' },
   { caminho: '/blog/quanto-rende-10-mil-na-poupanca', video: 'Ec3WmirIR6o' },
   { caminho: '/blog/cdb-ou-tesouro-selic-qual-rende-mais', video: 'UkTZi0jeLqY' },
+  { caminho: '/blog/direitos-trabalhistas-na-demissao-guia-completo', video: '8GQldLGF82M' },
   { caminho: '/calculadora/tesouro-reserva', video: 'kSFT8qBrfqA' },
 ]
 

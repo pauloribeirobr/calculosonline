@@ -3,7 +3,7 @@
 **Página:** https://calculosonline.com.br/calculadora-trabalhista-completa (a rescisão sozinha está em `/calculadora/rescisao-trabalhista`)
 **Post associado (regra F93):** `direitos-trabalhistas-na-demissao-guia-completo` (mesmo exemplo, R$ 19.977,38)
 **Feature:** F91, pauta aprovada em 25/11/2026; roteiro a partir da F92.
-**Escrito em:** 18/12/2026, no molde da V5 | **Status:** ✅ texto aprovado em 18/12/2026; voz aprovada e vídeos prontos em 19/12, falta publicar
+**Escrito em:** 18/12/2026, no molde da V5 | **Status:** ✅ texto aprovado em 18/12/2026; voz aprovada e publicado em 19/12/2026
 
 Duas versões: **vídeo normal** (horizontal, ~1:40 + 10 s de tela final) e **Short** (vertical, ~30 s).
 O público é quem está pensando em sair do emprego, ou recebeu uma proposta de acordo.
@@ -199,4 +199,6 @@ descartado. Crachá, caneca e caixa sem nenhuma escrita.
   - **Thumbnail:** `~/Vídeos/calculosonline/calculosonline-v7/v7-thumbnail.png`.
   - Quadros conferidos: os quatro valores iguais aos do roteiro, nenhum dado pessoal nem nome de empresa. Links com UTM: 200 e
     `canonical` limpo. O painel "Se fosse demitido" e os saques são desenhados por cima, só no vídeo.
-  - **Falta:** publicar (Paulo) → vídeo no post e em `videos.ts`.
+  - **Publicado pelo Paulo em 19/12:** normal https://youtu.be/8GQldLGF82M (13:24:24), Short https://youtube.com/shorts/Dwj9HUBsrH8
+    (13:27:14). Conferidos na página pública: títulos, descrição, 7 capítulos e tags. A tela final saiu com a V4 (CDB ou Tesouro
+    Selic), e não com a V2 do roteiro. Vídeo no post e em `videos.ts` na v0.59.2.

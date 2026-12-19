@@ -187,6 +187,9 @@ test.describe('cluster trabalhista — os números vêm do motor', () => {
         // panorama do F58: salário 3.000, 5 anos
         'R$ 19.977,38', // o que a pessoa recebe de fato
         'R$ 41.128,78', // a soma ingênua, que não existe
+        'R$ 13.764,04', // acordo mútuo
+        'R$ 8.823,21', // pedido de demissão
+        'R$ 6.751,40', // justa causa
         'R$ 2.751,40',
         'R$ 4.000,00',
         'R$ 14.400,00',

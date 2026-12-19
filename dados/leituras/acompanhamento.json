@@ -161,6 +161,13 @@
       "base": "post novo: zero. Juros compostos: a tirar no Raio-X de 24/12, período anterior ao deploy",
       "leitura": "2027-02-18",
       "status": "no ar em 18/12 (conferidos em produção às 23:58); IndexNow 200 e sitemap reenviado em 19/12 às 00:01; inspeção: post detectado, não indexado; juros-compostos indexada (rastreada em 10/12)"
+    },
+    {
+      "entrega": "Canal: V7 (demissão, acordo ou pedido), publicada em 19/12; vídeo no post na v0.59.2",
+      "medir": "Visualizações do normal e do Short; sessões da campanha v7-demissao-ou-acordo; impressões do post direitos-trabalhistas-na-demissao-guia-completo com vídeo no GSC",
+      "base": "vídeo novo: zero. Post: a tirar no Raio-X de 24/12",
+      "leitura": "2027-01-16",
+      "status": "publicada; aguardando o deploy da v0.59.2"
     }
   ]
 }

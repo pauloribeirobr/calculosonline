@@ -12,7 +12,7 @@ e 6 Shorts com esta estrutura. Tudo o que vale lá vale aqui, salvo o que está 
 | V4 | CDB ou Tesouro Selic: qual rende mais com R$ 10 mil e com R$ 50 mil | `/calculadora/tesouro-direto` + `/calculadora/cdb` | [completo](v4-cdb-ou-tesouro-selic.md) (01/12/2026) | ✅ publicado em 01/12: [normal](https://youtu.be/UkTZi0jeLqY) · [Short](https://youtube.com/shorts/0S5-nrmfx6k). O gancho da pauta ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a virada fica perto de R$ 20 mil |
 | V5 | R$ 10 mil na poupança: quanto se deixa de ganhar em 1 ano | `/calculadora/poupanca` + `/calculadora/tesouro-direto` + `/calculadora/cdb` | [escrito](v5-poupanca-10-mil.md) (02/12/2026) | ✅ publicado em 03/12: [normal](https://youtu.be/Ec3WmirIR6o) · [Short](https://youtube.com/shorts/a1b_4DFpsj0). Post: `quanto-rende-10-mil-na-poupanca` |
 | V6 | R$ 500 por mês: quanto vira em 5, 10 e 20 anos | `/calculadora/juros-compostos` | [escrito](v6-500-por-mes.md) (18/12/2026) | ⏳ vídeo, Short e thumbnail prontos em 19/12; falta publicar |
-| V7 | Pedir demissão, acordo ou ser demitido: quanto muda no acerto | `/calculadora-trabalhista-completa` | [escrito](v7-demissao-acordo-ou-pedido.md) (18/12/2026) | ⏳ vídeo, Short e thumbnail prontos em 19/12; publicar antes da tabela nova do INSS (~12/01) |
+| V7 | Pedir demissão, acordo ou ser demitido: quanto muda no acerto | `/calculadora-trabalhista-completa` | [escrito](v7-demissao-acordo-ou-pedido.md) (18/12/2026) | ✅ publicado em 19/12/2026: normal `8GQldLGF82M`, Short `Dwj9HUBsrH8`; no post (v0.59.2) |
 
 ## Formato (o do Recibo Fácil, não mais o de slides)
 
@@ -113,8 +113,8 @@ comentário fixado. **Leitura em 28 dias:** visualizações no Studio e sessões
 um novo; o roteiro nomeia o post no cabeçalho. Publicado o vídeo, ele entra no registro `apps/web/src/lib/videos.ts`
 (título publicado, descrição, data com hora e fuso de Brasília, duração do arquivo final) e no post com `<VideoYouTube id="…" />`, que publica o
 `VideoObject` e só carrega o player no clique. Mapa até a V4: V1 → página `/calculadora/tesouro-reserva` ✅ (sem post; seção do IOF, 17/12); V2 → `decimo-terceiro-2026-quando-cai-e-quanto-voce-recebe` ✅; V3 → `salario-depois-das-ferias-por-que-vem-menor` ✅;
-V4 → `cdb-ou-tesouro-selic-qual-rende-mais` ✅ (F98, 17/12); V5 → `quanto-rende-10-mil-na-poupanca` ✅; V7 → `rescisao-por-acordo-mutuo-quanto-voce-recebe` ou
-`direitos-trabalhistas-na-demissao-guia-completo`.
+V4 → `cdb-ou-tesouro-selic-qual-rende-mais` ✅ (F98, 17/12); V5 → `quanto-rende-10-mil-na-poupanca` ✅; V7 →
+`direitos-trabalhistas-na-demissao-guia-completo` ✅ (19/12).
 
 **Entrega ao Paulo (regra de 01/12/2026):** quando o vídeo fica pronto, **todas** as informações de publicação vão
 coladas na resposta do chat, prontas para copiar: arquivos, título, descrição completa (com capítulos e link),

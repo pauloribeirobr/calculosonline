@@ -191,7 +191,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'Rescisão, 13º, férias e FGTS não são quatro contas independentes — a rescisão já embute três delas. Somar os quatro dá R$ 41.129 onde a pessoa recebe R$ 19.977. Veja o que realmente entra e o que é dupla contagem.',
     dataPublicacao: '2026-09-08',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'direitos trabalhistas na demissão',
       'calculadora trabalhista',
