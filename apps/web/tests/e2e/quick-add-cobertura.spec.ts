@@ -11,14 +11,20 @@ import path from 'node:path'
 // a varredura à mão: campo numérico novo sem `quickAdd` quebra o build.
 //
 // Campo que legitimamente não deve ter chip entra em `SEM_CHIP_POR_DECISAO`,
-// com o motivo — a lista vazia é a afirmação de que hoje não há exceção.
+// com o motivo.
 
 const DIR_FORMS = path.join(process.cwd(), 'src/components/calculadoras/forms')
 
 /** Tipos em que "somar um número" não faz sentido. */
 const TIPOS_NAO_NUMERICOS = ['select', 'date', 'checkbox', 'itemList', 'radio']
 
-const SEM_CHIP_POR_DECISAO: Record<string, string> = {}
+const SEM_CHIP_POR_DECISAO: Record<string, string> = {
+  'HoraExtra.horasPorDia': 'texto livre, com as horas de cada dia (F102)',
+  'CalculadoraHoras.conta': 'texto livre, com a conta de horas (F73)',
+  'CalculadoraHoras.horaInicial': 'horário do relógio: somar a ele não faz sentido (F73)',
+  'CalculadoraHoras.horaFinal': 'horário do relógio: somar a ele não faz sentido (F73)',
+  'CalculadoraHoras.valor': 'texto livre, em horas, decimal ou minutos (F73)',
+}
 
 interface Campo {
   form: string

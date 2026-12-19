@@ -183,6 +183,15 @@ const ENTRADAS: Record<string, Record<string, unknown>> = {
     apenasDiasUteis: 'nao',
     incluirDataInicial: 'nao',
   },
+  // F73
+  horas: {
+    modo: 'somar',
+    conta: '8h30 + 7h45 - 1h15',
+    horaInicial: '',
+    horaFinal: '',
+    intervaloMinutos: 0,
+    valor: '',
+  },
 }
 
 function linkDeCalculoPronto(slug: string): string {

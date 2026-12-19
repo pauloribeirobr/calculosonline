@@ -1,6 +1,6 @@
 # Calculos Online
 
-> Calculadoras online gratuitas e atualizadas para 2026 para o mercado brasileiro — trabalhistas, impostos, financeiras, investimentos, saúde, negócios e tempo (datas e feriados). 100% gratuito, sem cadastro, cálculo feito no navegador do usuário.
+> Calculadoras online gratuitas e atualizadas para 2026 para o mercado brasileiro — trabalhistas, impostos, financeiras, investimentos, saúde, negócios e tempo (datas, horas e feriados). 100% gratuito, sem cadastro, cálculo feito no navegador do usuário.
 
 ## Trabalhistas
 
@@ -49,6 +49,7 @@
 ## Tempo
 
 - [Datas](https://calculosonline.com.br/calculadora/datas): Diferença entre duas datas (dias corridos, dias úteis, anos/meses/dias, semanas) e soma ou subtração de dias, meses e anos a uma data. Os dias úteis descontam os feriados nacionais; Carnaval e Corpus Christi são opcionais, por serem ponto facultativo. Exemplos: de 20/05/1990 a 23/09/2026 são **36 anos, 4 meses e 3 dias** (13.275 dias corridos); de 31/01/2026 a 01/03/2026, 29 dias, ou 1 mês e 1 dia.
+- [Horas e Minutos](https://calculosonline.com.br/calculadora/horas): Soma e subtrai horas e minutos, conta o tempo entre dois horários (com intervalo e virada da meia-noite) e converte hora em decimal. Exemplos: 8h30 + 7h45 − 1h15 = **15h**; das 08:00 às 17:30 com 1 hora de almoço, **8h30**; das 22:00 às 06:00, 8h; 7h30 = **7,50 horas** em decimal; 450 minutos = 7h30.
 - [Feriados nacionais](https://calculosonline.com.br/feriados): se hoje ou amanhã é feriado nacional e qual é o próximo. Calendários de [2026](https://calculosonline.com.br/feriados/2026) e [2027](https://calculosonline.com.br/feriados/2027), com a lei de cada data e os dias úteis por mês (2026: 252; 2027: 254). Fontes: Lei 662/1949, Lei 6.802/1980, Lei 9.093/1995, Lei 14.759/2023 e Portaria MGI nº 11.460/2025.
 - [Feriados das capitais](https://calculosonline.com.br/feriados/capitais): os feriados estaduais e municipais das 27 capitais, com a data em 2026 e 2027 e a lei ou o ato oficial de cada um (decretos das prefeituras e dos estados, ou o calendário do tribunal que cita a lei local). Exemplos: Corpus Christi é feriado em 16 capitais; o 8 de dezembro, em 11; São Paulo tem 25/01 (municipal) e 9/07 (estadual).
 
@@ -69,7 +70,7 @@ _Exemplos de investimento com a Selic a 13,75% e o CDI a 13,65% ao ano (Banco Ce
 
 ## Modelo de negócio
 
-- **100% gratuito, sem cadastro:** todas as 26 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
+- **100% gratuito, sem cadastro:** todas as 27 calculadoras acima são de uso ilimitado e gratuito, sem necessidade de conta.
 - **Sem anúncios intrusivos:** o site ainda não monetiza por anúncios (AdSense em avaliação).
 
 ## Diferenciais

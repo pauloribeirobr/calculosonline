@@ -312,6 +312,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'fgts',
       'ferias',
       'rescisao-trabalhista',
+      'horas',
       'datas',
     ],
   },
@@ -505,7 +506,14 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'calcular contribuição do INSS',
       'tabela do INSS 2026',
     ],
-    relacionadas: ['aposentadoria', 'salario-liquido', 'irrf', 'decimo-terceiro', 'fgts', 'das-mei'],
+    relacionadas: [
+      'aposentadoria',
+      'salario-liquido',
+      'irrf',
+      'decimo-terceiro',
+      'fgts',
+      'das-mei',
+    ],
   },
   {
     slug: 'irrf',
@@ -877,8 +885,8 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     // inventar um contraria o que o selo existe para sinalizar. A string
     // vazia esconde o `LegalBadge` e a linha "Base legal" do resultado.
     fonteJuridica: '',
-    // F72: dias úteis passaram a descontar os feriados nacionais.
-    dataAtualizacao: '2026-10-04',
+    // F73: link para a calculadora de horas (antes, 04/10, F72: feriados nos dias úteis).
+    dataAtualizacao: '2026-12-18',
     palavrasChave: [
       'diferença entre datas',
       'dias entre datas',
@@ -900,11 +908,48 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'calculadora de prazo em dias úteis',
       'dias úteis com feriados',
     ],
-    relacionadas: ['hora-extra', 'ferias', 'rescisao-trabalhista', 'juros-compostos'],
+    relacionadas: ['horas', 'hora-extra', 'ferias', 'rescisao-trabalhista', 'juros-compostos'],
     // Matemática pura: o resultado não muda de um ano para o outro, então o
     // "2026" sai do title (mesmo critério de porcentagem e margem de lucro).
     atemporal: true,
     formatoResultado: 'integer',
+  },
+  {
+    /**
+     * F73 — `calculadora de horas` 165 mil buscas/mês, KD 19, com o líder do nicho só em 25º
+     * (Semrush, 22/09/2026); `contador de horas` 22,2K e `contar horas` 6,6K ao lado. Uma página
+     * com três modos, pelo mesmo motivo da F68. Quem quer o valor em reais vai para a hora extra.
+     */
+    slug: 'horas',
+    titulo: 'Horas e Minutos',
+    tituloLongo: 'Calculadora de Horas e Minutos',
+    descricaoCurta: 'Some, subtraia e converta horas e minutos.',
+    descricao:
+      'Some e subtraia horas e minutos, conte quantas horas há entre dois horários, com intervalo e virada da meia-noite, e converta hora em decimal. Grátis e sem cadastro.',
+    categoria: 'tempo',
+    icone: 'horas',
+    fonteJuridica: '',
+    dataAtualizacao: '2026-12-18',
+    palavrasChave: [
+      'calculadora de horas',
+      'somar horas',
+      'subtrair horas',
+      'contar horas',
+      'calcular horas trabalhadas',
+    ],
+    sinonimos: [
+      'contador de horas',
+      'calculadora de horas e minutos',
+      'soma de horas',
+      'diferença entre horários',
+      'quantas horas entre dois horários',
+      'converter horas em decimal',
+      'converter minutos em horas',
+      'calculadora de tempo',
+    ],
+    relacionadas: ['hora-extra', 'datas', 'salario-liquido', 'porcentagem'],
+    atemporal: true,
+    formatoResultado: 'number',
   },
 ]
 

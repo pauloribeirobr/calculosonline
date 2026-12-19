@@ -25,6 +25,7 @@ import { IMCForm } from './IMCForm'
 import { CaloriasForm } from './CaloriasForm'
 import { MargemLucroForm } from './MargemLucroForm'
 import { CalculadoraDatasForm } from './CalculadoraDatasForm'
+import { CalculadoraHorasForm } from './CalculadoraHorasForm'
 
 const FORMS: Record<string, ComponentType<FormProps>> = {
   'rescisao-trabalhista': RescisaoForm,
@@ -53,6 +54,7 @@ const FORMS: Record<string, ComponentType<FormProps>> = {
   calorias: CaloriasForm,
   'margem-lucro': MargemLucroForm,
   datas: CalculadoraDatasForm,
+  horas: CalculadoraHorasForm,
 }
 
 export function getCalculadoraForm(slug: string): ComponentType<FormProps> | undefined {

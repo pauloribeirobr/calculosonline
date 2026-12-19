@@ -14,6 +14,14 @@
 
 import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
 import { arredondar, formatarBRL, hojeISO, validarSalario } from '../utils'
+import {
+  MAX_LANCAMENTOS_HORAS as MAX_LANCAMENTOS_POR_DIA,
+  formatarHorasMinutos,
+  lerHorasPorDia,
+} from '../tempo/horas'
+
+// A leitura das horas nasceu aqui (F102) e mudou para `tempo/horas.ts` na F73.
+export { MAX_LANCAMENTOS_POR_DIA, formatarHorasMinutos, lerHorasPorDia }
 
 export type TipoHoraExtra = 'util' | 'domingo' | 'feriado' | 'noturna'
 export type TipoJornada = '44h' | '40h' | '36h' | '30h' | 'personalizada'
@@ -106,73 +114,6 @@ const ADICIONAL_NOTURNO = 0.2
 
 /** CLT art. 73 §1º: a hora noturna dura 52min30s, não 60min. */
 const MINUTOS_HORA_NOTURNA = 52.5
-
-/** Até dois lançamentos por dia num mês de 31 dias. */
-export const MAX_LANCAMENTOS_POR_DIA = 62
-
-export interface HorasPorDiaLidas {
-  /** Minutos de cada lançamento, na ordem digitada. */
-  minutos: number[]
-  /** Trechos que não deu para ler, como foram digitados. */
-  invalidos: string[]
-  /** Números sem unidade acima de 24 (lidos como horas, mas um dia não tem tanto). */
-  acimaDe24h: string[]
-}
-
-/**
- * Lê as horas extras dia a dia como a pessoa as tem no cartão de ponto (18/12/2026).
- *
- * **Por quê.** No Bing, 17 dos 39 cliques da página em 14 semanas vieram de buscas por somar
- * ou contar horas ("calculo hora extra soma horas", "calculadora hora extra online gratis
- * subtração", "985 minutos da quanto de horas extras"), e só 29% das sessões calculavam: o
- * formulário pedia o total do mês já somado.
- *
- * **O que aceita**, separado por espaço, ponto e vírgula, "+" ou quebra de linha: `1:30`,
- * `1h30`, `1h30min`, `1 hora e 30`, `45min`, `45 minutos`, `2h`, e número sem unidade como
- * horas (`2`, `1,5`). Número sem unidade acima de 24 vira erro, porque quem digita "30"
- * quase sempre quis dizer 30 minutos.
- */
-export function lerHorasPorDia(texto: string): HorasPorDiaLidas {
-  const normalizado = texto
-    .toLowerCase()
-    .replace(/(\d)\s*(?:horas|hora|hrs|hr)\b/g, '$1h')
-    .replace(/(\d)\s*(?:minutos|minuto|mins|min)\b/g, '$1m')
-    .replace(/(\d)\s+(h|m)\b/g, '$1$2')
-    // "1h e 30" e "1h 30m" são um dia só; "1h 30" não (o 30 sem unidade vira erro, abaixo).
-    .replace(/h\s*e\s*(\d{1,2})(?!\d)/g, 'h$1')
-    .replace(/h\s+(\d{1,2}m)\b/g, 'h$1')
-    .replace(/,\s+/g, ' ')
-  const trechos = normalizado.split(/[\s;+\n]+/).filter((t) => t !== '')
-  const minutos: number[] = []
-  const invalidos: string[] = []
-  const acimaDe24h: string[] = []
-  for (const t of trechos) {
-    let m: RegExpMatchArray | null
-    if ((m = t.match(/^(\d{1,3}):([0-5]\d)$/))) {
-      minutos.push(Number(m[1]) * 60 + Number(m[2]))
-    } else if ((m = t.match(/^(\d{1,3})h(?:([0-5]?\d)m?)?$/))) {
-      minutos.push(Number(m[1]) * 60 + Number(m[2] ?? 0))
-    } else if ((m = t.match(/^(\d{1,4})m$/))) {
-      minutos.push(Number(m[1]))
-    } else if ((m = t.match(/^(\d{1,2})[.,](\d{1,2})h$/))) {
-      minutos.push(Math.round(Number(`${m[1]}.${m[2]}`) * 60))
-    } else if ((m = t.match(/^(\d{1,3})(?:[.,](\d{1,2}))?$/))) {
-      const horas = Number(`${m[1]}.${m[2] ?? 0}`)
-      if (horas > 24) acimaDe24h.push(t)
-      else minutos.push(Math.round(horas * 60))
-    } else {
-      invalidos.push(t)
-    }
-  }
-  return { minutos, invalidos, acimaDe24h }
-}
-
-/** "16h25", "0h45", "2h". */
-export function formatarHorasMinutos(totalMinutos: number): string {
-  const h = Math.floor(totalMinutos / 60)
-  const m = totalMinutos % 60
-  return m > 0 ? `${h}h${String(m).padStart(2, '0')}` : `${h}h`
-}
 
 export function calcularHoraExtra(params: HoraExtraParams): ResultadoOuErro<HoraExtraResultado> {
   const erros: ErroValidacao[] = []

@@ -54,6 +54,7 @@ export type IconeCalculadora =
   | 'calorias'
   | 'margemLucro'
   | 'datas'
+  | 'horas'
 
 export interface IdentidadeCategoria {
   label: string
@@ -167,7 +168,7 @@ export const IDENTIDADE_CATEGORIA: Record<CategoriaCalc, IdentidadeCategoria> = 
    */
   tempo: {
     label: 'Tempo',
-    descricao: 'Datas, prazos e dias úteis',
+    descricao: 'Datas, horas, prazos e dias úteis',
     familia: 'indigo',
     fundo: 'bg-indigo-50',
     anel: 'ring-indigo-100',

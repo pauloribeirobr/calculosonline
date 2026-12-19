@@ -13,7 +13,7 @@ export function SeoContent() {
         <p className="lead">
           O <strong>calculosonline.com.br</strong> reúne as {calculatorRegistry.length}{' '}
           calculadoras mais usadas no cotidiano brasileiro — trabalhistas, fiscais, financeiras,
-          de investimentos, saúde, negócios e de datas e prazos — em uma única plataforma
+          de investimentos, saúde, negócios e de datas e horas — em uma única plataforma
           gratuita, com tabelas oficiais atualizadas e base legal explícita em cada resultado.
         </p>
         <h3>Cálculos trabalhistas (CLT)</h3>

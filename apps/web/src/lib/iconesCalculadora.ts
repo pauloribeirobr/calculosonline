@@ -13,6 +13,7 @@ import {
   BuildingLibraryIcon,
   BuildingStorefrontIcon,
   CakeIcon,
+  CalculatorIcon,
   CalendarDaysIcon,
   ChartBarIcon,
   CircleStackIcon,
@@ -71,6 +72,8 @@ export const calculatorIcons: Record<IconeCalculadora, HeroIcon> = {
   calorias: FireIcon,
   margemLucro: TagIcon,
   datas: CalendarDaysIcon,
+  // F73: a conta, porque o relógio já é da hora extra e da categoria.
+  horas: CalculatorIcon,
 }
 
 export const categoryIcons: Record<CategoriaCalc, HeroIcon> = {

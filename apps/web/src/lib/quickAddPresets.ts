@@ -73,6 +73,13 @@ export const QUICK_ADD_HORAS: QuickAddButton[] = [
   { label: '+20', value: 20 },
 ]
 
+/** Intervalo da jornada, em minutos (F73): +60 e +15 dão a pausa de 1h15. */
+export const QUICK_ADD_INTERVALO: QuickAddButton[] = [
+  { label: '+15', value: 15 },
+  { label: '+30', value: 30 },
+  { label: '+60', value: 60, titulo: 'Adicionar 1 hora' },
+]
+
 export const QUICK_ADD_IDADE: QuickAddButton[] = [
   { label: '+1', value: 1 },
   { label: '+5', value: 5 },

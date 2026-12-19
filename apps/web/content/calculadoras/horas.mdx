@@ -1,0 +1,159 @@
+## Calculadora de horas: somar, subtrair e converter
+
+Digite a conta como você a escreveria no papel: `8h30 + 7h45 - 1h15`. A calculadora também
+conta **quantas horas há entre dois horários**, com intervalo e virada da meia-noite, e
+converte **hora em decimal**.
+
+**Resposta rápida.** 8h30 + 7h45 − 1h15 = **15h**. Das 08:00 às 17:30, com 1 hora de
+almoço, são **8h30**. E 7h30 em decimal é **7,50 horas**, não 7,30.
+
+## Como somar horas
+
+Some os minutos com os minutos e as horas com as horas. **A cada 60 minutos, sobe 1 hora.**
+
+**Exemplo:** 7h20 + 1h50.
+
+- Minutos: 20 + 50 = 70, que é 1 hora e 10 minutos.
+- Horas: 7 + 1 + a 1 que subiu = 9.
+- Resultado: **9h10**.
+
+Para várias horas, separe com `+` ou só com espaço. É o jeito de fechar a semana do cartão de
+ponto: digite `8h 7h45 8h10 7h30 8h35`.
+
+| Dia | Horas |
+|---|---|
+| Segunda | 8h |
+| Terça | 7h45 |
+| Quarta | 8h10 |
+| Quinta | 7h30 |
+| Sexta | 8h35 |
+| **Total** | **40h** |
+
+A calculadora entende `8h30`, `8:30`, `8 horas e 30 minutos`, `45min`, `2h` e `1,5` (uma
+hora e meia). Um número acima de 24 sem unidade, como `30`, ela pergunta: são horas ou
+minutos? Escreva `30h` ou `30min`.
+
+## Como subtrair horas
+
+Se faltarem minutos, **troque 1 hora por 60 minutos** antes de subtrair.
+
+**Exemplo:** 5h10 − 2h45.
+
+- De 10 não dá para tirar 45. Então 5h10 vira 4h70.
+- Minutos: 70 − 45 = 25. Horas: 4 − 2 = 2.
+- Resultado: **2h25**.
+
+O sinal de menos vale só para a hora que vem logo depois dele. Num banco de horas, por
+exemplo, `1h20 - 45min + 2h - 30min` dá **2h05** de saldo. Se o que foi subtraído for maior,
+o resultado sai negativo: 3h − 4h15 = **−1h15**, ou seja, faltam 1h15.
+
+## Quantas horas há entre dois horários
+
+Escolha **"Tempo entre dois horários"** e informe o início, o fim e o intervalo, se houve.
+
+| Início | Fim | Intervalo | Tempo |
+|---|---|---|---|
+| 08:00 | 12:00 | — | 4h |
+| 08:00 | 17:00 | 1h | 8h |
+| 08:00 | 17:30 | 1h | 8h30 |
+| 08:30 | 17:45 | 1h15 | 8h |
+| 13:15 | 18:00 | — | 4h45 |
+| 22:00 | 06:00 | — | 8h |
+
+Na última linha o fim é mais cedo que o início. A calculadora entende que o trabalho passou
+da **meia-noite** e conta até as 6h do dia seguinte.
+
+A conta é de horas do relógio. No trabalho noturno de quem tem carteira assinada, a hora paga
+é mais curta que a do relógio. A [calculadora de hora extra](/calculadora/hora-extra) faz
+essa redução e mostra o valor em reais.
+
+## Que horas serão daqui a algumas horas
+
+Some o tempo ao horário de agora, em "Somar e subtrair horas":
+
+- `14:30 + 3h45` = 18h15.
+- `09:00 - 1h30` = 7h30.
+- `22:00 + 5h` = 27h, que no relógio são **03:00 do dia seguinte**. A calculadora avisa quando
+  a soma passa de 24 horas.
+
+## Como converter hora em decimal
+
+**Divida os minutos por 60.** 7h30 são 7 horas mais 30 ÷ 60 = 0,50, então **7,50 horas**. O
+erro mais comum é trocar os dois-pontos pela vírgula e escrever 7,30.
+
+| Minutos | Decimal | Minutos | Decimal |
+|---|---|---|---|
+| 5 min | 0,08 | 35 min | 0,58 |
+| 10 min | 0,17 | 40 min | 0,67 |
+| 15 min | 0,25 | 45 min | 0,75 |
+| 20 min | 0,33 | 50 min | 0,83 |
+| 25 min | 0,42 | 55 min | 0,92 |
+| 30 min | 0,50 | 60 min | 1,00 |
+
+Para voltar, **multiplique a parte depois da vírgula por 60**: 8,75 horas são 8 horas e
+0,75 × 60 = 45 minutos, ou **8h45**. Para minutos, divida o total por 60: **450 minutos são
+7h30** e 985 minutos são 16h25.
+
+**Para que serve:** para multiplicar hora por dinheiro. Um serviço de 7h30 a R$ 40 por hora
+custa 7,50 × 40 = **R$ 300,00**. Com 7,30, a conta daria R$ 292,00, R$ 8,00 a menos.
+
+## Por que a soma de horas no Excel volta para zero
+
+Porque o formato comum de hora mostra a hora do relógio, que recomeça a cada 24 horas. Uma
+semana de 40h aparece como 16:00. Para ver o total, a Microsoft manda usar o formato
+personalizado **`[h]:mm`** na célula da soma
+([Suporte da Microsoft](https://support.microsoft.com/pt-br/help/266691/how-to-sum-and-format-a-range-of-hours-minutes-or-seconds-in-excel)).
+Aqui o total já sai inteiro.
+
+## Perguntas frequentes
+
+**Como somar horas e minutos?**
+
+Some minutos com minutos e horas com horas, e passe 1 hora a cada 60 minutos. 7h20 + 1h50 dá
+70 minutos e 8 horas, ou seja, 9h10. Na calculadora, digite 7h20 + 1h50.
+
+**Como subtrair horas?**
+
+Subtraia minutos de minutos e horas de horas. Se faltarem minutos, troque 1 hora por 60
+minutos: 5h10 vira 4h70, e 4h70 − 2h45 = 2h25.
+
+**Como calcular as horas trabalhadas no dia?**
+
+Conte do início ao fim e desconte o intervalo. Das 08:00 às 17:30 são 9h30; sem 1 hora de
+almoço, 8h30 trabalhadas.
+
+**Como contar horas que passam da meia-noite?**
+
+Some 24 horas ao horário de fim antes de subtrair. Das 22h às 6h: 6 + 24 = 30, e 30 − 22 = 8
+horas. A calculadora faz isso sozinha quando o fim é mais cedo que o início.
+
+**Quanto é 7h30 em decimal?**
+
+7,50 horas. Os 30 minutos são metade de uma hora (30 ÷ 60 = 0,50).
+
+**Quanto é 1h20 em decimal?**
+
+1,33 hora, porque 20 ÷ 60 = 0,333. O valor é arredondado: para somar várias horas, some em
+horas e minutos e converta só o total.
+
+**Como transformar minutos em horas?**
+
+Divida por 60. A parte inteira são as horas e o resto são os minutos: 450 minutos dão 7 horas
+e sobram 30, ou 7h30.
+
+**44 horas semanais são quantas horas por dia?**
+
+Em 5 dias, 8h48 por dia (44 ÷ 5 = 8,8 horas). Em 6 dias, 7h20 por dia.
+
+**Como calcular o valor das horas extras?**
+
+Esta página soma as horas. Para o valor em reais, com o adicional de 50% ou 100%, use a
+[calculadora de hora extra](/calculadora/hora-extra), que também soma os dias do mês.
+
+## Como este cálculo é feito
+
+A conta toda é feita em **minutos inteiros** e só o resultado vira decimal, com duas casas.
+Assim, três vezes 1h20 dão 4h exatas, e não 3,99. Não há lei nem tabela por trás: o resultado
+não muda de um ano para o outro.
+
+Para contar dias em vez de horas, use a [calculadora de datas](/calculadora/datas).
