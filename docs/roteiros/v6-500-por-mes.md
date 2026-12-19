@@ -194,6 +194,9 @@ descartado. As moedas têm um relevo leve, sem número nem letra legível. Viera
   - **Thumbnail:** `~/Vídeos/calculosonline/calculosonline-v6/v6-thumbnail.png`.
   - Quadros conferidos: valores iguais aos do roteiro, nenhum nome de banco. Links com UTM: 200 e `canonical` limpo.
   - **Falha do site vista na gravação:** na "Evolução mês a mês", ao rolar, o título "Mês" some atrás dos números da 1ª coluna (o
-    `thead` fixo não tem `z-index`; `packages/ui/src/CalculatorResult/index.tsx:397`). Aparece de 0:44 a 0:52. Corrigida na v0.59.1;
-    **regravar a normal depois do deploy** (o Short não mostra a tabela).
+    `thead` fixo não tem `z-index`; `packages/ui/src/CalculatorResult/index.tsx:397`). Aparece de 0:44 a 0:52. Corrigida na v0.59.1
+    (o Short não mostra a tabela).
+  - **Normal regravada na v0.59.1, 19/12, 13:32–13:33** (1.301 quadros; a tomada das 13:24 saiu com 593, por testes de outra sessão, e
+    foi descartada). Mesma duração, voz e capítulos; −15,8 LUFS. Título "Mês" visível em toda a rolagem. A versão anterior está em
+    `calculosonline-v6/anterior-titulo-sumindo/`.
   - **Falta:** publicar (Paulo) → vídeo no post e em `videos.ts`.
