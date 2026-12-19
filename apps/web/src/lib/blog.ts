@@ -292,7 +292,7 @@ export const blogRegistry: PostBlog[] = [
     resumo:
       'Com taxa de 0,8% ao mês, R$ 500 por mês viram R$ 100.108,73 em 10 anos e R$ 360.565,61 em 20. Veja a conta ano a ano, na poupança e em dinheiro de hoje.',
     dataPublicacao: '2026-12-18',
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'quanto rende 500 reais por mês',
       'investir 500 reais por mês',

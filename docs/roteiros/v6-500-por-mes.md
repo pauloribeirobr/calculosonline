@@ -3,7 +3,7 @@
 **Página:** https://calculosonline.com.br/calculadora/juros-compostos
 **Post associado (regra F93):** `quanto-rende-500-reais-por-mes` (F104, escrito em 18/12)
 **Feature:** F91, pauta aprovada em 25/11/2026.
-**Escrito em:** 18/12/2026, no molde da V5 | **Status:** ✅ texto aprovado em 18/12/2026; voz gerada, falta o Paulo ouvir
+**Escrito em:** 18/12/2026, no molde da V5 | **Status:** ✅ texto aprovado em 18/12/2026; publicado em 19/12/2026
 
 Duas versões: **vídeo normal** (horizontal, ~1:25 + 10 s de tela final) e **Short** (vertical, ~25 s).
 O público é quem quer começar a guardar um valor fixo por mês e não sabe aonde isso chega.
@@ -199,4 +199,6 @@ descartado. As moedas têm um relevo leve, sem número nem letra legível. Viera
   - **Normal regravada na v0.59.1, 19/12, 13:32–13:33** (1.301 quadros; a tomada das 13:24 saiu com 593, por testes de outra sessão, e
     foi descartada). Mesma duração, voz e capítulos; −15,8 LUFS. Título "Mês" visível em toda a rolagem. A versão anterior está em
     `calculosonline-v6/anterior-titulo-sumindo/`.
-  - **Falta:** publicar (Paulo) → vídeo no post e em `videos.ts`.
+  - **Publicado pelo Paulo em 19/12:** normal https://youtu.be/aC4voGhk6CQ (16:18:01), Short
+    https://youtube.com/shorts/02y_llA-sr4 (16:29:36). Conferidos na página pública: títulos, descrição e tags; tela final com a V4
+    (CDB ou Tesouro Selic), no lugar da V5 do roteiro. Vídeo no post e em `videos.ts` na v0.59.3.

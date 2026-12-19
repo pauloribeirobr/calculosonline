@@ -16,17 +16,16 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
-- **19/12/2026 — V7 do canal publicada pelo Paulo** (normal `8GQldLGF82M`, 13:24; Short `Dwj9HUBsrH8`, 13:27). Entrou no post
-  `direitos-trabalhistas-na-demissao-guia-completo` e nos registros (v0.59.2); testes ok, **aguardando o deploy**. Depois do
-  deploy: conferir, IndexNow do post, sitemap e inspeção. Leitura em 28 dias (16/01).
+- **19/12/2026 — V6 e V7 do canal publicadas pelo Paulo.** V7: normal `8GQldLGF82M` (13:24), Short `Dwj9HUBsrH8` (13:27), no post
+  `direitos-trabalhistas-na-demissao-guia-completo` (v0.59.2). V6: normal `aC4voGhk6CQ` (16:18, a regravada na v0.59.1), Short
+  `02y_llA-sr4` (16:29), no post `quanto-rende-500-reais-por-mes` (v0.59.3). **Aguardando o deploy das duas versões.** Depois dele:
+  conferir, IndexNow dos dois posts, sitemap e inspeção. Leitura em 28 dias (16/01). **Acessos meus em produção** em 19/12, das 11:06 às
+  12:23, às 13:08 e das 13:24 às 13:34, com GA4, Clarity e Vercel bloqueados.
 - **19/12/2026 — v0.59.1 no ar: título da tabela mês a mês e data dos vídeos.** Conferida em produção às 13:08. O Search Console avisou
   por e-mail (não crítico) que o `uploadDate` ia sem hora e sem fuso. Vídeo novo entra em `videos.ts` com **data, hora e fuso de
   Brasília** (`2026-12-01T23:10:27-03:00`), lidos no `uploadDate` da página pública do YouTube, que vem no fuso do Pacífico. IndexNow
   200 (5 páginas com vídeo) e sitemap reenviado às 13:08. **Inspeção:** `horas`, `abono-salarial`, `aposentadoria` e o post da V4
   detectados, não indexados; o post dos R$ 500, ainda desconhecido (se continuar fora na próxima leitura, reforçar links internos).
-- **19/12/2026 — V6 do canal pronta, com a normal regravada na v0.59.1 (13:32); falta o Paulo publicar.**
-  Arquivos, capítulos e textos no roteiro; publicada, entra em `videos.ts` e no post `quanto-rende-500-reais-por-mes`. **Acessos meus
-  em produção** em 19/12, das 11:06 às 12:23, às 13:08 e das 13:24 às 13:34, com GA4, Clarity e Vercel bloqueados.
 - **18/12/2026 — V6 e V7 do canal: textos aprovados e voz gerada (Paulo: *"textos aprovados, pode gerar a voz e corrigir os
   juros compostos"*); voz aprovada em 19/12.** Roteiros `docs/roteiros/v6-500-por-mes.md` e `v7-demissao-acordo-ou-pedido.md`; 2.671
   caracteres, saldo do ElevenLabs antes: 20.390. Pela primeira vez neste canal, um **clipe de IA da Higgsfield** na abertura, no

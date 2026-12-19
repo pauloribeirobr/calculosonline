@@ -74,6 +74,14 @@ export const VIDEOS: Record<string, VideoCanal> = {
     publicado: '2026-12-19T13:24:24-03:00',
     duracaoSeg: 96,
   },
+  aC4voGhk6CQ: {
+    id: 'aC4voGhk6CQ',
+    titulo: 'R$ 500 por mês: quanto vira em 5, 10 e 20 anos?',
+    descricao:
+      'Quanto R$ 500 por mês viram em 5, 10 e 20 anos com taxa de exemplo de 0,8% ao mês, quando os juros passam o que foi guardado e o peso do imposto e da inflação.',
+    publicado: '2026-12-19T16:18:01-03:00',
+    duracaoSeg: 81,
+  },
 }
 
 export function findVideo(id: string): VideoCanal | undefined {
