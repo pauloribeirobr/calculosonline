@@ -125,7 +125,7 @@ const ENTRADAS: Record<string, Record<string, unknown>> = {
   'das-mei': { atividadePrincipal: 'servico', faturamentoAnual: 60000 },
   'juros-compostos': {
     principal: 1000,
-    taxaJuros: 1,
+    taxa: 1,
     periodoTaxa: 'mensal',
     prazoMeses: 12,
     aporteMensal: 100,

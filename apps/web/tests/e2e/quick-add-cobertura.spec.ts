@@ -107,14 +107,14 @@ test.describe('chips de valor rápido — comportamento no navegador', () => {
 
     const taxa = page.getByLabel(/Taxa de juros/i)
     const chip = page
-      .getByTestId('quick-add-taxaJuros')
+      .getByTestId('quick-add-taxa')
       .getByRole('button', { name: '1%', exact: true })
 
     await chip.click()
-    await expect(taxa).toHaveValue('0.01')
+    await expect(taxa).toHaveValue('1')
     await chip.click()
-    // Se o chip somasse, aqui estaria 0.02 — que é o bug que o modo evita.
-    await expect(taxa).toHaveValue('0.01')
+    // Se o chip somasse, aqui estaria 2 — que é o bug que o modo evita.
+    await expect(taxa).toHaveValue('1')
   })
 
   test('chip de valor continua SOMANDO', async ({ page }) => {
@@ -133,11 +133,12 @@ test.describe('chips de valor rápido — comportamento no navegador', () => {
   test('a taxa em decimal aceita o valor do chip sem arredondar para zero', async ({ page }) => {
     // O arredondamento do quickAdd era de 2 casas, o que zeraria 0,005 e
     // 0,0003. Passou a 4 casas quando os presets de taxa entraram.
-    await page.goto('/calculadora/juros-compostos')
+    // (Nos juros compostos a taxa é em % desde 18/12/2026; o empréstimo segue em decimal.)
+    await page.goto('/calculadora/emprestimo')
     await page
-      .getByTestId('quick-add-taxaJuros')
+      .getByTestId('quick-add-taxaMensalJuros')
       .getByRole('button', { name: '0,5%', exact: true })
       .click()
-    await expect(page.getByLabel(/Taxa de juros/i)).toHaveValue('0.005')
+    await expect(page.locator('#taxaMensalJuros')).toHaveValue('0.005')
   })
 })

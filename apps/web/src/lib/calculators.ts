@@ -641,7 +641,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'financeiro',
     icone: 'jurosCompostos',
     fonteJuridica: 'Matemática financeira',
-    dataAtualizacao: '2026-12-02',
+    dataAtualizacao: '2026-12-18',
     palavrasChave: ['juros compostos', 'calcular juros compostos', 'montante final'],
     relacionadas: ['financiamento', 'emprestimo', 'cdb', 'tesouro-direto'],
     featured: true,

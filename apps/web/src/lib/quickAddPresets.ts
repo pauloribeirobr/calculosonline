@@ -174,6 +174,14 @@ export const QUICK_ADD_TAXA_MENSAL: QuickAddButton[] = [
   { label: '1,5%', value: 0.015, modo: 'definir', titulo: '1,5% ao mês' },
 ]
 
+/** A mesma escala em PONTO PERCENTUAL, para os juros compostos (18/12/2026: 1 = 1%). */
+export const QUICK_ADD_TAXA_JUROS: QuickAddButton[] = [
+  { label: '0,5%', value: 0.5, modo: 'definir', titulo: 'Taxa de 0,5%' },
+  { label: '0,8%', value: 0.8, modo: 'definir', titulo: 'Taxa de 0,8%' },
+  { label: '1%', value: 1, modo: 'definir', titulo: 'Taxa de 1%' },
+  { label: '1,5%', value: 1.5, modo: 'definir', titulo: 'Taxa de 1,5%' },
+]
+
 /*
  * Taxas de investimento em PONTO PERCENTUAL (F84: 110 = 110% do CDI, 12 = 12%
  * ao ano). Até a F84 o CDB tinha um campo só, em decimal, que mudava de escala

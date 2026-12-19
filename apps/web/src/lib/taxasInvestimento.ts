@@ -9,8 +9,8 @@
  *
  * **Links antigos.** O `?d=` guarda os campos do formulário como estavam. Os
  * campos em porcentagem ganharam nomes novos (`percentualCDI`, `taxaPrefixada`,
- * `taxaReal`, `cdi`, `selic`, `ipca`) justamente para não haver ambiguidade: se
- * o link traz `taxaAnual` ou `selicAnual`, é decimal e vem do formato antigo;
+ * `taxaReal`, `cdi`, `selic`, `ipca`, `taxa`) justamente para não haver ambiguidade: se
+ * o link traz `taxaAnual`, `selicAnual` ou `taxaJuros`, é decimal e vem do formato antigo;
  * as funções `migrar*` abaixo convertem. Nenhum palpite pelo tamanho do número.
  */
 
@@ -79,6 +79,14 @@ export function migrarTesouroDireto(dados: Dados): Dados {
   const campo =
     resto.tipo === 'ipca_plus' || resto.tipo === 'ipca_cupom' ? 'taxaReal' : 'taxaPrefixada'
   return { ...resto, [campo]: paraPercentual(taxa) }
+}
+
+/** Link antigo dos juros compostos: `taxaJuros` decimal → `taxa` em % (18/12/2026). */
+export function migrarJurosCompostos(dados: Dados): Dados {
+  if (!dados || !('taxaJuros' in dados)) return dados
+  const { taxaJuros, ...resto } = dados
+  const taxa = num(taxaJuros)
+  return taxa === undefined ? resto : { ...resto, taxa: paraPercentual(taxa) }
 }
 
 /** Link antigo da poupança: `selicAnual` decimal → `selic` em %. */

@@ -121,10 +121,7 @@ test.describe('F84 — poupança em porcentagem', () => {
     await expect(resultado(page)).toContainText('1.081,38')
 
     // Sem TR, sobra só a parte dos 70% da Selic.
-    await page
-      .getByTestId('quick-add-tr')
-      .getByRole('button', { name: '0%', exact: true })
-      .click()
+    await page.getByTestId('quick-add-tr').getByRole('button', { name: '0%', exact: true }).click()
     await page.getByRole('button', { name: 'Calcular Poupança' }).click()
     await expect(resultado(page)).toContainText('1.059,50')
   })
@@ -140,5 +137,46 @@ test.describe('F84 — poupança em porcentagem', () => {
     )
     await expect(page.getByLabel('Selic ao ano')).toHaveValue('13.25')
     await expect(resultado(page)).toContainText('2.328,93')
+  })
+})
+
+// 18/12/2026: juros compostos ficou fora da F84. O campo pedia decimal, e quem digitava "1"
+// recebia 100% ao mês.
+test.describe('juros compostos em porcentagem', () => {
+  test('R$ 500 por mês a 0,8% em 240 meses: R$ 360.565,61 (o exemplo da V6)', async ({ page }) => {
+    await page.goto('/calculadora/juros-compostos')
+    await page.getByLabel('Taxa de juros').fill('0.8')
+    await page.locator('#prazoMeses').fill('240')
+    await page.getByLabel('Aporte mensal').fill('50000')
+    await page.getByRole('button', { name: 'Calcular Montante' }).click()
+    await expect(resultado(page)).toContainText('360.565,61')
+  })
+
+  test('"1" é 1%: o exemplo do texto, R$ 118.319,73', async ({ page }) => {
+    await page.goto(
+      link('juros-compostos', {
+        principal: 1000,
+        taxa: 1,
+        periodoTaxa: 'mensal',
+        prazoMeses: 120,
+        aporteMensal: 500,
+      }),
+    )
+    await expect(resultado(page)).toContainText('118.319,73')
+    await expect(page.locator('article, main').first()).toContainText('Total = R$ 118.319,73')
+  })
+
+  test('link antigo em decimal (taxaJuros 0.01) abre com 1 no campo', async ({ page }) => {
+    await page.goto(
+      link('juros-compostos', {
+        principal: 1000,
+        taxaJuros: 0.01,
+        periodoTaxa: 'mensal',
+        prazoMeses: 120,
+        aporteMensal: 500,
+      }),
+    )
+    await expect(page.getByLabel('Taxa de juros')).toHaveValue('1')
+    await expect(resultado(page)).toContainText('118.319,73')
   })
 })
