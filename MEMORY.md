@@ -18,9 +18,12 @@ que não cabe em nenhum dos outros três.
 
 - **19/12/2026 — V6 e V7 do canal publicadas pelo Paulo.** V7: normal `8GQldLGF82M` (13:24), Short `Dwj9HUBsrH8` (13:27), no post
   `direitos-trabalhistas-na-demissao-guia-completo` (v0.59.2). V6: normal `aC4voGhk6CQ` (16:18, a regravada na v0.59.1), Short
-  `02y_llA-sr4` (16:29), no post `quanto-rende-500-reais-por-mes` (v0.59.3). **Aguardando o deploy das duas versões.** Depois dele:
-  conferir, IndexNow dos dois posts, sitemap e inspeção. Leitura em 28 dias (16/01). **Acessos meus em produção** em 19/12, das 11:06 às
-  12:23, às 13:08 e das 13:24 às 13:34, com GA4, Clarity e Vercel bloqueados.
+  `02y_llA-sr4` (16:29), no post `quanto-rende-500-reais-por-mes` (v0.59.3). **As duas versões no ar**, conferidas em produção às
+  16:39 (vídeo, capa, `VideoObject`, player só no clique); IndexNow 200 (2 posts) e sitemap reenviado às 16:40. **Inspeção às 16:40:**
+  post da V7 indexado (rastreado em 15/09, antes do vídeo); post da V6 e `horas` desconhecidos do Google; post da V4, `abono-salarial`
+  e `aposentadoria` detectados, não indexados. Leitura em 28 dias (16/01). **Acessos meus em produção** em 19/12, das 11:06 às
+  12:23, às 13:08, das 13:24 às 13:34 e às 16:39, com GA4, Clarity e Vercel bloqueados; às 16:39 o player de cada vídeo foi
+  aberto 2 vezes (pode contar até 2 visualizações).
 - **19/12/2026 — v0.59.1 no ar: título da tabela mês a mês e data dos vídeos.** Conferida em produção às 13:08. O Search Console avisou
   por e-mail (não crítico) que o `uploadDate` ia sem hora e sem fuso. Vídeo novo entra em `videos.ts` com **data, hora e fuso de
   Brasília** (`2026-12-01T23:10:27-03:00`), lidos no `uploadDate` da página pública do YouTube, que vem no fuso do Pacífico. IndexNow
