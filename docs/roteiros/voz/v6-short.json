@@ -1,0 +1,11 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v6-short/voz",
+ "nota": "Texto do roteiro v6-500-por-mes.md, aprovado pelo Paulo em 18/12/2026, com o crédito autorizado. Cálculos com acento na fala. Sem o CTA: reaproveita o 10-cta do Short da V1, sem crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Quinhentos reais por mês. Quanto vira em vinte anos?"},
+  {"id": "02-cinco", "texto": "Em cinco anos, trinta e oito mil."},
+  {"id": "03-dez", "texto": "Em dez, passa de cem mil."},
+  {"id": "04-vinte", "texto": "Em vinte, passa de trezentos e sessenta mil. E só cento e vinte mil saíram do seu bolso."},
+  {"id": "05-fecho", "texto": "É uma taxa de exemplo, sem o imposto. Simule com a sua."}
+ ]
+}

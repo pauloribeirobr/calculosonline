@@ -1,0 +1,12 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v7-short/voz",
+ "nota": "Texto do roteiro v7-demissao-acordo-ou-pedido.md, aprovado pelo Paulo em 18/12/2026, com o crédito autorizado. Cálculos com acento na fala. Sem o CTA: reaproveita o 10-cta do Short da V1, sem crédito.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Pedir demissão, fazer acordo ou ser demitido. Quanto muda no acerto?"},
+  {"id": "02-exemplo", "texto": "Salário de três mil, cinco anos de empresa."},
+  {"id": "03-demitido", "texto": "Demitido sem justa causa, quase vinte mil."},
+  {"id": "04-acordo", "texto": "No acordo, perto de catorze mil, sem seguro-desemprego."},
+  {"id": "05-pedido", "texto": "Pedindo demissão, menos de nove mil."},
+  {"id": "06-fecho", "texto": "Faça a conta com as suas datas."}
+ ]
+}

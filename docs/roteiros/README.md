@@ -11,6 +11,8 @@ e 6 Shorts com esta estrutura. Tudo o que vale lá vale aqui, salvo o que está 
 | V3 | Férias e 13º juntos em dezembro: quanto cai na conta | `/calculadora/ferias-e-decimo-terceiro` | [completo](v3-ferias-e-13.md) (27/11/2026) | ✅ publicado em 01/12 (previsto para 29/11): [normal](https://youtu.be/7Zc5sA6v814) · [Short](https://youtube.com/shorts/WqudZ2u4ris) |
 | V4 | CDB ou Tesouro Selic: qual rende mais com R$ 10 mil e com R$ 50 mil | `/calculadora/tesouro-direto` + `/calculadora/cdb` | [completo](v4-cdb-ou-tesouro-selic.md) (01/12/2026) | ✅ publicado em 01/12: [normal](https://youtu.be/UkTZi0jeLqY) · [Short](https://youtube.com/shorts/0S5-nrmfx6k). O gancho da pauta ("acima de R$ 10 mil o CDB passa na frente") não bateu com o motor: a virada fica perto de R$ 20 mil |
 | V5 | R$ 10 mil na poupança: quanto se deixa de ganhar em 1 ano | `/calculadora/poupanca` + `/calculadora/tesouro-direto` + `/calculadora/cdb` | [escrito](v5-poupanca-10-mil.md) (02/12/2026) | ✅ publicado em 03/12: [normal](https://youtu.be/Ec3WmirIR6o) · [Short](https://youtube.com/shorts/a1b_4DFpsj0). Post: `quanto-rende-10-mil-na-poupanca` |
+| V6 | R$ 500 por mês: quanto vira em 5, 10 e 20 anos | `/calculadora/juros-compostos` | [escrito](v6-500-por-mes.md) (18/12/2026) | ⏳ texto aprovado e voz gerada em 18/12; gravar só depois do deploy da v0.58.1 |
+| V7 | Pedir demissão, acordo ou ser demitido: quanto muda no acerto | `/calculadora-trabalhista-completa` | [escrito](v7-demissao-acordo-ou-pedido.md) (18/12/2026) | ⏳ texto aprovado e voz gerada em 18/12; gravar antes da tabela nova do INSS (~12/01) |
 
 ## Formato (o do Recibo Fácil, não mais o de slides)
 
@@ -44,6 +46,11 @@ concorrentes ninguém faz isso hoje (ver "Pauta" abaixo). E a esteira já existe
   renda" no lugar de IRRF); a tela, a legenda, o título e a descrição seguem com a sigla. Sigla inevitável: gerar uma fala
   curta de teste e o Paulo ouve antes da voz inteira. Detalhe no fim de `v2-segunda-parcela-13.md`.
 - **Atributos → Uso de IA: "Não"** (clone da própria voz; central de ajuda do YouTube, answer 14328491).
+- **Clipe de IA na abertura (a partir da V6; Paulo, 18/12/2026: *"é interessante gerar os videos para o Highs field"*).** Mesmo
+  processo da V7 do Recibo Fácil: um clipe de ~1,3 s por vídeo, cena realista só com mãos, sem rosto, texto, número ou marca. O
+  roteiro traz o prompt; o Paulo gera na Higgsfield em 16:9 e em 9:16 e salva na pasta `ia/` do vídeo; o assistente confere
+  quadro a quadro. Com o clipe, **"Conteúdo alterado ou sintético: Sim"** no Studio e a frase *"A cena de abertura foi criada com
+  IA."* na descrição.
 - **Identidade do canal** (feita em 25/11): [`identidade/`](identidade/), gerada por
   `pnpm --filter web gen:identidade-video` (`apps/web/scripts/gen-identidade-video.mjs`, porte do script do
   RF com o logo da calculadora). Mudou cor, texto ou tempo: editar o script e gerar de novo.

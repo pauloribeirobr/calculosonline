@@ -140,6 +140,27 @@
       "base": "página nova: zero. Bing (14 semanas até 17/12): \"calcular benefícios inss\" 34 impressões, posição 4,3, 3 cliques, caindo em /calculadora/inss",
       "leitura": "2027-02-17",
       "status": "no ar em 17/12 (18:39; título, textos, valores, FAQPage, fontes, link do INSS, sitemap com 53 URLs, llms.txt com 26 calculadoras e imagem social conferidos em produção); IndexNow 200 (aposentadoria e inss) e sitemap reenviado ao Search Console às 18:39; inspeção: página nova \"O Google não reconhece o URL\" (ainda não descoberta)"
+    },
+    {
+      "entrega": "F103 — MEI 2027 na calculadora do DAS (v0.57.0) e totais do DAS 2026 corrigidos (v0.56.1)",
+      "medir": "Impressões e cliques no GSC e no BWT de /calculadora/das-mei e das consultas \"limite mei 2027\", \"das mei 2027\", \"valor das mei 2027\"; sessões e sessões com cálculo no GA4 (calculator_slug = das-mei). Em janeiro, conferir a guia no PGMEI (ICMS e ISS por atividade)",
+      "base": "a tirar no Raio-X de 24/12: período anterior ao deploy de 18/12",
+      "leitura": "2027-01-15",
+      "status": "no ar em 18/12 (22:05; páginas, llms.txt e motor novo conferidos em produção); IndexNow 200 (das-mei e margem-lucro) e sitemap reenviado às 22:05; inspeção: das-mei indexada (rastreada em 18/12 às 15:44, antes do deploy), margem-lucro indexada (11/12)"
+    },
+    {
+      "entrega": "F73 — calculadora de horas (v0.58.0)",
+      "medir": "Impressões, cliques e posição no BWT e no GSC de /calculadora/horas e das consultas \"calculadora de horas\", \"somar horas\", \"contar horas\", \"contador de horas\"; sessões e sessões com cálculo no GA4 (calculator_slug = horas); se as buscas por somar horas saem de /calculadora/hora-extra para a página nova",
+      "base": "página nova: zero. Bing (14 semanas até 17/12): 17 dos 39 cliques da hora extra vieram de buscas por somar ou contar horas",
+      "leitura": "2027-02-18",
+      "status": "pronta em 18/12 (testes ok, Paulo); falta o deploy"
+    },
+    {
+      "entrega": "F104 — post \"Quanto rendem R$ 500 por mês\" (v0.59.0) e juros compostos com a taxa em % (v0.58.1)",
+      "medir": "Impressões, cliques e posição no GSC e no BWT de /blog/quanto-rende-500-reais-por-mes e das consultas \"quanto rende 500 reais por mês\", \"investir 500 reais por mês\"; sessões com cálculo no GA4 (calculator_slug = juros-compostos) antes e depois da taxa em %; origem youtube com utm_campaign = v6-500-por-mes",
+      "base": "post novo: zero. Juros compostos: a tirar no Raio-X de 24/12, período anterior ao deploy",
+      "leitura": "2027-02-18",
+      "status": "pronto em 18/12 (testes ok, Paulo); falta o deploy"
     }
   ]
 }

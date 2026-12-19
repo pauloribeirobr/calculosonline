@@ -1,0 +1,14 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v7/voz",
+ "nota": "Texto do roteiro v7-demissao-acordo-ou-pedido.md, aprovado pelo Paulo em 18/12/2026, com o crédito autorizado. Cálculos com acento na fala.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Pedir demissão, fazer acordo ou ser demitido. Neste exemplo, a diferença passa de onze mil reais. Vamos ver a conta."},
+  {"id": "02-exemplo", "texto": "Aqui no Cálculos Online, um salário de três mil reais e cinco anos de empresa. Vou mudar só o motivo da saída."},
+  {"id": "03-sem-justa-causa", "texto": "Primeiro, a demissão sem justa causa. Entram o aviso prévio e a multa de quarenta por cento do Fundo de Garantia. São quase vinte mil reais, já com os descontos."},
+  {"id": "04-acordo", "texto": "No acordo, a multa cai pela metade, e o aviso também diminui. O acerto fica perto de catorze mil. Dá para sacar até oitenta por cento do Fundo de Garantia, mas não tem seguro-desemprego."},
+  {"id": "05-pedido", "texto": "Pedindo demissão, não tem multa, nem aviso pago pela empresa. O acerto cai para menos de nove mil. O Fundo de Garantia continua sendo seu, mas você não saca por esse motivo."},
+  {"id": "06-justa-causa", "texto": "E na justa causa, a pessoa perde também o décimo terceiro e as férias proporcionais. Ficam o salário do mês e as férias que ela já tinha completado."},
+  {"id": "07-seguro-desemprego", "texto": "Um cuidado. Se a empresa ofereceu um acordo no lugar da demissão, some o seguro-desemprego. Neste exemplo, seriam até cinco parcelas, e elas não aparecem no acerto."},
+  {"id": "08-fechamento", "texto": "Faça a conta com o seu salário e as suas datas. É grátis, sem cadastro. O link está na descrição."}
+ ]
+}

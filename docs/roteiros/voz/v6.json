@@ -1,0 +1,14 @@
+{
+ "saida": "/home/paulo/Vídeos/calculosonline/calculosonline-v6/voz",
+ "nota": "Texto do roteiro v6-500-por-mes.md, aprovado pelo Paulo em 18/12/2026, com o crédito autorizado. Cálculos com acento na fala.",
+ "falas": [
+  {"id": "01-gancho", "texto": "Quinhentos reais por mês. Quanto isso vira em cinco, dez e vinte anos? Vamos fazer a conta."},
+  {"id": "02-simulacao", "texto": "Aqui no Cálculos Online, começo do zero, com quinhentos reais por mês. A taxa na tela é só um exemplo. Troque pela do seu investimento."},
+  {"id": "03-cinco-anos", "texto": "Em cinco anos, você guardou trinta mil reais. Com os juros, são trinta e oito mil."},
+  {"id": "04-dez-anos", "texto": "Em dez anos, saíram do seu bolso sessenta mil. E o total passa de cem mil."},
+  {"id": "05-vinte-anos", "texto": "Em vinte anos, você guardou cento e vinte mil. E o total passa de trezentos e sessenta mil. O dobro do tempo deu mais de três vezes o dinheiro."},
+  {"id": "06-juro-sobre-juro", "texto": "É o juro sobre juro. No começo, quase tudo é dinheiro seu. Depois, os juros de cada mês também rendem. Nesta conta, com uns treze anos, os juros já somam mais do que você guardou."},
+  {"id": "07-cuidados", "texto": "Agora, dois cuidados. Esta conta não desconta o imposto de renda. E, em vinte anos, os preços sobem. Trezentos e sessenta mil vão comprar bem menos do que compram hoje."},
+  {"id": "08-fechamento", "texto": "Faça a conta com o seu valor e o seu prazo. É grátis, sem cadastro. O link está na descrição."}
+ ]
+}

@@ -16,6 +16,27 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **18/12/2026 — V6 e V7 do canal: textos aprovados e voz gerada (Paulo: *"textos aprovados, pode gerar a voz e corrigir os
+  juros compostos"*); falta ele ouvir.** Roteiros `docs/roteiros/v6-500-por-mes.md` e `v7-demissao-acordo-ou-pedido.md`; 2.671
+  caracteres, saldo do ElevenLabs antes: 20.390. Pela primeira vez neste canal, um **clipe de IA da Higgsfield** na abertura, no
+  processo da V7 do Recibo Fácil (o Paulo gera, o assistente confere). **A V7 pode ser gravada já, e precisa sair antes da
+  tabela nova do INSS (~12/01).** A V6 espera o deploy (v0.58.1 + v0.59.0).
+  Post da V6 escrito (F104, `quanto-rende-500-reais-por-mes`). **Os 4 clipes da Higgsfield foram conferidos e aprovados** em 18/12;
+  trechos escolhidos nos roteiros.
+- **18/12/2026 — juros compostos com a taxa em % (v0.58.1), testes ok (Paulo); falta o deploy.** Ficou fora da F84:
+  quem digitava `1` recebia 100% ao mês. Link antigo (`taxaJuros`) é convertido. **Empréstimo e financiamento ainda pedem
+  decimal**; a V8 (Price ou SAC) vai precisar deles em %. Depois do deploy: IndexNow e sitemap com `juros-compostos`.
+
+- **18/12/2026 — F73: calculadora de horas (v0.58.0), testes ok (Paulo); falta o deploy.**
+  Paulo: *"Faça a F73 e na sequencia os videos V6 e V7 [...] E sim inclua o F103"*. Três modos numa página só: somar e
+  subtrair, tempo entre dois horários, hora ↔ decimal. A condição registrada em 23/09 (só gastar a F73 se a cauda de datas
+  respondesse) foi superada pela decisão do Paulo e pelos cliques de "somar horas" que a hora extra já recebia (F102).
+  Depois do deploy: IndexNow (`horas`, `hora-extra`, `datas`), sitemap e inspeção. O texto do Excel se apoia no artigo da
+  Microsoft lido pelo resultado da busca (o site não abre pelo leitor daqui). **Achado:** pela regra do
+  `quick-add-cobertura.spec.ts`, 6 campos de F99–F101 estão sem chip (abono, aposentadoria, seguro-desemprego); o Paulo
+  rodou os testes (165 passaram, 2 falharam: esta e um localizador ambíguo do `calculadora-horas.spec.ts`) e as duas foram
+  corrigidas em 18/12, com os chips postos nos 6 campos. Testes ok (Paulo) na segunda rodada.
+
 - **18/12/2026 — F103: MEI 2027 no DAS (v0.57.0), no ar em 18/12 às 22:05** (páginas, `llms.txt` e motor novo no
   chunk conferidos em produção; IndexNow 200 das duas; sitemap reenviado; inspeção: `das-mei` indexada, rastreada em
   18/12 às 15:44, antes do deploy; `margem-lucro` indexada, rastreada em 11/12). Commit `8fd1883`; testes ok (Paulo). Teto de R$ 110 mil, até 2
