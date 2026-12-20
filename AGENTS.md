@@ -273,11 +273,12 @@ volume de palavras e backlinks; sem mensalidade, recarga mínima de US$ 50). Con
 aberta pelo Paulo em 19/12/2026, com saldo dividido entre os projetos;
 `node dados/dataforseo.mjs` mostra o saldo sem gastar. Assinatura nova (conector do Semrush,
 Ahrefs) não entra sem decisão dele.
-**O que falta no código (cadastrar como F quando o Paulo pedir):** o
-`dados/semana.mjs` ainda não separa o GSC por aparelho (conferido em 19/12/2026), e
-não existe leitura de backlinks nem de SERP de celular (da DataForSEO só há o
-acesso e o saldo). Até lá, o bloco 1 sai por
-consulta à API do GSC feita na sessão, e o bloco 4, por export manual.
+**No código:** o bloco 1 sai na seção 3 do `dados/semana.mjs` ("Computador ×
+celular", F105, 19/12/2026). **Limite do GSC:** o total por aparelho é completo, mas
+por página e por consulta as buscas anonimizadas somem (sobram ~10% das impressões
+do site); com "Visível %" baixo, a posição por aparelho não representa a página.
+**Ainda falta (cadastrar como F quando o Paulo pedir):** backlinks e SERP de celular;
+da DataForSEO só há o acesso e o saldo. Até lá, o bloco 4 sai por export manual.
 
 **Ciclo "avalie / leia a pasta gsc".** Desde o F89, começa pelo boletim da API
 (acima), e a pasta `gsc/` fica para o que a API não cobre. Paulo põe exports de

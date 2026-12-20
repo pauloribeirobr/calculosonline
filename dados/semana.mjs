@@ -337,6 +337,65 @@ add(
   '',
 )
 
+// Computador × celular (F105, 19/12/2026; Paulo: "sim, faça a separação por aparelho no semana.mjs"). A posição média do
+// total mistura os dois; aqui cada um sai da dimensão `device`. O total é da semana; página e consulta usam 28 dias, porque
+// em 7 a amostra por aparelho fica pequena demais. Tablet aparece no total e fica fora das tabelas lado a lado.
+// Cuidado (conferido na API em 19/12/2026): o total por aparelho é completo, mas página × aparelho vem SEM as buscas
+// anonimizadas (1.709 de 17.113 impressões em 28 dias), e filtrar em vez de agrupar dá no mesmo. Por isso a tabela de
+// páginas traz o total da página e quanto dele é visível, e sai ordenada pelo total.
+add('### Computador × celular', '')
+{
+  const APARELHO = { DESKTOP: 'Computador', MOBILE: 'Celular', TABLET: 'Tablet' }
+  const [d0, d1, d28] = [mapa(await gsc(G0, ['device'])), mapa(await gsc(G1, ['device'])), mapa(await gsc(G28, ['device']))]
+  const p1 = (r) => (r ? +r.position.toFixed(1) : '—')
+  add(
+    markdown(
+      ['Aparelho', 'Impressões', 'Anterior', 'Variação', 'Cliques', 'Cliques ant.', 'CTR %', 'Posição', 'Posição ant.', 'Cliques 28 d', 'Impressões 28 d', 'Posição 28 d'],
+      Object.keys(APARELHO)
+        .filter((k) => d28.has(k))
+        .map((k) => {
+          const [a, b, c] = [d0.get(k), d1.get(k), d28.get(k)]
+          return [APARELHO[k], a?.impressions || 0, b?.impressions || 0, sinal(pct(a?.impressions || 0, b?.impressions || 0)), a?.clicks || 0, b?.clicks || 0, a ? +(a.ctr * 100).toFixed(2) : '—', p1(a), p1(b), c.clicks, c.impressions, p1(c)]
+        }),
+    ),
+    '',
+  )
+  // Uma linha por página (ou consulta), com os dois aparelhos. Diferença = posição no celular − no computador: positiva é
+  // pior no celular. Só sai quando os dois têm 5+ impressões; com menos, uma busca só muda o número.
+  const ladoALado = (rows, rotulo, fmt, minimo, totais) => {
+    const m = new Map()
+    for (const r of rows) {
+      const [k, ap] = r.keys
+      if (!m.has(k)) m.set(k, {})
+      m.get(k)[ap] = r
+    }
+    for (const k of totais?.keys() || []) if (!m.has(k)) m.set(k, {})
+    const visivel = (o) => Object.values(o).reduce((t, r) => t + r.impressions, 0)
+    const imp = ([k, o]) => (totais ? totais.get(k)?.impressions || 0 : visivel(o))
+    const linhas = [...m]
+      .filter((l) => imp(l) >= minimo)
+      .sort((a, b) => imp(b) - imp(a))
+      .slice(0, 15)
+      .map(([k, o]) => {
+        const { DESKTOP: c, MOBILE: t } = o
+        const dif = c?.impressions >= 5 && t?.impressions >= 5 ? +(t.position - c.position).toFixed(1) : null
+        return [fmt(k), ...(totais ? [imp([k, o]), n1(taxa(visivel(o), imp([k, o])))] : []), c?.impressions || 0, c?.clicks || 0, p1(c), t?.impressions || 0, t?.clicks || 0, p1(t), dif === null ? '—' : `${dif > 0 ? '+' : ''}${br(dif, 1)}`]
+      })
+    return linhas.length
+      ? markdown([rotulo, ...(totais ? ['Impr. total', 'Visível %'] : []), 'Impr. PC', 'Cliques PC', 'Posição PC', 'Impr. celular', 'Cliques celular', 'Posição celular', 'Diferença'], linhas)
+      : `_Nenhuma com ${minimo}+ impressões em 28 dias._`
+  }
+  add(
+    '_O total por aparelho, acima, é completo. Por página e por consulta, o Google tira as buscas anonimizadas: as colunas de PC e celular mostram só a parte visível. Com "Visível %" baixo, a posição por aparelho não representa a página._',
+    '',
+    `**Páginas** (28 dias, ${G28[0]} → ${G28[1]}; as 15 com mais impressões; diferença positiva = pior no celular):`,
+    '',
+    ladoALado(await gsc(G28, ['page', 'device']), 'Página', pg, 20, mapa(await gsc(G28, ['page']))),
+    '',
+  )
+  add('**Consultas** (28 dias; 10+ impressões; só as que o GSC mostra):', '', ladoALado(await gsc(G28, ['query', 'device']), 'Consulta', (k) => k, 10), '')
+}
+
 // ===== 4. Indexação no Google =====
 // Inspeção de URL pela API (escopo webmasters.readonly, o mesmo do GSC) em todas as URLs do sitemap. Em 27/11/2026 achou 5
 // fora do índice, entre elas a maior página do site no Bing, coisa que nenhuma outra fonte mostrava.

@@ -2,13 +2,6 @@
   "nota": "Raio-X semanal, seção 'Acompanhamento das entregas'. Cada entrega com o que medir, a linha de base e a data da leitura. Ao ler, mudar 'status' para o resultado (ex.: 'passou: 31,7%') e manter a linha até a próxima rodada; depois, apagar. Datas em AAAA-MM-DD.",
   "itens": [
     {
-      "entrega": "JSON-LD sem referência solta (v0.45.2, no ar em 27/11)",
-      "medir": "Teste de resultados aprimorados do /blog e de uma calculadora; GSC → Melhorias (navegação estrutural) sem erro",
-      "base": "/blog: 1 erro crítico (itemListElement); 23 calculadoras com #webpage solto (27/11)",
-      "leitura": "2026-12-04",
-      "status": "passou (Raio-X de 17/12, pela API de inspeção de URL): /blog com resultados aprimorados PASS, só a navegação estrutural detectada, sem erro (rastreio de 27/11, depois da v0.45.2). Aviso menor no Dataset do INSS (spatialCoverage), na manutenção. Sai na próxima rodada"
-    },
-    {
       "entrega": "/feriados responde \"amanhã é feriado?\" (v0.46.0 em 27/11; F96 / v0.50.0, resposta no HTML do servidor, pronta em 13/12)",
       "medir": "Cliques e impressões do /feriados no BWT (seção 5 do Raio-X), sobretudo na semana do próximo feriado",
       "base": "semana de 20/11: 1.036 impressões, 1 clique, posição 8. Semana de 04/12: 529 impressões, 1 clique, 8º; família \"amanhã é feriado\" (semana de 11/12) ~1.300 impressões, 0 cliques, 6º–8º",
@@ -20,42 +13,35 @@
       "medir": "Sessões com cálculo ÷ sessões de /calculadora/hora-extra (GA4); erro de formulário por campo (customEvent:calculator_slug × customEvent:error_fields, seção 7 do semana.mjs); clique morto no Clarity e 2–3 gravações",
       "base": "26/11–16/12: 24 sessões, 7 com cálculo (29%), 0 erro de validação; Clarity PC 13,6% de clique morto (22). Para comparar: férias + 13º 66%, rescisão 50%, férias 48%",
       "leitura": "2026-12-24",
-      "status": "18/12: a causa provável é outra: no Bing, 17 dos 39 cliques em 14 semanas vieram de buscas por somar ou contar horas, e o formulário pedia o total do mês. Entregue a F102 (v0.56.0, soma dia a dia). Ler a taxa de cálculo no Raio-X de 24/12 (ainda pouco dado) e de novo em ~14/01; base 29%"
-    },
-    {
-      "entrega": "F70 — clique morto (o valor clicado copia)",
-      "medir": "Clique morto da ferias-e-decimo-terceiro no PC (Clarity) e result_copied (GA4)",
-      "base": "62,5% em 17/11 → 31,7% em 25/11 → 34,9% em 27/11",
-      "leitura": "2026-12-20",
-      "status": "passou; o resto é <select> nativo, decidir depois de 20/12. 40,4% em 23–29/11 (amostra 52), na semana de mais uso; result_copied 16 (2); 01/12: 35,8% em 24–30/11 (amostra 53); result_copied 17 (2); 17/12: 24,4% em 10–16/12 (amostra 41); INSS no PC 28,6% (21); result_copied 13 (21). **Encerrada em 17/12** (decisão do Paulo: não mexer nos <select> nativos). Clarity 26/11–16/12 no PC: Tesouro Reserva, sem <select>, 31,3% (16); férias + 13º 29,8% (124); 13º 11,5% (26), eram 40% em nov com os mesmos <select>. GA4, sessões com cálculo: férias + 13º 66%, INSS 77%, Tesouro Reserva 74%. O clique morto não acompanha o <select> nem derruba o uso. Sai na próxima rodada"
+      "status": "18/12: a causa provável é outra: no Bing, 17 dos 39 cliques em 14 semanas vieram de buscas por somar ou contar horas, e o formulário pedia o total do mês. Entregue a F102 (v0.56.0, soma dia a dia). Ler a taxa de cálculo no Raio-X de 24/12 (ainda pouco dado) e de novo em ~14/01; base 29%; 19/12: 12–18/12, 9 sessões, 4 com cálculo (44%), quase tudo antes da F102"
     },
     {
       "entrega": "F83 — simulador do Tesouro Reserva, no ar em 25/11",
       "medir": "Impressões no GSC e sessões no GA4 de /calculadora/tesouro-reserva",
       "base": "0 impressões (não reconhecida pelo Google em 27/11); 2 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "indexada em 27/11; Raio-X de 13/12: GSC 04–10/12 1.169 impressões @ 6,6 e 6 cliques (1.491 @ 6,4); GA4 06–12/12 11 sessões na página, 9 com cálculo (20/17); 17/12: GSC 08–14/12 769 impressões @ 6,7 e 3 cliques (1.690 @ 6,5): a demanda pelo produto segue caindo, a posição não; GA4 10–16/12 8 sessões na página, 6 com cálculo"
+      "status": "indexada em 27/11; Raio-X de 13/12: GSC 04–10/12 1.169 impressões @ 6,6 e 6 cliques (1.491 @ 6,4); GA4 06–12/12 11 sessões na página, 9 com cálculo (20/17); 17/12: GSC 08–14/12 769 impressões @ 6,7 e 3 cliques (1.690 @ 6,5): a demanda pelo produto segue caindo, a posição não; GA4 10–16/12 8 sessões na página, 6 com cálculo; 19/12: GSC 10–16/12 778 impressões @ 6,7 e 3 cliques (1.333 @ 6,5); GA4 12–18/12 6 sessões, 4 com cálculo"
     },
     {
       "entrega": "Canal: V1 (Tesouro Reserva), publicada em 25/11",
       "medir": "Visualizações e sessões da campanha v1-tesouro-reserva",
       "base": "27/11: normal 12 visualizações, Short 167 (o print de 159 e 7 VPH era o Short); 3 sessões em 20–26/11",
       "leitura": "2026-12-23",
-      "status": "em andamento; 30/11: normal 15, Short 176; 5 sessões em 23–29/11; 01/12: normal 16, Short 176; 5 sessões em 24–30/11; 13/12: normal 30, Short 184; 6 sessões desde a publicação; 17/12: vídeo na página do Tesouro Reserva (v0.52.2), medir também as visualizações com origem em site incorporado; 17/12 (rodada): normal 32, Short 185; 7 sessões desde a publicação"
+      "status": "em andamento; 30/11: normal 15, Short 176; 5 sessões em 23–29/11; 01/12: normal 16, Short 176; 5 sessões em 24–30/11; 13/12: normal 30, Short 184; 6 sessões desde a publicação; 17/12: vídeo na página do Tesouro Reserva (v0.52.2), medir também as visualizações com origem em site incorporado; 17/12 (rodada): normal 32, Short 185; 7 sessões desde a publicação; 19/12: normal 32, Short 185; 7 sessões desde a publicação"
     },
     {
       "entrega": "Canal: V2 (2ª parcela do 13º), publicada em 27/11",
       "medir": "Visualizações e sessões da campanha v2-segunda-parcela-13",
       "base": "0 (publicada em 27/11)",
       "leitura": "2026-12-25",
-      "status": "em andamento; 30/11: Short 425 visualizações, 1 sessão; 01/12: normal 65, Short 434; 1 sessão; 13/12: normal 90, Short 571; 2 sessões em 06–12/12, 3 desde a publicação; 17/12: normal 96, Short 608; 3 sessões em 10–16/12, 4 desde a publicação"
+      "status": "em andamento; 30/11: Short 425 visualizações, 1 sessão; 01/12: normal 65, Short 434; 1 sessão; 13/12: normal 90, Short 571; 2 sessões em 06–12/12, 3 desde a publicação; 17/12: normal 96, Short 608; 3 sessões em 10–16/12, 4 desde a publicação; 19/12: normal 104, Short 626; 4 sessões desde a publicação"
     },
     {
       "entrega": "Canal: V3 (férias e 13º juntos), publicada em 01/12",
       "medir": "Visualizações e sessões da campanha v3-ferias-e-13",
       "base": "0 (publicada em 01/12)",
       "leitura": "2026-12-29",
-      "status": "em andamento; 01/12 (dia da publicação): normal 1, Short 264; 13/12: normal 5, Short 571; 0 sessão; 17/12: normal 7, Short 598; 0 sessão"
+      "status": "em andamento; 01/12 (dia da publicação): normal 1, Short 264; 13/12: normal 5, Short 571; 0 sessão; 17/12: normal 7, Short 598; 0 sessão; 19/12: normal 8, Short 627; 0 sessão"
     },
     {
       "entrega": "F92 — rescisão com exemplo completo e motor corrigido (v0.47.0; Raio-X de 01/12, proposta 1)",
@@ -69,7 +55,7 @@
       "medir": "Visualizações e sessões da campanha v4-cdb-ou-tesouro-selic; GSC de /calculadora/tesouro-direto e /calculadora/cdb",
       "base": "0 (publicada em 01/12, ~23h)",
       "leitura": "2026-12-29",
-      "status": "em andamento; IndexNow das 49 URLs do sitemap em 16/12 (200), inclui tesouro-direto e cdb; post da V4 (F98, /blog/cdb-ou-tesouro-selic-qual-rende-mais) no ar em 17/12; 13/12: normal 3, Short 101; 0 sessão; 17/12: normal 4, Short 101; 0 sessão. Tesouro Direto no Google caiu de ~200 impressões/dia @ ~9 (01–08/12) para ~30/dia @ 15–29 (09–16/12) sem mudança na página; Serper 17/12: fora do top 10 em \"simulador tesouro direto\" e \"calculadora tesouro direto\""
+      "status": "em andamento; IndexNow das 49 URLs do sitemap em 16/12 (200), inclui tesouro-direto e cdb; post da V4 (F98, /blog/cdb-ou-tesouro-selic-qual-rende-mais) no ar em 17/12; 13/12: normal 3, Short 101; 0 sessão; 17/12: normal 4, Short 101; 0 sessão. Tesouro Direto no Google caiu de ~200 impressões/dia @ ~9 (01–08/12) para ~30/dia @ 15–29 (09–16/12) sem mudança na página; Serper 17/12: fora do top 10 em \"simulador tesouro direto\" e \"calculadora tesouro direto\"; 19/12: normal 4, Short 101; 0 sessão; Tesouro Direto 10–16/12: 252 impressões @ 20,3 (1.263 @ 9,2)"
     },
     {
       "entrega": "F93 — vídeo do canal dentro do post (v0.48.0): V2 no post do 13º, V3 no do salário depois das férias",
@@ -90,7 +76,7 @@
       "medir": "Visualizações e sessões da campanha v5-poupanca-10-mil; impressões do post com vídeo no GSC",
       "base": "0 (publicada em 03/12, ~18h45)",
       "leitura": "2026-12-31",
-      "status": "em andamento; v0.49.2 no ar (vídeo no post conferido em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200); 13/12: normal 11, Short 298; 0 sessão; 17/12: normal 12, Short 299; 0 sessão"
+      "status": "em andamento; v0.49.2 no ar (vídeo no post conferido em 16/12); IndexNow das 49 URLs do sitemap em 16/12 (200); 13/12: normal 11, Short 298; 0 sessão; 17/12: normal 12, Short 299; 0 sessão; 19/12: normal 12, Short 299; 0 sessão"
     },
     {
       "entrega": "Virada 2027 no dia da publicação (Raio-X de 13/12, proposta 2): motor pronto na v0.50.2; tabelas, exemplos e títulos de INSS, salário líquido e IRRF quando saírem o decreto e a portaria (docs/virada-2027.md)",
@@ -167,14 +153,14 @@
       "medir": "Visualizações do normal e do Short; sessões da campanha v7-demissao-ou-acordo; impressões do post direitos-trabalhistas-na-demissao-guia-completo com vídeo no GSC",
       "base": "vídeo novo: zero. Post: a tirar no Raio-X de 24/12",
       "leitura": "2027-01-16",
-      "status": "publicada; vídeo no post no ar em 19/12 (conferido às 16:39); IndexNow 200 e sitemap às 16:40; inspeção: post indexado, rastreado em 15/09"
+      "status": "publicada; vídeo no post no ar em 19/12 (conferido às 16:39); IndexNow 200 e sitemap às 16:40; inspeção: post indexado, rastreado em 15/09; 19/12, mesmo dia: normal 0, Short 181"
     },
     {
       "entrega": "Canal: V6 (R$ 500 por mês), publicada em 19/12; vídeo no post na v0.59.3",
       "medir": "Visualizações do normal e do Short; sessões da campanha v6-500-por-mes; impressões do post quanto-rende-500-reais-por-mes com vídeo no GSC",
       "base": "vídeo novo: zero. Post no ar desde 18/12, ainda fora do índice do Google em 19/12",
       "leitura": "2027-01-16",
-      "status": "publicada; vídeo no post no ar em 19/12 (conferido às 16:39); IndexNow 200 e sitemap às 16:40; inspeção: post ainda desconhecido do Google"
+      "status": "publicada; vídeo no post no ar em 19/12 (conferido às 16:39); IndexNow 200 e sitemap às 16:40; inspeção: post ainda desconhecido do Google; 19/12, mesmo dia: normal 2, Short 78"
     }
   ]
 }

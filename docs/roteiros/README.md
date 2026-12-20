@@ -100,6 +100,8 @@ concorrentes ninguém faz isso hoje (ver "Pauta" abaixo). E a esteira já existe
    (e `facebook`/`instagram` com `utm_medium=social`, se houver as contas). Só mede onde é clicável: a
    descrição do vídeo normal. Conferir que a página com UTM responde 200 com o `canonical` limpo.
 8. **Gravação em produção conta como uso:** anotar dia e hora no `MEMORY.md` para descontar nas leituras.
+9. **Erro do site visto na gravação: corrigir, subir e depois regravar** (Paulo, 19/12/2026: *"O que for erro corritgimos, subimos e
+   depois regravamos"*). O vídeo não é publicado com o erro na tela. Precedente: a V6, com o título "Mês" sumindo na tabela.
 
 ## Publicação
 

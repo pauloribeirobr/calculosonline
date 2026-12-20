@@ -16,9 +16,17 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **Vídeo é opção em toda estratégia (Paulo, 19/12/2026):** *"Agora estamos com o highsfield mcp. Então criar videos não é problema. Se
+  precisar criar videos como estratégia é só a gente faz"*. Em 19/12 o MCP ainda não aparecia nas ferramentas da sessão do assistente.
+- **19/12/2026 — Raio-X com computador × celular (F105), `docs/semanas/2026-12-19.md`.** 228 sessões de gente (176), 308 cálculos
+  (202). GA4, Brasil, 28 dias: computador 620 sessões, celular 86. GSC, 28 dias: celular 11.691 impressões @ 10,1 e 38 cliques;
+  computador 5.337 @ 15,5 e 19 cliques. GSC 10–16/12: 3.996 impressões (5.798), 12 cliques (20). Margem de lucro 1.241 (324) @ 5,7; INSS
+  30 sessões (11). BWT: 123 cliques (118). Serper: 0 de 29 no top 10, saldo 1.457. 50 de 55 URLs no índice. As
+  propostas 1 e 2 (INSS 2027 e margem com custos separados) viraram a F106. O 13º acabou em 18/12: queda na próxima semana é esperada.
+- **Regra do canal (Paulo, 19/12/2026):** erro do site visto na gravação se corrige, sobe e só então se regrava (`docs/roteiros/README.md`).
 - **19/12/2026 — Raio-X ampliado e acesso à DataForSEO** (pedido do Paulo em outra sessão; revisado e commitado a pedido dele). As
   regras estão no `AGENTS.md` (dois canais, palavras propostas, concorrentes, backlinks). Acesso conferido em 19/12: saldo de
-  US$ 50,81, sem gasto. **Falta no código, se o Paulo pedir:** GSC por aparelho no `semana.mjs`, SERP de celular e backlinks.
+  US$ 50,81, sem gasto. **Falta no código, se o Paulo pedir:** SERP de celular e backlinks (o GSC por aparelho é a F105).
 - **19/12/2026 — V6 e V7 do canal publicadas pelo Paulo.** V7: normal `8GQldLGF82M` (13:24), Short `Dwj9HUBsrH8` (13:27), no post
   `direitos-trabalhistas-na-demissao-guia-completo` (v0.59.2). V6: normal `aC4voGhk6CQ` (16:18, a regravada na v0.59.1), Short
   `02y_llA-sr4` (16:29), no post `quanto-rende-500-reais-por-mes` (v0.59.3). **As duas versões no ar**, conferidas em produção às
