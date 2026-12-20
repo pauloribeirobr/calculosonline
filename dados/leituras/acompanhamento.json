@@ -167,21 +167,21 @@
       "medir": "Impressões, cliques e posição de /calculadora/inss no BWT; consultas com \"2027\" no BWT e no GSC; sessões com cálculo no GA4",
       "base": "BWT, semana de 11/12: 389 impressões, 9 cliques, 8º. GA4 12–18/12: 30 sessões, 26 com cálculo",
       "leitura": "2027-01-20",
-      "status": "testada e commitada em 19/12, à espera do deploy. No dia da portaria, a seção dá lugar aos valores (docs/virada-2027.md)"
+      "status": "no ar em 19/12 (conferida às 23:40); IndexNow e sitemap às 23:41. No dia da portaria, a seção dá lugar aos valores (docs/virada-2027.md)"
     },
     {
       "entrega": "Margem de lucro com custos separados (F106, v0.60.0)",
       "medir": "Impressões, cliques e posição de /calculadora/margem-lucro no GSC; consultas com frete, taxa, maquininha; sessões com cálculo no GA4",
       "base": "GSC 10–16/12: 1.241 impressões @ 5,7, 4 cliques. GA4 12–18/12: 5 sessões, 1 com cálculo",
       "leitura": "2027-01-20",
-      "status": "testada e commitada em 19/12, à espera do deploy"
+      "status": "no ar em 19/12 (conferida às 23:40); IndexNow e sitemap às 23:41"
     },
     {
       "entrega": "\"Confira este cálculo na sua calculadora\" nas 27 calculadoras (F107, v0.60.0)",
       "medir": "Evento calculation_steps_opened ÷ cálculos, por calculadora (GA4). Mostra onde o passo a passo é usado",
       "base": "recurso novo: zero",
       "leitura": "2027-01-20",
-      "status": "testada e commitada em 19/12, à espera do deploy"
+      "status": "no ar em 19/12 (conferida às 23:40); IndexNow e sitemap às 23:41"
     }
   ]
 }
