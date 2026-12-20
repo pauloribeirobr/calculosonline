@@ -16,14 +16,24 @@
  *    férias indenizadas (com o 1/3) são isentos de IRRF
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasDoDia } from '../tabelas'
+import { passosINSS, passosIRRF } from '../tabelas/conferencia'
 import {
   anosCompletos,
   arredondar,
+  conta,
+  contaSoma,
   diasNoMes,
   formatarBRL,
   mesesEntre,
+  passo,
+  porcento,
   validarSalario,
 } from '../utils'
 
@@ -411,18 +421,20 @@ export function calcularRescisao(params: RescisaoParams): ResultadoOuErro<Rescis
     const dependentes = params.numeroDependentesIRRF ?? 0
     const inssSaldo = calcularINSSProgressivo(saldoSalario, tabelas).valorINSS
     const inss13 = calcularINSSProgressivo(decimoTerceiro, tabelas).valorINSS
-    const irrfSaldo = calcularIRRFMensal({
+    const irSaldo = calcularIRRFMensal({
       salarioBruto: saldoSalario,
       inss: inssSaldo,
       numeroDependentes: dependentes,
       tabelas,
-    }).valorIRRF
-    const irrf13 = calcularIRRFMensal({
+    })
+    const ir13 = calcularIRRFMensal({
       salarioBruto: decimoTerceiro,
       inss: inss13,
       numeroDependentes: dependentes,
       tabelas,
-    }).valorIRRF
+    })
+    const irrfSaldo = irSaldo.valorIRRF
+    const irrf13 = ir13.valorIRRF
     const valorINSS = arredondar(inssSaldo + inss13)
     const valorIRRF = arredondar(irrfSaldo + irrf13)
 
@@ -509,7 +521,107 @@ export function calcularRescisao(params: RescisaoParams): ResultadoOuErro<Rescis
       { descricao: 'Total Líquido', valor: totalLiquido, tipo: 'credito' },
     ]
 
+    const salario = params.salarioBruto
+    const verbas = [
+      saldoSalario,
+      avisoPrevio,
+      feriasVencidasValor,
+      feriasPeriodoFechado,
+      feriasProporcionais,
+      decimoTerceiro,
+      multaFGTS,
+    ].filter((v) => v > 0)
+    const descontos = [inssSaldo, inss13, irrfSaldo, irrf13].filter((v) => v > 0)
+    const conferencia: PassoConferencia[] = [
+      passo(
+        'Saldo de salário',
+        `Divida o salário pelos dias do mês da saída (${totalDiasUltimoMes}) e multiplique pelos dias trabalhados: ${formatarBRL(saldoSalario)}.`,
+        conta(salario, '÷', totalDiasUltimoMes, '×', diasUltimoMes),
+      ),
+      ...(avisoPrevio > 0
+        ? [
+            passo(
+              'Aviso prévio indenizado',
+              `Divida o salário por 30 e multiplique pelos dias do aviso: ${formatarBRL(avisoPrevio)}.`,
+              conta(salario, '÷', 30, '×', diasAvisoPrevio),
+            ),
+          ]
+        : []),
+      ...(feriasVencidasValor > 0
+        ? [
+            passo(
+              'Férias vencidas + 1/3',
+              `Um salário por período vencido. Dividir por 3 e multiplicar por 4 já soma o 1/3: ${formatarBRL(feriasVencidasValor)}.`,
+              conta(salario, '×', periodosVencidos, '÷', 3, '×', 4),
+            ),
+          ]
+        : []),
+      ...(feriasPeriodoFechado > 0
+        ? [
+            passo(
+              'Férias do período completo + 1/3',
+              `Um salário mais 1/3: ${formatarBRL(feriasPeriodoFechado)}.`,
+              conta(salario, '÷', 3, '×', 4),
+            ),
+          ]
+        : []),
+      ...(feriasProporcionais > 0
+        ? [
+            passo(
+              'Férias proporcionais + 1/3',
+              `Divida o salário por 12 e multiplique pelos meses (${mesesProporcionaisFerias}). Dividir por 3 e multiplicar por 4 soma o 1/3: ${formatarBRL(feriasProporcionais)}.`,
+              conta(salario, '÷', 12, '×', mesesProporcionaisFerias, '÷', 3, '×', 4),
+            ),
+          ]
+        : []),
+      ...(decimoTerceiro > 0
+        ? [
+            passo(
+              '13º proporcional',
+              `Divida o salário por 12 e multiplique pelos meses (${meses13}): ${formatarBRL(decimoTerceiro)}.`,
+              conta(salario, '÷', 12, '×', meses13),
+            ),
+          ]
+        : []),
+      ...(multaFGTS > 0
+        ? [
+            passo(
+              'Multa do FGTS',
+              `${porcento(percentualMulta)} do saldo do FGTS: ${formatarBRL(multaFGTS)}.`,
+              conta(params.saldoFGTS, '×', percentualMulta),
+            ),
+          ]
+        : []),
+      ...(verbas.length > 1
+        ? [passo('Total bruto', `Some tudo: ${formatarBRL(totalBruto)}.`, contaSoma(verbas))]
+        : []),
+      ...passosINSS(saldoSalario, inssSaldo, tabelas, 'INSS do saldo de salário'),
+      ...passosIRRF({
+        rendimento: saldoSalario,
+        inss: inssSaldo,
+        numeroDependentes: dependentes,
+        ir: irSaldo,
+        tabelas,
+        nome: 'IRRF do saldo de salário',
+      }),
+      ...passosINSS(decimoTerceiro, inss13, tabelas, 'INSS do 13º'),
+      ...passosIRRF({
+        rendimento: decimoTerceiro,
+        inss: inss13,
+        numeroDependentes: dependentes,
+        ir: ir13,
+        tabelas,
+        nome: 'IRRF do 13º',
+      }),
+      passo(
+        'Total líquido',
+        `O total bruto menos os descontos. Aviso indenizado, férias e multa do FGTS não têm desconto: ${formatarBRL(totalLiquido)}.`,
+        contaSoma([totalBruto, ...descontos.map((v) => -v)]),
+      ),
+    ]
+
     return {
+      conferencia,
       saldoSalario,
       avisoPrevio,
       feriasVencidas: feriasVencidasValor,
@@ -611,6 +723,7 @@ export function calcularRescisao(params: RescisaoParams): ResultadoOuErro<Rescis
       resultado: principal.totalLiquido,
       ...(avisos.length > 0 ? { avisos } : {}),
       detalhamento,
+      conferencia: principal.conferencia,
       baseCalculo: `Rescisão por ${params.motivoRescisao} | ${anos} anos completos, ${mesesTrabalhados} meses de serviço`,
       fonteJuridica:
         'CLT arts. 146 e 477–487 | Lei 4.090/1962 | Lei 12.506/2011 | Lei 8.036/1990 art. 18 | Decreto 3.048/1999 art. 214 | Lei 8.134/1990 art. 16',

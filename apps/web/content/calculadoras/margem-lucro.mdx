@@ -68,6 +68,38 @@ Preço de venda = 80 × 1,50 = R$ 120
 (Isso equivale a uma margem de apenas 33,3%)
 ```
 
+## Frete, embalagem e taxa da maquininha no preço
+
+Frete, embalagem e comissão são custos da venda: somam ao custo do produto. A taxa da maquininha, da
+loja on-line ou do aplicativo de entrega é diferente. Ela é cobrada **sobre o preço de venda**, então
+entra na conta junto com a margem:
+
+```
+Custos = Produto + Frete + Embalagem + Outros custos
+Preço de venda = Custos ÷ (1 − Margem − Taxa)
+```
+
+**Exemplo:** um produto custa R$ 50. Você paga R$ 8 de frete e R$ 2 de embalagem, a taxa da maquininha é
+de 5% e a margem desejada é de 30%:
+
+```
+Custos = 50 + 8 + 2 = R$ 60
+Preço de venda = 60 ÷ (1 − 0,30 − 0,05) = 60 ÷ 0,65 = R$ 92,31
+Taxa = 92,31 × 5% = R$ 4,62
+Lucro = 92,31 − 60 − 4,62 = R$ 27,69 (30% do preço)
+```
+
+Veja o que acontece com a margem quando um custo fica de fora:
+
+| Como o preço foi feito | Preço | Lucro de verdade | Margem de verdade |
+|---|---:|---:|---:|
+| Só com o custo do produto | R$ 71,43 | R$ 7,86 | 11% |
+| Com a taxa de 5% somada ao custo | R$ 90,00 | R$ 25,50 | 28,33% |
+| Com a taxa sobre o preço | R$ 92,31 | R$ 27,69 | 30% |
+
+Na calculadora, esses campos são opcionais. A taxa muda conforme a empresa, a forma de pagamento
+(débito, crédito ou parcelado) e o prazo para receber: use a do seu contrato.
+
 ## Tipos de margem de lucro
 
 ### Margem bruta
@@ -139,6 +171,12 @@ implícito. Uma venda a 30 dias sem juros no preço equivale a desconto de ~1% s
 preço à vista (custo do CDI).
 
 ## Perguntas frequentes sobre margem de lucro
+
+**Como colocar a taxa da maquininha no preço de venda?**
+
+Divida os custos por 1 menos a margem e menos a taxa. Com custos de R$ 60, margem de 30% e taxa de 5%, a
+conta é 60 ÷ 0,65, e o preço fica em R$ 92,31. Somar os 5% ao custo não basta: a taxa é cobrada sobre
+o preço de venda, que é maior, e a margem cairia para 28,33%.
 
 **Qual é uma boa margem de lucro?**
 

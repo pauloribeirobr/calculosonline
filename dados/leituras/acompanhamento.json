@@ -161,6 +161,27 @@
       "base": "vídeo novo: zero. Post no ar desde 18/12, ainda fora do índice do Google em 19/12",
       "leitura": "2027-01-16",
       "status": "publicada; vídeo no post no ar em 19/12 (conferido às 16:39); IndexNow 200 e sitemap às 16:40; inspeção: post ainda desconhecido do Google; 19/12, mesmo dia: normal 2, Short 78"
+    },
+    {
+      "entrega": "INSS 2027 antes da portaria (F106, v0.60.0)",
+      "medir": "Impressões, cliques e posição de /calculadora/inss no BWT; consultas com \"2027\" no BWT e no GSC; sessões com cálculo no GA4",
+      "base": "BWT, semana de 11/12: 389 impressões, 9 cliques, 8º. GA4 12–18/12: 30 sessões, 26 com cálculo",
+      "leitura": "2027-01-20",
+      "status": "testada e commitada em 19/12, à espera do deploy. No dia da portaria, a seção dá lugar aos valores (docs/virada-2027.md)"
+    },
+    {
+      "entrega": "Margem de lucro com custos separados (F106, v0.60.0)",
+      "medir": "Impressões, cliques e posição de /calculadora/margem-lucro no GSC; consultas com frete, taxa, maquininha; sessões com cálculo no GA4",
+      "base": "GSC 10–16/12: 1.241 impressões @ 5,7, 4 cliques. GA4 12–18/12: 5 sessões, 1 com cálculo",
+      "leitura": "2027-01-20",
+      "status": "testada e commitada em 19/12, à espera do deploy"
+    },
+    {
+      "entrega": "\"Confira este cálculo na sua calculadora\" nas 27 calculadoras (F107, v0.60.0)",
+      "medir": "Evento calculation_steps_opened ÷ cálculos, por calculadora (GA4). Mostra onde o passo a passo é usado",
+      "base": "recurso novo: zero",
+      "leitura": "2027-01-20",
+      "status": "testada e commitada em 19/12, à espera do deploy"
     }
   ]
 }

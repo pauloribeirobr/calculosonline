@@ -307,6 +307,13 @@ veio e pedir o resto numa linha. Cuidados de leitura:
   período → Exportar). No Semrush ele se vira sozinho (Domain Overview, SERP,
   volume/KD) e manda print ou colagem.
 
+- **"Confira este cálculo na sua calculadora" (F107, 19/12/2026):** calculadora nova já nasce com o passo a passo (`conferencia` no
+  resultado do motor, montado com `conta()` de `packages/core/src/utils/conferencia.ts`). As regras estão no topo
+  desse arquivo: sem parênteses, nunca × ou ÷ depois de + ou −, potência (`^`) só no começo, nada de arredondar no meio, e número com
+  reticências só no começo da conta (é o que já está no visor). INSS e IRRF saem de `tabelas/conferencia.ts`; montante e juros, de
+  `financeiro/conferencia.ts`; renda fixa, de `investimentos/conferencia.ts`. O teste `conferencia.test.ts` refaz cada conta lendo o
+  texto: incluir a calculadora nova em `utils/__tests__/casos-conferencia.ts` e em `apps/web/tests/e2e/entradas.ts`.
+
 ---
 
 ## Estado atual das sprints (atualizado em 2026-07-19)

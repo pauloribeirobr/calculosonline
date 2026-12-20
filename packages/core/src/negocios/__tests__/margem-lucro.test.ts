@@ -169,4 +169,86 @@ describe('calcularMargemLucro', () => {
       }
     })
   })
+
+  describe('custos separados (F106)', () => {
+    const venda = { custoTotal: 50, frete: 8, embalagem: 2, taxaVendaPercent: 5 }
+    const dados = (p: Parameters<typeof calcularMargemLucro>[0]) => {
+      const r = calcularMargemLucro(p)
+      if (!r.sucesso) throw new Error(JSON.stringify(r.erros))
+      return r.dados
+    }
+
+    it('margem de 30% com taxa de 5%: 60 ÷ 0,65 = R$ 92,31', () => {
+      expect(dados({ ...venda, margemDesejadaPercent: 30 }).dados).toEqual({
+        precoVenda: 92.31,
+        lucro: 27.69,
+        margemLucro: 30,
+        markup: 46.15,
+        custos: 60,
+        taxaVenda: 4.62,
+      })
+    })
+
+    it('os preços errados da tabela da página dão 11% e 28,33%', () => {
+      expect(dados({ ...venda, precoVenda: 71.43 }).dados).toMatchObject({
+        lucro: 7.86,
+        margemLucro: 11,
+      })
+      expect(dados({ ...venda, precoVenda: 90 }).dados).toMatchObject({
+        lucro: 25.5,
+        margemLucro: 28.33,
+      })
+    })
+
+    it('markup de 50% é lucro de 50% dos custos, depois da taxa', () => {
+      expect(dados({ ...venda, markupPercent: 50 }).dados).toMatchObject({
+        precoVenda: 94.74,
+        lucro: 30,
+        markup: 50,
+      })
+    })
+
+    it('campos vazios (ausentes, zero ou NaN) dão o mesmo resultado e o mesmo detalhamento', () => {
+      const antes = dados({ custoTotal: 100, margemDesejadaPercent: 30 })
+      const zeros = dados({
+        custoTotal: 100,
+        margemDesejadaPercent: 30,
+        frete: 0,
+        embalagem: NaN,
+        outrosCustos: 0,
+        taxaVendaPercent: 0,
+      })
+      expect(zeros).toEqual(antes)
+      expect(antes.detalhamento.map((d) => d.descricao)).toEqual([
+        'Custo Total',
+        'Preço de Venda',
+        'Lucro',
+        'Margem de Lucro',
+        'Markup',
+      ])
+    })
+
+    it('lista cada custo informado, o total e a taxa', () => {
+      const linhas = dados({ ...venda, outrosCustos: 1, precoVenda: 100 }).detalhamento
+      expect(linhas.map((d) => [d.descricao, d.valor]).slice(0, 7)).toEqual([
+        ['Custo do produto ou serviço', 50],
+        ['Frete', 8],
+        ['Embalagem', 2],
+        ['Outros custos', 1],
+        ['Custo Total', 61],
+        ['Preço de Venda', 100],
+        ['Taxa sobre a venda', 5],
+      ])
+    })
+
+    it('rejeita custo negativo, taxa fora de 0–100% e margem + taxa ≥ 100%', () => {
+      for (const p of [
+        { custoTotal: 50, frete: -1, precoVenda: 100 },
+        { custoTotal: 50, taxaVendaPercent: 100, precoVenda: 100 },
+        { custoTotal: 50, taxaVendaPercent: -1, precoVenda: 100 },
+        { custoTotal: 50, taxaVendaPercent: 20, margemDesejadaPercent: 80 },
+      ])
+        expect(calcularMargemLucro(p).sucesso, JSON.stringify(p)).toBe(false)
+    })
+  })
 })

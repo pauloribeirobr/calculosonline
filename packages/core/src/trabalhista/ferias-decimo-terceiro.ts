@@ -25,8 +25,13 @@
  * das férias quando requerido em janeiro).
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar } from '../utils'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
+import { arredondar, conta, formatarBRL, passo } from '../utils'
 import { calcularFerias } from './ferias'
 import { calcularDecimoTerceiro } from './decimo-terceiro'
 
@@ -154,12 +159,31 @@ export function calcularFeriasDecimoTerceiro(
       : []),
   ]
 
+  const comNome = (nome: string, passos: PassoConferencia[] = []) =>
+    passos.map((p) => ({ ...p, titulo: `${nome}: ${p.titulo}` }))
+  const conferencia: PassoConferencia[] = [
+    ...comNome('Férias', ferias.dados.conferencia),
+    ...comNome('13º', decimo.dados.conferencia),
+    passo(
+      'Parcelas do 13º',
+      `A 1ª é metade do 13º bruto (${formatarBRL(primeiraParcela)}). A 2ª é o líquido menos a 1ª: ${formatarBRL(segundaParcela)}.`,
+      conta(d.valorBruto, '÷', 2),
+      conta(d.valorLiquido, '−', primeiraParcela),
+    ),
+    passo(
+      'Total',
+      `As férias líquidas mais o 13º líquido: ${formatarBRL(totalLiquido)}.`,
+      conta(f.totalLiquido, '+', d.valorLiquido),
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: totalLiquido,
       rotuloResultado: 'Total líquido (férias + 13º)',
       detalhamento,
+      conferencia,
       avisos,
       baseCalculo: 'Férias + 1/3 líquidas + 13º proporcional líquido, tributados em separado',
       fonteJuridica:

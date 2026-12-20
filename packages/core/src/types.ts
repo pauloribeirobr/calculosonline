@@ -85,6 +85,17 @@ export interface MemoriaCalculo {
   passos: PassoCalculo[]
 }
 
+/**
+ * Um passo de "Confira este cálculo na sua calculadora" (F107). As contas saem de
+ * `utils/conferencia.ts`, que explica como escrevê-las para fecharem em qualquer calculadora.
+ */
+export interface PassoConferencia {
+  titulo: string
+  texto: string
+  /** Contas como se digitam, uma por linha: "60 ÷ 0,65 = 92,307692…". */
+  contas?: string[]
+}
+
 export interface ResultadoCalculo<T = unknown> {
   /** Valor numérico principal exibido como headline para o usuário */
   resultado: number
@@ -120,6 +131,8 @@ export interface ResultadoCalculo<T = unknown> {
   detalhamento: ItemDetalhamento[]
   /** Evolução período a período, nas calculadoras com prazo (F86) */
   evolucao?: TabelaEvolucao
+  /** Passo a passo para refazer a conta na calculadora (F107) */
+  conferencia?: PassoConferencia[]
   /** Memória de cálculo pronta para UI, auditoria e futura API pública */
   memoriaCalculo?: MemoriaCalculo
   /** Fórmula ou base de cálculo aplicada */

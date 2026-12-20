@@ -26,7 +26,7 @@
  * calcula prazo achar que foram.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
 import {
   ANO_MAX,
   ANO_MIN,
@@ -40,6 +40,7 @@ import {
   parseIso,
   somarDias,
 } from './calendario'
+import { conta, contaSoma, numeroBR, passo } from '../utils'
 import { feriadosDoCalendario, type CalendarioFeriados } from './feriados'
 
 export type ModoCalculoData = 'diferenca' | 'somar' | 'subtrair'
@@ -570,6 +571,78 @@ export function calcularDatas(params: CalculoDatasParams): ResultadoOuErro<Calcu
     ? formatarDataExtenso(dadosResultado.dataFinal)
     : plural(valorPrincipal, 'dia', 'dias')
 
+  // Os dias mês a mês, como se contam no calendário: o resto do 1º mês, os meses cheios e os dias do último.
+  const marco = somarMeses(inicio, anos * 12)
+  const diasDosAnos = diasEntre(inicio, marco)
+  const m0 = new Date(marco)
+  const mf = new Date(fim)
+  const porMes: number[] = []
+  const distancia =
+    (mf.getUTCFullYear() - m0.getUTCFullYear()) * 12 + mf.getUTCMonth() - m0.getUTCMonth()
+  for (let k = 0; k <= distancia; k++) {
+    const d = new Date(Date.UTC(m0.getUTCFullYear(), m0.getUTCMonth() + k, 1))
+    const ultimo = diasNoMes(d.getUTCFullYear(), d.getUTCMonth() + 1)
+    porMes.push((k === distancia ? mf.getUTCDate() : ultimo) - (k === 0 ? m0.getUTCDate() : 0))
+  }
+  const todasAsParcelas = [
+    ...(anos > 0 ? [diasDosAnos] : []),
+    ...porMes,
+    ...(incluiDataInicial ? [1] : []),
+  ]
+  const parcelasComDias = todasAsParcelas.filter((v) => v > 0)
+  // De 31/01 a 01/02 só sobra uma parcela; com o zero, a conta ainda se escreve: 0 + 1.
+  const parcelasDias = parcelasComDias.length > 1 || anos > 0 ? parcelasComDias : todasAsParcelas
+  const conferencia: PassoConferencia[] = [
+    ...(anos > 0
+      ? [
+          passo(
+            'Anos completos',
+            `365 dias por ano, mais um dia para cada 29 de fevereiro no caminho: ${numeroBR(diasDosAnos)}.`,
+            diasDosAnos > anos * 365
+              ? conta(anos, '×', 365, '+', diasDosAnos - anos * 365)
+              : conta(anos, '×', 365),
+          ),
+        ]
+      : []),
+    ...(anos === 0 && distancia === 0 && diasCorridos > 0
+      ? [
+          passo(
+            'Dias corridos',
+            `As duas datas são do mesmo mês: o dia final menos o inicial${incluiDataInicial ? ', mais 1 para contar o dia inicial' : ''}: ${numeroBR(diasCorridos)}.`,
+            incluiDataInicial
+              ? conta(mf.getUTCDate(), '−', m0.getUTCDate(), '+', 1)
+              : conta(mf.getUTCDate(), '−', m0.getUTCDate()),
+          ),
+        ]
+      : []),
+    ...(parcelasDias.length > 1 && (anos > 0 || distancia > 0)
+      ? [
+          passo(
+            'Dias corridos',
+            `${anos > 0 ? 'Os dias dos anos, mais' : 'Some'} os dias que passam em cada mês, do primeiro ao último${incluiDataInicial ? ', mais o dia inicial' : ''}: ${numeroBR(diasCorridos)}.`,
+            contaSoma(parcelasDias),
+          ),
+        ]
+      : []),
+    passo(
+      'Dias úteis',
+      `Dos dias corridos, tire os sábados e domingos (${numeroBR(diasFimDeSemana)})${feriadosEmDiaUtil > 0 ? ` e os feriados em dia útil (${feriadosEmDiaUtil})` : ''}: ${numeroBR(diasUteis)}.`,
+      feriadosEmDiaUtil > 0
+        ? conta(diasCorridos, '−', diasFimDeSemana, '−', feriadosEmDiaUtil)
+        : conta(diasCorridos, '−', diasFimDeSemana),
+    ),
+    passo(
+      'Semanas',
+      `Divida por 7. A parte inteira são as semanas completas (${numeroBR(totalSemanas)}).`,
+      conta(diasCorridos, '÷', 7),
+    ),
+    passo(
+      'Horas',
+      `Cada dia tem 24: ${numeroBR(dadosResultado.totalHoras)}.`,
+      conta(diasCorridos, '×', 24),
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
@@ -577,6 +650,7 @@ export function calcularDatas(params: CalculoDatasParams): ResultadoOuErro<Calcu
       rotuloResultado: rotulo,
       resultadoTexto: textoPrincipal,
       detalhamento,
+      conferencia,
       avisos,
       baseCalculo: ehDeslocamento
         ? // A menção a dias úteis só entra quando houve deslocamento em dias:

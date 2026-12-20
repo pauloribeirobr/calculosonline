@@ -21,7 +21,7 @@ test.describe('compartilhamento de cálculo por link', () => {
     await page.goto('/calculadora/margem-lucro')
 
     // Campos de moeda mascarados (dígitos digitados = centavos).
-    await page.getByLabel('Custo total').fill('10000')
+    await page.getByLabel('Custo do produto ou serviço').fill('10000')
     await page.getByLabel('Preço de venda').fill('15000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
 
@@ -42,7 +42,7 @@ test.describe('compartilhamento de cálculo por link', () => {
     await page.goto('/calculadora/margem-lucro')
 
     // '20000' → R$ 200,00, '25000' → R$ 250,00 (campo de moeda mascarado).
-    await page.getByLabel('Custo total').fill('20000')
+    await page.getByLabel('Custo do produto ou serviço').fill('20000')
     await page.getByLabel('Preço de venda').fill('25000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
 
@@ -67,7 +67,7 @@ test.describe('compartilhamento de cálculo por link', () => {
     await expect(resultado).toBeVisible()
     await expect(resultado).toContainText('R$ 250,00')
 
-    await expect(page.getByLabel('Custo total')).toHaveValue('200,00')
+    await expect(page.getByLabel('Custo do produto ou serviço')).toHaveValue('200,00')
     await expect(page.getByLabel('Preço de venda')).toHaveValue('250,00')
   })
 
@@ -90,6 +90,6 @@ test.describe('compartilhamento de cálculo por link', () => {
       page.getByText('Valores de um cálculo compartilhado — edite e recalcule à vontade.'),
     ).toHaveCount(0)
     await expect(page.getByRole('region', { name: 'Resultado do cálculo' })).toHaveCount(0)
-    await expect(page.getByLabel('Custo total')).toBeVisible()
+    await expect(page.getByLabel('Custo do produto ou serviço')).toBeVisible()
   })
 })

@@ -207,6 +207,9 @@ export function CalculadoraPageClient({ config, relacionadas }: Props) {
               onCopiar={(alvo, descricao) =>
                 analytics.resultCopied(config.slug, config.categoria, alvo, descricao)
               }
+              onAbrirConferencia={() =>
+                analytics.calculationStepsOpened(config.slug, config.categoria)
+              }
               onSalvarCalculo={
                 inputData
                   ? async () => {

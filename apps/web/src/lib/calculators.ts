@@ -116,7 +116,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     icone: 'rescisao',
     fonteJuridica:
       'CLT arts. 146 e 477–487 | Lei 4.090/1962 | Lei 12.506/2011 | Lei 8.036/1990 | Decreto 3.048/1999 | Lei 8.134/1990',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'rescisão trabalhista',
       'calcular rescisão',
@@ -165,7 +165,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'ferias',
     fonteJuridica: 'CLT arts. 129–153 | CF/88 art. 7º, XVII',
-    dataAtualizacao: '2026-10-04',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'calcular férias',
       'férias proporcional',
@@ -207,7 +207,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'decimoTerceiro',
     fonteJuridica: 'Lei 4.090/1962 | Lei 4.749/1965',
-    dataAtualizacao: '2026-09-13',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'décimo terceiro salário',
       'calculadora décimo terceiro',
@@ -257,7 +257,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'ferias',
     fonteJuridica: 'CLT arts. 129–145 | Lei 4.090/1962 | Lei 4.749/1965',
-    dataAtualizacao: '2026-11-27',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'férias e 13º salário',
       'calcular férias e décimo terceiro',
@@ -289,7 +289,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'horaExtra',
     fonteJuridica: 'CLT art. 59 | CF/88 art. 7º, XVI',
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['hora extra', 'calcular hora extra', 'adicional hora extra'],
     // F67 — a cauda média onde o AS 2 alcança. O `calculadora.com.br`, com
     // AS 14, está em **pos. 5** em `calcular hora extra online` e 10 em
@@ -327,7 +327,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'fgts',
     fonteJuridica: 'Lei 8.036/1990 | Lei 13.932/2019',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['FGTS', 'multa FGTS', 'saque aniversário FGTS', 'calcular FGTS'],
     relacionadas: [
       'rescisao-trabalhista',
@@ -350,7 +350,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'seguroDesemprego',
     fonteJuridica: 'Lei 7.998/1990, arts. 3º a 5º | Resolução CODEFAT 957/2022',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'seguro-desemprego',
       'calcular seguro-desemprego',
@@ -385,7 +385,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'abonoSalarial',
     fonteJuridica: 'Constituição, art. 239, §3º (EC 135/2024) | Lei 7.998/1990, art. 9º',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'abono salarial 2027',
       'PIS 2027',
@@ -412,7 +412,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'trabalhista',
     icone: 'aposentadoria',
     fonteJuridica: 'EC 103/2019, arts. 18, 19 e 26 | Lei 8.213/1991, arts. 25 e 33',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'calculadora de aposentadoria',
       'simulador de aposentadoria INSS',
@@ -441,8 +441,8 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'Calculadora de salário líquido online e grátis: veja quanto sobra do salário bruto depois do INSS, do IRRF com o redutor de 2026 e do vale-transporte, desconto por desconto.',
     categoria: 'trabalhista',
     icone: 'salarioLiquido',
-    fonteJuridica: 'Decreto 11.936/2024 (INSS) | RIR/2018 (IRRF)',
-    dataAtualizacao: '2026-12-17',
+    fonteJuridica: 'Portaria MPS/MF nº 13/2026 (INSS) | RIR/2018 e Lei 15.270/2025 (IRRF)',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'salário líquido',
       'calcular salário líquido',
@@ -487,8 +487,8 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'Calcule a contribuição ao INSS pela tabela progressiva 2026. Suporta empregado CLT, autônomo, facultativo e MEI.',
     categoria: 'impostos',
     icone: 'inss',
-    fonteJuridica: 'Decreto 11.936/2024',
-    dataAtualizacao: '2026-12-17',
+    fonteJuridica: 'EC 103/2019 | Portaria MPS/MF nº 13/2026',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['calcular INSS', 'tabela INSS 2026', 'contribuição INSS'],
     dataset: {
       nome: 'Tabela progressiva de contribuição do INSS 2026',
@@ -505,6 +505,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
       'cálculo do INSS online 2026',
       'calcular contribuição do INSS',
       'tabela do INSS 2026',
+      'tabela INSS 2027',
     ],
     relacionadas: [
       'aposentadoria',
@@ -525,7 +526,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'irrf',
     fonteJuridica: 'RIR/2018 (Decreto 9.580/2018) | Lei 11.482/2007',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['IRRF', 'imposto de renda retido', 'tabela IRRF 2026'],
     dataset: {
       nome: 'Tabela progressiva mensal do IRRF 2026',
@@ -561,7 +562,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'irpf',
     fonteJuridica: 'Lei 9.250/1995 | Lei 15.270/2025',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['IRPF 2026', 'IRPF 2027', 'declaração imposto de renda', 'restituição IR'],
     dataset: {
       nome: 'Tabela do Imposto de Renda Pessoa Física 2026 (declaração 2027)',
@@ -596,7 +597,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'impostos',
     icone: 'dasMei',
     fonteJuridica: 'LC 123/2006 art. 18-A | Resolução CGSN 140/2018',
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['DAS MEI', 'calcular MEI', 'imposto MEI', 'boleto MEI 2026'],
     dataset: {
       nome: 'Valores do DAS MEI 2026',
@@ -626,7 +627,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'financeiro',
     icone: 'porcentagem',
     fonteJuridica: 'Matemática básica',
-    dataAtualizacao: '2026-01-01',
+    dataAtualizacao: '2026-12-19',
     formatoResultado: 'number',
     palavrasChave: ['calcular porcentagem', 'porcentagem de um valor', 'desconto percentual'],
     relacionadas: ['margem-lucro', 'financiamento', 'emprestimo'],
@@ -641,7 +642,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'financeiro',
     icone: 'jurosCompostos',
     fonteJuridica: 'Matemática financeira',
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['juros compostos', 'calcular juros compostos', 'montante final'],
     relacionadas: ['financiamento', 'emprestimo', 'cdb', 'tesouro-direto'],
     featured: true,
@@ -656,7 +657,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'financeiro',
     icone: 'emprestimo',
     fonteJuridica: 'Res. CMN 3.517/2007 (CET)',
-    dataAtualizacao: '2026-01-01',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['calcular empréstimo', 'simulador empréstimo', 'tabela price SAC'],
     sinonimos: [
       'simulador de empréstimo',
@@ -676,7 +677,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'financeiro',
     icone: 'financiamento',
     fonteJuridica: 'Res. CMN 3.517/2007 | Circular BCB 2.905/1999',
-    dataAtualizacao: '2026-01-01',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['calcular financiamento', 'simulador financiamento imóvel', 'CET'],
     sinonimos: [
       'simulador de financiamento',
@@ -698,7 +699,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'investimentos',
     icone: 'cdb',
     fonteJuridica: 'Lei 11.033/2004 | Decreto 6.306/2007',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['calcular CDB', 'rendimento CDB', 'CDB CDI', 'CDB prefixado'],
     sinonimos: [
       'simulador de CDB',
@@ -723,7 +724,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'investimentos',
     icone: 'poupanca',
     fonteJuridica: 'Lei 8.177/1991, art. 12 | Lei 12.703/2012 | Lei 8.981/1995, art. 68, III',
-    dataAtualizacao: '2026-12-13',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['calcular poupança', 'rendimento poupança 2026', 'quanto rende poupança'],
     sinonimos: [
       'simulador de poupança',
@@ -771,7 +772,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'investimentos',
     icone: 'tesouroReserva',
     fonteJuridica: 'Lei 11.033/2004 | Decreto 6.306/2007 | B3 — taxa de custódia',
-    dataAtualizacao: '2026-12-17',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: ['tesouro reserva', 'quanto rende tesouro reserva', 'reserva de emergência'],
     sinonimos: [
       'simulador tesouro reserva',
@@ -798,7 +799,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'saude',
     icone: 'imc',
     fonteJuridica: 'OMS — World Health Organization (1997)',
-    dataAtualizacao: '2026-01-01',
+    dataAtualizacao: '2026-12-19',
     formatoResultado: 'number',
     palavrasChave: ['calcular IMC', 'índice de massa corporal', 'peso ideal'],
     relacionadas: ['calorias', 'porcentagem'],
@@ -814,7 +815,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'saude',
     icone: 'calorias',
     fonteJuridica: 'Mifflin-St Jeor (1990) | OMS',
-    dataAtualizacao: '2026-01-01',
+    dataAtualizacao: '2026-12-19',
     formatoResultado: 'kcal',
     palavrasChave: ['calcular calorias', 'TDEE', 'taxa metabólica basal', 'dieta calorias'],
     sinonimos: [
@@ -838,7 +839,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'negocios',
     icone: 'margemLucro',
     fonteJuridica: 'Contabilidade de custos',
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'margem de lucro',
       'calcular markup',
@@ -886,7 +887,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     // vazia esconde o `LegalBadge` e a linha "Base legal" do resultado.
     fonteJuridica: '',
     // F73: link para a calculadora de horas (antes, 04/10, F72: feriados nos dias úteis).
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'diferença entre datas',
       'dias entre datas',
@@ -929,7 +930,7 @@ export const calculatorRegistry: CalculadoraRegistro[] = [
     categoria: 'tempo',
     icone: 'horas',
     fonteJuridica: '',
-    dataAtualizacao: '2026-12-18',
+    dataAtualizacao: '2026-12-19',
     palavrasChave: [
       'calculadora de horas',
       'somar horas',

@@ -6,7 +6,9 @@ import { calcularMargemLucro } from '@calculosonline/core/negocios'
 import {
   QUICK_ADD_MARGEM,
   QUICK_ADD_MARKUP,
+  QUICK_ADD_CUSTO_VENDA,
   QUICK_ADD_SALARIO,
+  QUICK_ADD_TAXA_VENDA,
 } from '@/lib/quickAddPresets'
 import type { FormProps } from './types'
 
@@ -16,6 +18,11 @@ const schema = z.object({
   precoVenda: z.number().min(0).default(0),
   markupPercent: z.number().min(0).default(0),
   margemDesejadaPercent: z.number().min(0).max(99.99).default(0),
+  // F106: opcionais. Link ou histórico de antes não os traz, e o zero mantém a conta.
+  taxaVendaPercent: z.number().min(0).max(99.99, 'A taxa deve ser menor que 100%').default(0),
+  frete: z.number().min(0).default(0),
+  embalagem: z.number().min(0).default(0),
+  outrosCustos: z.number().min(0).default(0),
 })
 
 export function MargemLucroForm({
@@ -28,6 +35,10 @@ export function MargemLucroForm({
   function handleSubmit(data: z.infer<typeof schema>) {
     const params: Parameters<typeof calcularMargemLucro>[0] = {
       custoTotal: data.custoTotal,
+      frete: data.frete,
+      embalagem: data.embalagem,
+      outrosCustos: data.outrosCustos,
+      taxaVendaPercent: data.taxaVendaPercent,
     }
     if (data.modo === 'preco') params.precoVenda = data.precoVenda
     if (data.modo === 'markup') params.markupPercent = data.markupPercent
@@ -42,9 +53,10 @@ export function MargemLucroForm({
       schema={schema}
       fields={{
         custoTotal: {
-          label: 'Custo total',
+          label: 'Custo do produto ou serviço',
           prefix: 'R$',
           type: 'currency',
+          hint: 'Quanto você gasta para comprar, produzir ou fazer',
           quickAdd: QUICK_ADD_SALARIO,
         },
         modo: {
@@ -60,20 +72,48 @@ export function MargemLucroForm({
           label: 'Preço de venda',
           prefix: 'R$',
           type: 'currency',
-          hint: 'Use quando modo = Preço de venda',
+          showWhen: (v) => v.modo === 'preco',
           quickAdd: QUICK_ADD_SALARIO,
         },
         margemDesejadaPercent: {
           label: 'Margem desejada',
           suffix: '%',
-          hint: 'Use quando modo = Margem desejada. Margem incide sobre o preço de venda',
+          hint: 'O lucro como parte do preço de venda',
+          showWhen: (v) => v.modo === 'margem',
           quickAdd: QUICK_ADD_MARGEM,
         },
         markupPercent: {
           label: 'Markup desejado',
           suffix: '%',
-          hint: 'Use quando modo = Markup',
+          hint: 'O lucro como parte do custo',
+          showWhen: (v) => v.modo === 'markup',
           quickAdd: QUICK_ADD_MARKUP,
+        },
+        taxaVendaPercent: {
+          label: 'Taxa da maquininha ou da plataforma (opcional)',
+          suffix: '%',
+          hint: 'Cobrada sobre o preço: cartão, loja on-line ou aplicativo de entrega',
+          quickAdd: QUICK_ADD_TAXA_VENDA,
+        },
+        frete: {
+          label: 'Frete (opcional)',
+          prefix: 'R$',
+          type: 'currency',
+          hint: 'Só o que você paga, por venda',
+          quickAdd: QUICK_ADD_CUSTO_VENDA,
+        },
+        embalagem: {
+          label: 'Embalagem (opcional)',
+          prefix: 'R$',
+          type: 'currency',
+          quickAdd: QUICK_ADD_CUSTO_VENDA,
+        },
+        outrosCustos: {
+          label: 'Outros custos (opcional)',
+          prefix: 'R$',
+          type: 'currency',
+          hint: 'Por venda: comissão, brinde, parte das contas fixas',
+          quickAdd: QUICK_ADD_CUSTO_VENDA,
         },
       }}
       onSubmit={handleSubmit}

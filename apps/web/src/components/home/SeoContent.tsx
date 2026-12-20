@@ -20,8 +20,8 @@ export function SeoContent() {
         <p>
           Calcule rescisão, férias, 13º salário, hora extra, FGTS e salário líquido seguindo a
           Consolidação das Leis do Trabalho (CLT), Lei 12.506/2011 (aviso prévio proporcional) e
-          Lei 8.036/1990 (FGTS). As tabelas progressivas do INSS (Decreto 11.936/2024) e do IRRF
-          (Lei 11.482/2007) são aplicadas automaticamente.
+          Lei 8.036/1990 (FGTS). As tabelas progressivas do INSS (Emenda Constitucional 103/2019)
+          e do IRRF (Lei 11.482/2007) são aplicadas automaticamente.
         </p>
         <h3>Impostos: IRPF, IRRF, INSS e DAS MEI</h3>
         <p>

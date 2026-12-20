@@ -12,8 +12,13 @@
  *  - Proteína: 4 kcal/g | Carboidrato: 4 kcal/g | Gordura: 9 kcal/g
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
+import { arredondar, conta, contaSoma, hojeISO, numeroBR, passo } from '../utils'
 import type { SexoBiologico } from './imc'
 
 export type NivelAtividade =
@@ -119,11 +124,48 @@ export function calcularCalorias(
     },
   ]
 
+  const doPeso = conta(10, '×', params.peso)
+  const daAltura = conta(6.25, '×', params.altura)
+  const daIdade = conta(5, '×', params.idade)
+  const homem = params.sexo === 'masculino'
+  const conferencia: PassoConferencia[] = [
+    passo(
+      'Gasto em repouso (TMB)',
+      `10 vezes o peso, mais 6,25 vezes a altura em centímetros, menos 5 vezes a idade. No fim, ${homem ? 'some 5 (homens)' : 'tire 161 (mulheres)'}: ${numeroBR(tmb)}.`,
+      doPeso,
+      daAltura,
+      daIdade,
+      contaSoma([doPeso.valor, daAltura.valor, -daIdade.valor, homem ? 5 : -161]),
+    ),
+    passo(
+      'Gasto do dia (TDEE)',
+      `Vezes o fator da sua atividade, ${numeroBR(fator, 3)}: ${numeroBR(tdee)}.`,
+      conta(tmb, '×', fator),
+    ),
+    ...(ajuste !== 0
+      ? [
+          passo(
+            'Meta do dia',
+            `${ajuste < 0 ? 'Para perder peso, tire 500' : 'Para ganhar peso, some 300'}: ${numeroBR(caloriasMeta)}.`,
+            contaSoma([tdee, ajuste]),
+          ),
+        ]
+      : []),
+    passo(
+      'Gramas por dia',
+      `Nesta ordem: proteínas (25% da meta, 4 kcal por grama), carboidratos (50%, 4 kcal) e gorduras (25%, 9 kcal). Dá ${numeroBR(macros.proteinas)} g, ${numeroBR(macros.carboidratos)} g e ${numeroBR(macros.gorduras)} g.`,
+      conta(caloriasMeta, '×', 0.25, '÷', 4),
+      conta(caloriasMeta, '×', 0.5, '÷', 4),
+      conta(caloriasMeta, '×', 0.25, '÷', 9),
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: caloriasMeta,
       detalhamento,
+      conferencia,
       baseCalculo:
         params.sexo === 'masculino'
           ? 'TMB = 10×peso + 6,25×altura − 5×idade + 5'

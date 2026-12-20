@@ -9,9 +9,10 @@
  *  - 2ª parcela: complemento, com INSS + IRRF sobre o total
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
 import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasDoDia } from '../tabelas'
-import { arredondar, formatarBRL, hojeISO, validarSalario } from '../utils'
+import { passosINSS, passosIRRF } from '../tabelas/conferencia'
+import { arredondar, conta, contaSoma, formatarBRL, hojeISO, passo, validarSalario } from '../utils'
 
 export type ParcelaDecimoTerceiro = 'primeira' | 'segunda' | 'total'
 
@@ -92,6 +93,12 @@ export function calcularDecimoTerceiro(
   const mesesDireito = calcularMesesDireito(params.mesAdmissao, diasTrab)
   const valorBruto = arredondar((params.salarioBruto / 12) * mesesDireito)
 
+  const passoBruto = passo(
+    '13º bruto',
+    `Divida o salário por 12 e multiplique pelos meses com direito (${mesesDireito}): ${formatarBRL(valorBruto)}.`,
+    conta(params.salarioBruto, '÷', 12, '×', mesesDireito),
+  )
+
   if (params.parcela === 'primeira') {
     const valorPrimeira = arredondar(valorBruto / 2)
     const detalhamento: ItemDetalhamento[] = [
@@ -108,6 +115,14 @@ export function calcularDecimoTerceiro(
       dados: {
         resultado: valorPrimeira,
         detalhamento,
+        conferencia: [
+          passoBruto,
+          passo(
+            '1ª parcela',
+            `Metade do 13º bruto, sem descontos: ${formatarBRL(valorPrimeira)}.`,
+            conta(valorBruto, '÷', 2),
+          ),
+        ],
         baseCalculo: `(Salário ÷ 12) × ${mesesDireito} meses ÷ 2`,
         fonteJuridica: 'Lei 4.749/1965 art. 2º | Lei 4.090/1962',
         dataReferencia: `${anoRef}-${String(mesRef).padStart(2, '0')}-01`,
@@ -133,6 +148,12 @@ export function calcularDecimoTerceiro(
   // Lei 15.270/2025, que a Receita Federal confirmou aplicável ao 13º: o
   // rendimento que entra na fórmula do redutor é o próprio 13º bruto.
   const { valorINSS, detalhamento: detINSS } = calcularINSSProgressivo(valorBruto, tabelas)
+  const ir = calcularIRRFMensal({
+    salarioBruto: valorBruto,
+    inss: valorINSS,
+    numeroDependentes: params.numeroDependentesIRRF,
+    tabelas,
+  })
   const {
     valorIRRF,
     baseCalculo: baseIRRF,
@@ -140,12 +161,7 @@ export function calcularDecimoTerceiro(
     usouDescontoSimplificado,
     impostoApurado,
     redutor,
-  } = calcularIRRFMensal({
-    salarioBruto: valorBruto,
-    inss: valorINSS,
-    numeroDependentes: params.numeroDependentesIRRF,
-    tabelas,
-  })
+  } = ir
 
   const valorLiquidoTotal = arredondar(valorBruto - valorINSS - valorIRRF)
   const primeiraParcelaJaPaga = arredondar(valorBruto / 2)
@@ -219,11 +235,43 @@ export function calcularDecimoTerceiro(
     },
   ]
 
+  const conferencia: PassoConferencia[] = [
+    passoBruto,
+    ...passosINSS(valorBruto, valorINSS, tabelas),
+    ...passosIRRF({
+      rendimento: valorBruto,
+      inss: valorINSS,
+      numeroDependentes: params.numeroDependentesIRRF,
+      ir,
+      tabelas,
+    }),
+    ...(valorINSS + valorIRRF > 0
+      ? [
+          passo(
+            '13º líquido',
+            `O 13º bruto menos os descontos: ${formatarBRL(valorLiquidoTotal)}.`,
+            contaSoma([valorBruto, ...[valorINSS, valorIRRF].filter((v) => v > 0).map((v) => -v)]),
+          ),
+        ]
+      : []),
+    ...(params.parcela === 'segunda'
+      ? [
+          passo(
+            '2ª parcela',
+            `Tire do líquido a 1ª parcela, que é metade do 13º bruto (${formatarBRL(primeiraParcelaJaPaga)}): ${formatarBRL(valorPagar)}.`,
+            conta(valorBruto, '÷', 2),
+            conta(valorLiquidoTotal, '−', primeiraParcelaJaPaga),
+          ),
+        ]
+      : []),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: valorPagar,
       detalhamento,
+      conferencia,
       baseCalculo: `(Salário ÷ 12) × ${mesesDireito} meses`,
       fonteJuridica:
         'Lei 4.090/1962 | Lei 4.749/1965 | Portaria MPS/MF 13/2026 (INSS) | RIR/2018 e Lei 15.270/2025 (IRRF)',

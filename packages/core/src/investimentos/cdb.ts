@@ -11,8 +11,14 @@
  *  - Decreto 6.306/2007: IOF regressivo nos primeiros 30 dias
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
+import { arredondar, comConferencia, conta, hojeISO, passo, porcento } from '../utils'
+import { passoFatorAno, passoFatorIPCA, passosResgate } from './conferencia'
 import { REFERENCIAS_MERCADO } from './referencias'
 
 export type TipoCDB = 'cdi' | 'prefixado' | 'ipca_mais'
@@ -157,11 +163,36 @@ export function calcularCDB(params: CDBParams): ResultadoOuErro<CDBResultado> {
     },
   ]
 
+  const cdiAno = params.cdiAnual ?? CDI_REFERENCIA_2026
+  const passos: PassoConferencia[] = [
+    params.tipo === 'cdi'
+      ? passo(
+          'Fator do ano',
+          `O CDI do ano (${porcento(cdiAno)}) vezes o percentual do CDB (${porcento(params.taxaAnual)}), em decimal, mais 1.`,
+          conta(cdiAno, '×', params.taxaAnual, '+', 1),
+        )
+      : params.tipo === 'ipca_mais'
+        ? passoFatorIPCA(params.ipcaAnual ?? IPCA_REFERENCIA_2026, params.taxaAnual)
+        : passoFatorAno(params.taxaAnual, 'A taxa do ano'),
+    ...passosResgate({
+      valor: params.valorInicial,
+      fatorAno: 1 + taxaAnualEfetiva,
+      prazo: params.prazoMeses,
+      porAno: 12,
+      montanteBruto,
+      rendimentoBruto,
+      ir,
+      aliquotaIR,
+      montanteLiquido,
+    }),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: montanteLiquido,
       detalhamento,
+      ...comConferencia(passos, montanteBruto),
       evolucao: {
         titulo: 'Evolução mês a mês (resgate em cada mês)',
         colunas: [

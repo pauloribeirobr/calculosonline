@@ -81,6 +81,11 @@ impressões @ 17,7, IRRF 51 @ 38,5. Leitura em 20/01/2027.
 
 1. `TABELAS_2027.inss` com as faixas da portaria; o teste do teto confere a **contribuição máxima publicada** (como o
    R$ 988,09 de 2026). As faixas são contíguas pelo valor exato (ver "Faixas do INSS" no `AGENTS.md`).
+   Na `inss.mdx`, a seção "Tabela do INSS 2027: o que já se sabe" e as perguntas "A tabela do INSS de 2027 já saiu?" e
+   "O desconto do INSS vai aumentar em 2027?" (F106, 19/12/2026) dão lugar aos valores; no `llms.txt`, a linha do INSS; no
+   `inss-2027.spec.ts`, o teste da seção. No dia do decreto do mínimo, só a linha "Limite da 1ª faixa" muda.
+   **Link da portaria: a notícia do site do INSS passou a pedir login** (visto em 19/12/2026). Usar a do Ministério da
+   Previdência (`gov.br/previdencia/pt-br/noticias`), que traz a tabela e o link do Diário Oficial.
 2. **Regerar pelo motor os números dos textos** (disciplina do F64; nada de conta à mão). Ordem da proposta:
    - `inss.mdx` (10 linhas com 2026, 17 valores de tabela), `salario-liquido.mdx` (9 e 31), `irrf.mdx` (8 e 11).
    - Depois: `decimo-terceiro.mdx` (16 e 21), `ferias.mdx`, `hora-extra.mdx`, `fgts.mdx`, `ferias-e-decimo-terceiro.mdx`,

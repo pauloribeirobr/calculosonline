@@ -19,9 +19,14 @@
  * troca sozinha quando `TABELAS_2027` entrar em `tabelas/index.ts`.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { getTabelasDoDia } from '../tabelas'
-import { arredondar, formatarBRL } from '../utils'
+import { arredondar, comConferencia, conta, formatarBRL, passo } from '../utils'
 
 /** Grupos de mês de nascimento do calendário (os meses de cada data de pagamento). */
 export type GrupoNascimentoAbono = '1' | '2' | '3-4' | '5-6' | '7-8' | '9-10' | '11-12'
@@ -207,6 +212,16 @@ export function calcularAbonoSalarial(
     'Quem trabalhou no setor privado recebe pelo PIS; servidor público, pelo Pasep. As datas são as mesmas.',
   )
 
+  const passos: PassoConferencia[] = temDireito
+    ? [
+        passo(
+          'Valor do abono',
+          `O salário mínimo vezes os meses trabalhados (${meses}), dividido por 12. O abono é pago em reais inteiros, arredondados para cima. Dá ${formatarBRL(valor)}.`,
+          conta(salarioMinimo, '×', meses, '÷', 12),
+        ),
+      ]
+    : []
+
   return {
     sucesso: true,
     dados: {
@@ -217,6 +232,7 @@ export function calcularAbonoSalarial(
       ...(temDireito ? {} : { resultadoTexto: 'Sem direito' }),
       avisos,
       detalhamento,
+      ...comConferencia(passos),
       baseCalculo: `1/12 do salário mínimo por mês trabalhado em ${anoBase}, em reais inteiros arredondados para cima; média de até ${formatarBRL(limiteMedia)} por mês; PIS/Pasep há 5 anos ou mais`,
       fonteJuridica: 'Constituição, art. 239, §3º (EC 135/2024) | Lei 7.998/1990, art. 9º',
       dataReferencia: tabelas.vigenciaInicio,

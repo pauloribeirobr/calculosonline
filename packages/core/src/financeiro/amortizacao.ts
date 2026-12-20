@@ -13,8 +13,8 @@
  *  - Circular BCB 2.905/1999
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, comConferencia, conta, contaSoma, formatarBRL, hojeISO, passo } from '../utils'
 
 export type SistemaAmortizacao = 'price' | 'sac'
 
@@ -165,11 +165,80 @@ export function calcularAmortizacao(
     },
   ]
 
+  const p1 = tabela[0]!
+  const total = arredondar(totalPago)
+  const price = params.sistema === 'price'
+  const fatorTotal = conta(1 + i, '^', n)
+  const fatorMenosUm = conta(1 + i, '^', n, '−', 1)
+  const parcelaPrice = arredondar((PV * i * fatorTotal.valor) / (fatorTotal.valor - 1))
+  const passos: PassoConferencia[] = [
+    ...(price
+      ? [
+          passo(
+            'O fator do prazo',
+            `A taxa do mês em decimal, mais 1, elevada ao número de parcelas (${n}). Depois a mesma conta menos 1.`,
+            fatorTotal,
+            fatorMenosUm,
+          ),
+          passo(
+            'Parcela fixa',
+            `O valor vezes a taxa e vezes o primeiro número, dividido pelo segundo: ${formatarBRL(parcelaPrice)}.`,
+            conta(PV, '×', i, '×', fatorTotal.valor, '÷', fatorMenosUm.valor),
+          ),
+        ]
+      : [
+          passo(
+            'Amortização de cada mês',
+            `O valor dividido pelas ${n} parcelas: ${formatarBRL(arredondar(PV / n))}.`,
+            conta(PV, '÷', n),
+          ),
+        ]),
+    passo(
+      'Juros do 1º mês',
+      `A taxa sobre o que você deve: ${formatarBRL(p1.juros)}.`,
+      conta(PV, '×', i),
+    ),
+    ...(p1.seguro > 0
+      ? [
+          passo(
+            'Seguro do 1º mês',
+            `A taxa do seguro sobre o que você deve: ${formatarBRL(p1.seguro)}.`,
+            conta(PV, '×', segTaxa),
+          ),
+        ]
+      : []),
+    ...(!price || p1.seguro > 0
+      ? [
+          passo(
+            '1ª parcela',
+            `${price ? 'A parcela fixa mais o seguro' : `Some a amortização${p1.seguro > 0 ? ', os juros e o seguro' : ' e os juros'}`}. Nos meses seguintes ela cai, porque você deve menos: ${formatarBRL(p1.parcela)}.`,
+            contaSoma(
+              [price ? parcelaPrice : p1.amortizacao, price ? 0 : p1.juros, p1.seguro].filter(
+                (v) => v > 0,
+              ),
+            ),
+          ),
+        ]
+      : []),
+    price && totalSeguro === 0 && n > 1
+      ? passo(
+          'Total pago',
+          `${n - 1} ${n === 2 ? 'parcela igual' : 'parcelas iguais'} mais a última (${formatarBRL(ultimaParcela)}), que acerta o arredondamento: ${formatarBRL(total)}.`,
+          conta(p1.parcela, '×', n - 1, '+', ultimaParcela),
+        )
+      : passo(
+          'Total pago',
+          `O valor financiado mais os juros${totalSeguro > 0 ? ' e o seguro' : ''} de todas as parcelas, somados da tabela: ${formatarBRL(total)}.`,
+          contaSoma([PV, arredondar(totalJuros), arredondar(totalSeguro)].filter((v) => v > 0)),
+        ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: arredondar(totalPago),
       detalhamento,
+      ...comConferencia(passos, total, price ? fatorTotal.valor : 0),
       evolucao: {
         titulo: `Tabela de parcelas (${params.sistema === 'price' ? 'Price' : 'SAC'})`,
         colunas: [

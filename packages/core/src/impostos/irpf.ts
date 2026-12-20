@@ -17,9 +17,23 @@
  *  - RIR/2018 (Decreto 9.580/2018)
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { getTabelasVigentes } from '../tabelas'
-import { arredondar } from '../utils'
+import {
+  arredondar,
+  type ContaConferencia,
+  conta,
+  contaSoma,
+  comConferencia,
+  formatarBRL,
+  passo,
+  porcento,
+} from '../utils'
 
 export interface IRPFParams {
   /** Total anual de rendimentos tributáveis */
@@ -206,11 +220,71 @@ export function calcularIRPF(params: IRPFParams): ResultadoOuErro<IRPFResultado>
     },
   ]
 
+  const simplificado = passosModelo({
+    nome: 'Simplificado',
+    rendimentos: params.rendimentosTributaveis,
+    retido: params.irrfRetidoFonte,
+    deducao: deducaoSimplificada,
+    passoDeducao:
+      params.rendimentosTributaveis * DEDUCAO_SIMPLIFICADA_PERC > DEDUCAO_SIMPLIFICADA_MAX_2026
+        ? passo(
+            'Simplificado: dedução',
+            `20% dos rendimentos passa do limite do ano. Vale o limite, ${formatarBRL(deducaoSimplificada)}.`,
+            conta(params.rendimentosTributaveis, '×', DEDUCAO_SIMPLIFICADA_PERC),
+          )
+        : passo(
+            'Simplificado: dedução',
+            `20% dos rendimentos: ${formatarBRL(deducaoSimplificada)}.`,
+            conta(params.rendimentosTributaveis, '×', DEDUCAO_SIMPLIFICADA_PERC),
+          ),
+    base: baseSimplificada,
+    impostoTabela: impostoTabelaSimplificado,
+    reducao: reducaoSimplificado,
+    imposto: impostoSimplificado,
+  })
+  const deducoes = [
+    { nome: 'INSS', valor: params.contribuicaoINSS ?? 0 },
+    { nome: 'dependentes', valor: deducaoDependentes },
+    { nome: 'saúde', valor: params.despesasMedicas ?? 0 },
+    { nome: 'educação, até o limite', valor: deducaoEducacao },
+    { nome: 'pensão', valor: params.pensaoAlimenticia ?? 0 },
+    { nome: 'previdência privada', valor: params.contribuicaoPrevidenciaPrivada ?? 0 },
+  ].filter((d) => d.valor > 0)
+  const contasDeducao: ContaConferencia[] = [
+    ...(params.numeroDependentes > 1
+      ? [conta(params.numeroDependentes, '×', DEDUCAO_DEPENDENTE_ANUAL_2026)]
+      : []),
+    ...(deducoes.length > 1 ? [contaSoma(deducoes.map((d) => d.valor))] : []),
+  ]
+  const completo = passosModelo({
+    nome: 'Completo',
+    rendimentos: params.rendimentosTributaveis,
+    retido: params.irrfRetidoFonte,
+    deducao: totalDeducoesCompleto,
+    passoDeducao: passo(
+      'Completo: deduções',
+      deducoes.length === 0
+        ? 'Você não informou deduções: a base é o rendimento inteiro.'
+        : `Entram ${deducoes.map((d) => d.nome).join(', ')}. O total é ${formatarBRL(totalDeducoesCompleto)}.`,
+      ...contasDeducao,
+    ),
+    base: baseCompleta,
+    impostoTabela: impostoTabelaCompleto,
+    reducao: reducaoCompleto,
+    imposto: impostoCompleto,
+  })
+  // O modelo indicado por último, para a conta terminar no resultado da tela.
+  const passos: PassoConferencia[] =
+    modeloIndicado === 'completo'
+      ? [...simplificado, ...completo]
+      : [...completo, ...simplificado]
+
   return {
     sucesso: true,
     dados: {
       resultado: Math.max(impostoDevolvidoSimplificado, impostoDevolvidoCompleto),
       detalhamento,
+      ...comConferencia(passos, params.rendimentosTributaveis),
       baseCalculo:
         'Rendimentos tributáveis − deduções → tabela progressiva anual → redução da Lei 15.270/2025',
       fonteJuridica: 'Lei 9.250/1995 | Lei 15.270/2025 | RIR/2018',
@@ -233,6 +307,90 @@ export function calcularIRPF(params: IRPFParams): ResultadoOuErro<IRPFResultado>
       },
     },
   }
+}
+
+interface ModeloIRPF {
+  nome: 'Simplificado' | 'Completo'
+  rendimentos: number
+  retido: number
+  deducao: number
+  passoDeducao: PassoConferencia
+  base: number
+  impostoTabela: number
+  reducao: number
+  imposto: number
+}
+
+/** Os passos de um dos modelos, para "Confira este cálculo na sua calculadora" (F107). */
+function passosModelo(m: ModeloIRPF): PassoConferencia[] {
+  const r = REDUCAO_ANUAL_2026
+  const faixa = TABELA_IRPF_ANUAL_2026.find((f) => m.base <= f.ate)!
+  const passos = [m.passoDeducao]
+  const contaBase = m.deducao > 0 ? [conta(m.rendimentos, '−', m.deducao)] : []
+  if (m.base <= 0) {
+    passos.push(passo(`${m.nome}: imposto`, 'As deduções cobrem todo o rendimento: imposto zero.'))
+  } else if (faixa.aliquota === 0) {
+    passos.push(
+      passo(
+        `${m.nome}: imposto`,
+        `A base de ${formatarBRL(m.base)} fica na faixa isenta da tabela anual, que vai até ${formatarBRL(faixa.ate)}. Imposto zero.`,
+        ...contaBase,
+      ),
+    )
+  } else {
+    passos.push(
+      passo(
+        `${m.nome}: tabela anual`,
+        `A base de ${formatarBRL(m.base)} cai na faixa de ${porcento(faixa.aliquota)}. Multiplique por ela e tire a parcela a deduzir, ${formatarBRL(faixa.deducao)}: ${formatarBRL(m.impostoTabela)}.`,
+        ...contaBase,
+        conta(m.base, '×', faixa.aliquota, '−', faixa.deducao),
+      ),
+    )
+  }
+  if (m.reducao > 0) {
+    const proporcional = conta(m.rendimentos, '×', r.coeficiente)
+    passos.push(
+      m.rendimentos <= r.limiteIsencao
+        ? passo(
+            `${m.nome}: redução da lei`,
+            `Com rendimentos de até ${formatarBRL(r.limiteIsencao)} no ano, a lei tira até ${formatarBRL(r.reducaoMaxima)} do imposto, sem passar dele. Aqui tira ${formatarBRL(m.reducao)}.`,
+          )
+        : passo(
+            `${m.nome}: redução da lei`,
+            `Com rendimentos de até ${formatarBRL(r.limiteFinal)} no ano, a lei tira uma parte do imposto, sem passar dele. Aqui tira ${formatarBRL(m.reducao)}.`,
+            proporcional,
+            conta(r.constante, '−', proporcional.valor),
+          ),
+      passo(
+        `${m.nome}: imposto do ano`,
+        `O imposto da tabela menos a redução: ${formatarBRL(m.imposto)}.`,
+        conta(m.impostoTabela, '−', m.reducao),
+      ),
+    )
+  }
+  if (m.retido === 0 && m.imposto > 0) {
+    passos.push(
+      passo(
+        `${m.nome}: a pagar`,
+        `Nada foi retido na fonte, então falta pagar o imposto inteiro: ${formatarBRL(m.imposto)}.`,
+      ),
+    )
+  } else if (m.retido > 0) {
+    passos.push(
+      m.retido >= m.imposto
+        ? passo(
+            `${m.nome}: a restituir`,
+            `O que já foi retido menos o imposto do ano: ${formatarBRL(arredondar(m.retido - m.imposto))}.`,
+            conta(m.retido, '−', m.imposto),
+          )
+        : passo(
+            `${m.nome}: a pagar`,
+            `O imposto do ano passa do que foi retido. Falta pagar: ${formatarBRL(arredondar(m.imposto - m.retido))}.`,
+            conta(m.imposto, '−', m.retido),
+          ),
+    )
+  }
+  return passos
 }
 
 /**

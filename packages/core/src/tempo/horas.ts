@@ -12,7 +12,8 @@
  * saída, arredondado a duas casas.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import { type ContaConferencia, conta, contaSoma, numeroBR, passo } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
 
 const MINUTOS_DIA = 24 * 60
 
@@ -233,6 +234,14 @@ function errosDeLeitura(
   return erros
 }
 
+/** "8h30" → "8 × 60 + 30 = 510". Menos de 1 hora já está em minutos. */
+function contaEmMinutos(minutos: number): ContaConferencia | null {
+  const abs = Math.abs(minutos)
+  const h = Math.floor(abs / 60)
+  if (h === 0) return null
+  return abs % 60 > 0 ? conta(h, '×', 60, '+', abs % 60) : conta(h, '×', 60)
+}
+
 export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<CalculoHorasResultado> {
   const falha = (erros: ErroValidacao[]) => ({ sucesso: false as const, erros })
   const detalhamento: ItemDetalhamento[] = []
@@ -242,6 +251,7 @@ export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<Calcu
   let viraODia = false
   let rotulo: string
   let baseCalculo: string
+  const passosMinutos: PassoConferencia[] = []
 
   if (params.modo === 'somar') {
     const lido = lerContaDeHoras(params.conta ?? '')
@@ -268,6 +278,24 @@ export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<Calcu
     totalMinutos = soma(parcelas)
     rotulo = 'Total de horas'
     baseCalculo = 'Soma em minutos; cada 60 minutos viram 1 hora'
+    const emMinutos = parcelas
+      .slice(0, 10)
+      .map(contaEmMinutos)
+      .filter((c): c is ContaConferencia => c !== null)
+    if (emMinutos.length > 0) {
+      passosMinutos.push(
+        passo(
+          'Tudo em minutos',
+          `As horas vezes 60, mais os minutos.${parcelas.length > 10 ? ' Faça o mesmo com as outras.' : ''}`,
+          ...emMinutos,
+        ),
+      )
+    }
+    if (parcelas.length > 1) {
+      passosMinutos.push(
+        passo('A conta em minutos', 'Some e subtraia na ordem.', contaSoma(parcelas)),
+      )
+    }
 
     const escrever = (lista: number[]) =>
       lista
@@ -345,6 +373,25 @@ export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<Calcu
     totalMinutos = bruto - intervalo
     rotulo = intervalo > 0 ? 'Tempo sem o intervalo' : 'Tempo entre os horários'
     baseCalculo = 'Horário de fim − horário de início − intervalo'
+    const doInicio = contaEmMinutos(inicio)
+    const doFim = contaEmMinutos(viraODia ? fim + MINUTOS_DIA : fim)
+    const dosHorarios = [doInicio, doFim].filter((c): c is ContaConferencia => c !== null)
+    passosMinutos.push(
+      ...(dosHorarios.length > 0
+        ? [
+            passo(
+              'Os dois horários em minutos',
+              `As horas vezes 60, mais os minutos.${viraODia ? ' O fim é no dia seguinte, então some 24 às horas dele.' : ''}`,
+              ...dosHorarios,
+            ),
+          ]
+        : []),
+      passo(
+        'O tempo em minutos',
+        `O fim menos o início${intervalo > 0 ? ', menos o intervalo' : ''}: ${numeroBR(totalMinutos)}.`,
+        contaSoma([viraODia ? fim + MINUTOS_DIA : fim, -inicio, -intervalo].filter((v) => v !== 0)),
+      ),
+    )
     detalhamento.push({
       descricao: 'Do início ao fim',
       valor: minutosParaDecimal(bruto),
@@ -381,6 +428,21 @@ export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<Calcu
     const digitouDecimal = /^\s*\d+(?:[.,]\d+)?\s*(?:h|hora|horas)?\s*$/i.test(params.valor ?? '')
     rotulo = digitouDecimal ? 'Em horas e minutos' : 'Em horas decimais'
     baseCalculo = 'Minutos ÷ 60 = parte decimal da hora'
+    const digitado = /^\s*(\d+(?:[.,]\d+)?)/.exec(params.valor ?? '')?.[1]
+    const daHora = digitouDecimal
+      ? conta(Number((digitado ?? '0').replace(',', '.')), '×', 60)
+      : contaEmMinutos(totalMinutos)
+    if (daHora) {
+      passosMinutos.push(
+        passo(
+          'Em minutos',
+          digitouDecimal
+            ? `A hora em decimal vezes 60, sem quebrar o minuto. Dá ${numeroBR(totalMinutos)}.`
+            : `As horas vezes 60, mais os minutos: ${numeroBR(totalMinutos)}.`,
+          daHora,
+        ),
+      )
+    }
     if (/^\s*\d+\s*$/.test(params.valor ?? '')) {
       avisos.push(
         `Li ${totalMinutos / 60} como horas. Se eram minutos, escreva ${totalMinutos / 60}min.`,
@@ -418,6 +480,28 @@ export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<Calcu
     })
   }
 
+  const absoluto = Math.abs(totalMinutos)
+  const inteiras = Math.floor(absoluto / 60)
+  const semSinal = totalMinutos < 0 ? ' O resultado é negativo: faça a conta sem o sinal.' : ''
+  const emDecimal = passo(
+    'Em horas decimais',
+    `Divida os minutos por 60 e arredonde para 2 casas.${semSinal} Dá: ${numeroBR(minutosParaDecimal(absoluto))}.`,
+    conta(absoluto, '÷', 60),
+  )
+  const contaInteiras = conta(inteiras, '×', 60)
+  const emHoras = passo(
+    'Em horas e minutos',
+    `${inteiras} ${inteiras === 1 ? 'hora inteira cabe' : 'horas inteiras cabem'} em ${numeroBR(absoluto)} minutos. O que sobra são os minutos: ${numeroBR(absoluto % 60)}.`,
+    contaInteiras,
+    conta(absoluto, '−', contaInteiras.valor),
+  )
+  // Sem horas inteiras, os minutos já são a resposta.
+  const passoHoras = inteiras > 0 ? [emHoras] : []
+  const conferencia: PassoConferencia[] = [
+    ...passosMinutos,
+    ...(rotulo === 'Em horas decimais' ? [...passoHoras, emDecimal] : [emDecimal, ...passoHoras]),
+  ]
+
   return {
     sucesso: true,
     dados: {
@@ -428,6 +512,7 @@ export function calcularHoras(params: CalculoHorasParams): ResultadoOuErro<Calcu
           ? textoDecimal(totalMinutos)
           : formatarHorasMinutos(totalMinutos),
       detalhamento,
+      conferencia,
       avisos,
       baseCalculo,
       // Sem base legal, como em `datas.ts`: as strings vazias escondem o selo.

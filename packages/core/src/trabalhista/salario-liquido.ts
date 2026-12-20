@@ -2,19 +2,26 @@
  * Cálculo de salário líquido CLT.
  *
  * Base legal:
- *  - INSS progressivo: Decreto 11.936/2024
+ *  - INSS progressivo: EC 103/2019, art. 28, e Portaria MPS/MF nº 13/2026
  *  - IRRF: RIR/2018 (Decreto 9.580/2018), tabela mensal vigente em 2026
  *  - Vale-transporte: Lei 7.418/1985, art. 9º, II (desconto máx. 6%)
  */
 
-import type { ErroValidacao, ItemDetalhamento, ItemValor, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  ItemValor,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { somarItens } from '../types'
 import {
   calcularINSSProgressivo,
   calcularIRRFMensal,
   getTabelasVigentes,
 } from '../tabelas'
-import { arredondar, formatarBRL, validarSalario } from '../utils'
+import { passosINSS, passosIRRF } from '../tabelas/conferencia'
+import { arredondar, conta, contaSoma, formatarBRL, passo, validarSalario } from '../utils'
 
 export interface SalarioLiquidoParams {
   salarioBruto: number
@@ -91,6 +98,12 @@ export function calcularSalarioLiquido(
 
   const { valorINSS, detalhamento: detINSS } = calcularINSSProgressivo(params.salarioBruto)
 
+  const ir = calcularIRRFMensal({
+    salarioBruto: params.salarioBruto,
+    inss: valorINSS,
+    numeroDependentes: params.numeroDependentesIRRF,
+    outrasDeducoes,
+  })
   const {
     valorIRRF,
     baseCalculo: baseIRRF,
@@ -98,12 +111,7 @@ export function calcularSalarioLiquido(
     impostoApurado,
     redutor,
     usouDescontoSimplificado,
-  } = calcularIRRFMensal({
-    salarioBruto: params.salarioBruto,
-    inss: valorINSS,
-    numeroDependentes: params.numeroDependentesIRRF,
-    outrasDeducoes,
-  })
+  } = ir
 
   const descontoVT = params.temValeTransporte ? arredondar(params.salarioBruto * 0.06) : 0
   const totalDescontos = arredondar(
@@ -185,15 +193,59 @@ export function calcularSalarioLiquido(
       : []),
   ]
 
+  const tabelas = getTabelasVigentes()
+  const descontos = [valorINSS, valorIRRF, descontoVT, outrasDeducoes, outrosDescontos].filter(
+    (v) => v > 0,
+  )
+  const conferencia: PassoConferencia[] = [
+    ...passosINSS(params.salarioBruto, valorINSS, tabelas),
+    ...passosIRRF({
+      rendimento: params.salarioBruto,
+      inss: valorINSS,
+      numeroDependentes: params.numeroDependentesIRRF,
+      outrasDeducoes,
+      ir,
+      tabelas,
+    }),
+    ...(descontoVT > 0
+      ? [
+          passo(
+            'Vale-transporte',
+            `6% do salário bruto: ${formatarBRL(descontoVT)}.`,
+            conta(params.salarioBruto, '×', 0.06),
+          ),
+        ]
+      : []),
+    ...(descontos.length > 0
+      ? [
+          passo(
+            'Salário líquido',
+            `O salário bruto menos cada desconto: ${formatarBRL(salarioLiquido)}.`,
+            contaSoma([params.salarioBruto, ...descontos.map((v) => -v)]),
+          ),
+        ]
+      : []),
+    ...(totalAdicionais > 0
+      ? [
+          passo(
+            'Com os adicionais',
+            `O líquido mais os benefícios fora da folha: ${formatarBRL(totalComAdicionais)}.`,
+            conta(salarioLiquido, '+', totalAdicionais),
+          ),
+        ]
+      : []),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: salarioLiquido,
       detalhamento,
+      conferencia,
       baseCalculo: `Salário Bruto (${formatarBRL(params.salarioBruto)}) − INSS − IRRF − descontos`,
       fonteJuridica:
         'Portaria MPS/MF 13/2026 (INSS) | RIR/2018 e Lei 15.270/2025 (IRRF) | Lei 7.418/1985 (vale-transporte)',
-      dataReferencia: getTabelasVigentes().vigenciaInicio,
+      dataReferencia: tabelas.vigenciaInicio,
       dados: {
         salarioBruto: params.salarioBruto,
         descontoINSS: valorINSS,

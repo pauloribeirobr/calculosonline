@@ -14,9 +14,15 @@
  *  - RIR/2018 art. 42 e IN RFB 1.500 art. 31 — despesas dedutíveis do aluguel
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasVigentes } from '../tabelas'
-import { arredondar, formatarBRL, validarSalario } from '../utils'
+import { passosINSS, passosIRRF } from '../tabelas/conferencia'
+import { arredondar, contaSoma, formatarBRL, passo, validarSalario } from '../utils'
 
 /**
  * Origem do rendimento tributado. Ambas usam a mesma tabela progressiva
@@ -126,6 +132,13 @@ export function calcularIRRF(params: IRRFParams): ResultadoOuErro<IRRFResultado>
     Math.max(0, params.salarioBruto - despesasDedutiveis),
   )
 
+  const ir = calcularIRRFMensal({
+    salarioBruto: rendimentoTributavel,
+    inss,
+    numeroDependentes: params.numeroDependentes,
+    outrasDeducoes: arredondar(pensao + outras),
+    tabelas,
+  })
   const {
     valorIRRF: irrf,
     baseCalculo,
@@ -135,13 +148,7 @@ export function calcularIRRF(params: IRRFParams): ResultadoOuErro<IRRFResultado>
     usouDescontoSimplificado,
     impostoApurado,
     redutor,
-  } = calcularIRRFMensal({
-    salarioBruto: rendimentoTributavel,
-    inss,
-    numeroDependentes: params.numeroDependentes,
-    outrasDeducoes: arredondar(pensao + outras),
-    tabelas,
-  })
+  } = ir
 
   const isento = irrf === 0
 
@@ -238,11 +245,39 @@ export function calcularIRRF(params: IRRFParams): ResultadoOuErro<IRRFResultado>
     },
   ]
 
+  const itensAluguel = [despesas.iptu, despesas.condominio, despesas.taxaAdministracao].filter(
+    (v): v is number => (v ?? 0) > 0,
+  )
+  const conferencia: PassoConferencia[] = [
+    // INSS informado pela pessoa vem do holerite: não há conta a refazer.
+    ...(ehAluguel || params.descontoINSS !== undefined
+      ? []
+      : passosINSS(params.salarioBruto, inss, tabelas)),
+    ...(despesasDedutiveis > 0 && despesasDedutiveis < params.salarioBruto
+      ? [
+          passo(
+            'Rendimento tributável',
+            `O aluguel menos as despesas pagas por você: ${formatarBRL(rendimentoTributavel)}.`,
+            contaSoma([params.salarioBruto, ...itensAluguel.map((v) => -v)]),
+          ),
+        ]
+      : []),
+    ...passosIRRF({
+      rendimento: rendimentoTributavel,
+      inss,
+      numeroDependentes: params.numeroDependentes,
+      outrasDeducoes: arredondar(pensao + outras),
+      ir,
+      tabelas,
+    }),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: irrf,
       detalhamento,
+      conferencia,
       baseCalculo: ehAluguel
         ? 'Aluguel − IPTU − condomínio − taxa de administração − (deduções legais ou desconto simplificado) − redutor'
         : 'Bruto − (INSS + dependentes + pensão + outras deduções, ou desconto simplificado) − redutor',

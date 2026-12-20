@@ -129,6 +129,13 @@ export const analytics = {
       copy_label: label?.substring(0, 100),
     }),
 
+  /** Abriu "Confira este cálculo na sua calculadora" (F107). */
+  calculationStepsOpened: (calculatorSlug: string, category: string) =>
+    track('calculation_steps_opened', {
+      calculator_slug: calculatorSlug,
+      calculator_category: category,
+    }),
+
   calculatorSaved: (calculatorSlug: string, category: string) =>
     track('calculator_saved', {
       calculator_slug: calculatorSlug,

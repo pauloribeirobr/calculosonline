@@ -21,9 +21,22 @@
  * em arredondamento. O motor segue a tabela publicada.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { getTabelasDoDia } from '../tabelas'
-import { arredondar, formatarBRL, hojeISO } from '../utils'
+import {
+  arredondar,
+  comConferencia,
+  conta,
+  contaSoma,
+  formatarBRL,
+  hojeISO,
+  passo,
+} from '../utils'
 
 /** Faixas do seguro-desemprego de um ano (Resolução CODEFAT 957/2022, art. 17). */
 export interface TabelaSeguroDesemprego {
@@ -203,7 +216,7 @@ export function calcularSeguroDesemprego(
     (s) => s > 0,
   )
   const salarioMedio = arredondar(salarios.reduce((a, b) => a + b, 0) / salarios.length)
-  const { valor: valorParcela, faixa, conta, piso } = valorParcelaSeguroDesemprego(
+  const { valor: valorParcela, faixa, conta: contaFaixa, piso } = valorParcelaSeguroDesemprego(
     salarioMedio,
     tabela,
     salarioMinimo,
@@ -219,7 +232,7 @@ export function calcularSeguroDesemprego(
         ? `${formatarBRL(tabela.parcelaNoLimiteFaixa1)} + (${formatarBRL(salarioMedio)} − ${formatarBRL(tabela.limiteFaixa1)}) × 0,5`
         : `média acima de ${formatarBRL(tabela.limiteFaixa2)}: valor fixo (teto)`
   const formulaFaixa = piso
-    ? `${contaDaFaixa} = ${formatarBRL(conta)}, abaixo do salário mínimo: vale ${formatarBRL(salarioMinimo)}`
+    ? `${contaDaFaixa} = ${formatarBRL(contaFaixa)}, abaixo do salário mínimo: vale ${formatarBRL(salarioMinimo)}`
     : contaDaFaixa
 
   const detalhamento: ItemDetalhamento[] = [
@@ -277,6 +290,55 @@ export function calcularSeguroDesemprego(
     )
   }
 
+  const somaSalarios = contaSoma(salarios)
+  const acimaDaFaixa1 = conta(salarioMedio, '−', tabela.limiteFaixa1)
+  const passos: PassoConferencia[] = [
+    ...(salarios.length > 1
+      ? [
+          passo(
+            'Salário médio',
+            `Some os salários e divida por ${salarios.length}: ${formatarBRL(salarioMedio)}.`,
+            somaSalarios,
+            conta(somaSalarios.valor, '÷', salarios.length),
+          ),
+        ]
+      : []),
+    faixa === 1
+      ? passo(
+          'Valor da parcela',
+          `Média de até ${formatarBRL(tabela.limiteFaixa1)}: multiplique por 0,8, que são 80%: ${formatarBRL(contaFaixa)}.`,
+          conta(salarioMedio, '×', 0.8),
+        )
+      : faixa === 2
+        ? passo(
+            'Valor da parcela',
+            `Metade do que passa de ${formatarBRL(tabela.limiteFaixa1)}, mais ${formatarBRL(tabela.parcelaNoLimiteFaixa1)}, o valor fixo da faixa: ${formatarBRL(contaFaixa)}.`,
+            acimaDaFaixa1,
+            conta(acimaDaFaixa1.valor, '×', 0.5, '+', tabela.parcelaNoLimiteFaixa1),
+          )
+        : passo(
+            'Valor da parcela',
+            `Com média acima de ${formatarBRL(tabela.limiteFaixa2)}, não há conta: a parcela é o teto, ${formatarBRL(tabela.teto)}.`,
+          ),
+    ...(piso
+      ? [
+          passo(
+            'Piso',
+            `Deu menos que o salário mínimo, e a parcela nunca fica abaixo dele. Vale ${formatarBRL(salarioMinimo)}.`,
+          ),
+        ]
+      : []),
+    ...(temDireito
+      ? [
+          passo(
+            'Total',
+            `A parcela vezes o número de parcelas: ${formatarBRL(total)}.`,
+            conta(valorParcela, '×', parcelas),
+          ),
+        ]
+      : []),
+  ]
+
   return {
     sucesso: true,
     dados: {
@@ -303,6 +365,7 @@ export function calcularSeguroDesemprego(
             },
           }
         : {}),
+      ...comConferencia(passos),
       baseCalculo: `Média dos últimos 3 salários; até ${formatarBRL(tabela.limiteFaixa1)} × 0,8; até ${formatarBRL(tabela.limiteFaixa2)}, ${formatarBRL(tabela.parcelaNoLimiteFaixa1)} + excedente × 0,5; acima, ${formatarBRL(tabela.teto)}; nunca abaixo do salário mínimo`,
       fonteJuridica: 'Lei 7.998/1990, arts. 3º a 5º | Resolução CODEFAT 957/2022',
       dataReferencia: tabela.vigenciaInicio,

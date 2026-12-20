@@ -7,8 +7,13 @@
  *  - Lei 13.932/2019: saque-aniversário (tabela progressiva)
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, formatarBRL, validarSalario } from '../utils'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
+import { arredondar, conta, formatarBRL, passo, porcento, validarSalario } from '../utils'
 
 /**
  * Vigência das regras aplicadas.
@@ -89,12 +94,14 @@ export function calcularFGTS(params: FGTSParams): ResultadoOuErro<FGTSResultado>
 
   let saqueAniversarioValor: number | undefined
   let saqueAniversarioAliquota: number | undefined
+  let faixaSaque: (typeof TABELA_SAQUE_ANIVERSARIO)[number] | undefined
 
   if (params.modalidade === 'saque_aniversario' && saldoAtual > 0) {
     const faixa = TABELA_SAQUE_ANIVERSARIO.find(
       (f) => saldoAtual <= (f.ate ?? Number.POSITIVE_INFINITY),
     )
     if (faixa) {
+      faixaSaque = faixa
       saqueAniversarioAliquota = faixa.aliquota
       saqueAniversarioValor = arredondar(saldoAtual * faixa.aliquota + faixa.parcela)
     }
@@ -192,6 +199,59 @@ export function calcularFGTS(params: FGTSParams): ResultadoOuErro<FGTSResultado>
     )
   }
 
+  const conferencia: PassoConferencia[] = [
+    passo(
+      'Depósito de cada mês',
+      `A empresa deposita 8% do salário bruto: ${formatarBRL(depositoMensal)}.`,
+      conta(params.salarioBruto, '×', 0.08),
+    ),
+    ...(params.mesesTrabalhados > 0
+      ? [
+          passo(
+            'Saldo acumulado',
+            saldoAtual > 0
+              ? `O depósito vezes os meses, mais o saldo que você já tinha: ${formatarBRL(saldoProjetado)}.`
+              : `O depósito vezes os meses: ${formatarBRL(saldoProjetado)}.`,
+            saldoAtual > 0
+              ? conta(depositoMensal, '×', params.mesesTrabalhados, '+', saldoAtual)
+              : conta(depositoMensal, '×', params.mesesTrabalhados),
+          ),
+        ]
+      : saldoAtual > 0
+        ? [
+            passo(
+              'Saldo acumulado',
+              `Sem meses novos, é o saldo que você já tinha: ${formatarBRL(saldoProjetado)}.`,
+            ),
+          ]
+        : []),
+    ...(params.modalidade === 'rescisao' && saldoProjetado > 0
+      ? [
+          passo(
+            'Multa de 40%',
+            `40% do saldo: ${formatarBRL(multaRescisoria40)}.`,
+            conta(saldoProjetado, '×', 0.4),
+          ),
+          passo(
+            'Saldo mais a multa',
+            `Some os dois: ${formatarBRL(resultado)}.`,
+            conta(saldoProjetado, '+', multaRescisoria40),
+          ),
+        ]
+      : []),
+    ...(faixaSaque && saqueAniversarioValor !== undefined
+      ? [
+          passo(
+            'Saque-aniversário',
+            `${porcento(faixaSaque.aliquota)} do saldo atual, que não inclui os depósitos acima, mais a parcela fixa da faixa: ${formatarBRL(saqueAniversarioValor)}.`,
+            faixaSaque.parcela > 0
+              ? conta(saldoAtual, '×', faixaSaque.aliquota, '+', faixaSaque.parcela)
+              : conta(saldoAtual, '×', faixaSaque.aliquota),
+          ),
+        ]
+      : []),
+  ]
+
   return {
     sucesso: true,
     dados: {
@@ -218,6 +278,7 @@ export function calcularFGTS(params: FGTSParams): ResultadoOuErro<FGTSResultado>
             },
           }
         : {}),
+      conferencia,
       baseCalculo: '8% sobre salário bruto por competência (não incide sobre INSS/IRRF)',
       fonteJuridica: 'Lei 8.036/1990 | Lei 13.932/2019 (Saque-Aniversário)',
       dataReferencia: VIGENCIA_REGRAS_FGTS,

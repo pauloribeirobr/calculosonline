@@ -233,7 +233,7 @@ export interface DetalheFaixaINSS {
 }
 
 /**
- * Calcula o INSS pelo regime progressivo (Decreto 11.936/2024).
+ * Calcula o INSS pelo regime progressivo (EC 103/2019, art. 28; valores na portaria do ano).
  * Cada faixa incide apenas sobre a parcela do salário dentro dela —
  * o teto da última faixa funciona como cap natural da contribuição.
  *

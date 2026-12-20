@@ -13,9 +13,14 @@
  * anexo traz um total único de R$ 7,00. Até o PGMEI de 2027 mostrar a guia, o resultado leva um aviso.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { getTabelasDoDia } from '../tabelas'
-import { arredondar, formatarBRL, hojeISO } from '../utils'
+import { arredondar, conta, contaSoma, formatarBRL, hojeISO, passo } from '../utils'
 
 export type AtividadeMEI = 'comercio' | 'industria' | 'servico' | 'comercio_servico'
 
@@ -147,12 +152,27 @@ export function calcularDASMEI(params: DASMEIParams): ResultadoOuErro<DASMEIResu
     )
   }
 
+  const fixos = [
+    ...(icms > 0 ? [{ nome: 'o ICMS', valor: icms }] : []),
+    ...(iss > 0 ? [{ nome: 'o ISS', valor: iss }] : []),
+    ...(cbsIbs > 0 ? [{ nome: 'CBS e IBS', valor: cbsIbs }] : []),
+  ]
+  const conferencia: PassoConferencia[] = [
+    passo('INSS', `5% do salário mínimo: ${formatarBRL(inss)}.`, conta(sm, '×', 0.05)),
+    passo(
+      'Total do DAS',
+      `Some os valores fixos: ${fixos.map((f) => `${f.nome} (${formatarBRL(f.valor)})`).join(', ')}. Total: ${formatarBRL(total)}.`,
+      contaSoma([inss, ...fixos.map((f) => f.valor)]),
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: total,
       detalhamento,
       ...(avisos.length > 0 ? { avisos } : {}),
+      conferencia,
       baseCalculo:
         'INSS 5% SM + ICMS R$1 (comércio/indústria) + ISS R$5 (serviços)' +
         (cbsIbs > 0 ? ' + CBS/IBS R$1' : ''),

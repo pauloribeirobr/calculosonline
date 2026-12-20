@@ -42,9 +42,19 @@
  * anterior, que esta função não conhece.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
 import { calcularINSSProgressivo, calcularIRRFMensal, getTabelasDoDia } from '../tabelas'
-import { arredondar, dividir, formatarBRL, hojeISO, validarSalario } from '../utils'
+import { passosINSS, passosIRRF } from '../tabelas/conferencia'
+import {
+  arredondar,
+  conta,
+  contaSoma,
+  dividir,
+  formatarBRL,
+  hojeISO,
+  passo,
+  validarSalario,
+} from '../utils'
 
 export interface FeriasParams {
   salarioBruto: number
@@ -273,6 +283,12 @@ export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResu
     baseTributavel,
     tabelas,
   )
+  const ir = calcularIRRFMensal({
+    salarioBruto: baseTributavel,
+    inss: descontoINSS,
+    numeroDependentes,
+    tabelas,
+  })
   const {
     valorIRRF: descontoIRRF,
     baseCalculo: baseIRRF,
@@ -280,12 +296,7 @@ export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResu
     impostoApurado,
     redutor,
     usouDescontoSimplificado,
-  } = calcularIRRFMensal({
-    salarioBruto: baseTributavel,
-    inss: descontoINSS,
-    numeroDependentes,
-    tabelas,
-  })
+  } = ir
   const totalLiquido = arredondar(totalBruto - descontoINSS - descontoIRRF)
 
   const detalhamento: ItemDetalhamento[] = [
@@ -370,12 +381,65 @@ export function calcularFerias(params: FeriasParams): ResultadoOuErro<FeriasResu
     ...(fracionado ? [avisoFracionamento(diasGozados, diasRestantes, diasAbono)] : []),
   ]
 
+  const conferencia: PassoConferencia[] = [
+    passo(
+      'Salário das férias',
+      `Divida o salário por 30 e multiplique pelos dias de férias: ${formatarBRL(salarioFerias)}.`,
+      conta(params.salarioBruto, '÷', 30, '×', diasGozados),
+    ),
+    passo(
+      'Adicional de 1/3',
+      `Um terço do salário das férias: ${formatarBRL(adicionalTerco)}.`,
+      conta(salarioFerias, '÷', 3),
+    ),
+    ...(diasAbono > 0
+      ? [
+          passo(
+            'Dias vendidos',
+            `A mesma conta para os dias vendidos. Dividir por 3 e multiplicar por 4 já soma o 1/3: ${formatarBRL(valorAbono)}.`,
+            conta(params.salarioBruto, '÷', 30, '×', diasAbono, '÷', 3, '×', 4),
+          ),
+        ]
+      : []),
+    passo(
+      'Total bruto',
+      params.emAtraso
+        ? `Some tudo e dobre, porque as férias estão em atraso: ${formatarBRL(totalBruto)}.`
+        : `Some tudo: ${formatarBRL(totalBruto)}.`,
+      contaSoma([salarioFerias, adicionalTerco, ...(diasAbono > 0 ? [valorAbono] : [])]),
+      ...(params.emAtraso ? [conta(subTotal, '×', 2)] : []),
+    ),
+    ...(diasAbono > 0 || params.emAtraso
+      ? [
+          passo(
+            'Parte com desconto',
+            `INSS e IRRF só incidem no salário das férias e no 1/3: ${formatarBRL(baseTributavel)}.`,
+            conta(salarioFerias, '+', adicionalTerco),
+          ),
+        ]
+      : []),
+    ...passosINSS(baseTributavel, descontoINSS, tabelas),
+    ...passosIRRF({
+      rendimento: baseTributavel,
+      inss: descontoINSS,
+      numeroDependentes,
+      ir,
+      tabelas,
+    }),
+    passo(
+      'Total líquido',
+      `O total bruto menos os descontos: ${formatarBRL(totalLiquido)}.`,
+      contaSoma([totalBruto, ...[descontoINSS, descontoIRRF].filter((v) => v > 0).map((v) => -v)]),
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: totalLiquido,
       rotuloResultado: 'Total líquido das férias',
       detalhamento,
+      conferencia,
       avisos,
       baseCalculo: `Salário ÷ 30 × ${diasGozados} dias + 1/3${params.emAtraso ? ' (em dobro)' : ''}, menos INSS e IRRF`,
       fonteJuridica:

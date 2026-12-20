@@ -9,8 +9,9 @@
  *   - diária → (1+i_d)^30 − 1
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, comConferencia, conta, hojeISO, passo, porcento } from '../utils'
+import { passoJuros, passosMontante } from './conferencia'
 
 export type PeriodoTaxa = 'mensal' | 'anual' | 'diario'
 
@@ -120,11 +121,49 @@ export function calcularJurosCompostos(
     { descricao: 'Montante Final', valor: montanteFinal, tipo: 'credito' },
   ]
 
+  // A conta usa a taxa como foi digitada, com o prazo contado no mesmo período.
+  const meses = linhas.length
+  const { periodo, expoente, contaDoPrazo } = {
+    mensal: { periodo: 'mês', expoente: meses, contaDoPrazo: [] },
+    anual: { periodo: 'ano', expoente: meses / 12, contaDoPrazo: [conta(meses, '÷', 12)] },
+    diario: { periodo: 'dia', expoente: meses * 30, contaDoPrazo: [conta(meses, '×', 30)] },
+  }[params.periodoTaxa]
+  const passos: PassoConferencia[] = [
+    passo(
+      `Fator do ${periodo}`,
+      `A taxa em decimal (${porcento(params.taxaJuros, 6)} ÷ 100) mais 1.`,
+      conta(params.taxaJuros * 100, '÷', 100, '+', 1),
+    ),
+    ...(contaDoPrazo.length > 0
+      ? [
+          passo(
+            `Prazo em ${periodo}s`,
+            params.periodoTaxa === 'anual'
+              ? 'A taxa é por ano, então o prazo também: os meses divididos por 12.'
+              : 'A taxa é por dia, então o prazo também: 30 dias por mês.',
+            ...contaDoPrazo,
+          ),
+        ]
+      : []),
+    ...passosMontante({
+      capital: params.principal,
+      aporte,
+      fator: 1 + params.taxaJuros,
+      expoente,
+      taxaMensal,
+      ...(params.periodoTaxa === 'anual' ? { expoenteDoMes: 1 / 12 } : {}),
+      ...(params.periodoTaxa === 'diario' ? { expoenteDoMes: 30 } : {}),
+      montante: montanteFinal,
+    }),
+    passoJuros('Só os juros', params.principal, aporte, meses, montanteFinal, jurosAcumulados),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: montanteFinal,
       detalhamento,
+      ...comConferencia(passos, montanteFinal),
       evolucao: {
         titulo: 'Evolução mês a mês',
         colunas: [

@@ -22,9 +22,14 @@
  *    do teto).
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import { getTabelasDoDia } from '../tabelas'
-import { arredondar, formatarBRL, hojeISO } from '../utils'
+import { arredondar, conta, formatarBRL, hojeISO, passo } from '../utils'
 
 /** Data de publicação da EC 103/2019 (DOU de 13/11/2019): divide a regra de quem já contribuía da de quem entrou depois. */
 export const DATA_REFORMA_PREVIDENCIA = '2019-11-13'
@@ -356,6 +361,37 @@ export function calcularAposentadoria(params: AposentadoriaParams): ResultadoOuE
     'Professores, atividade especial (insalubre), pessoa com deficiência e trabalhador rural têm regras próprias, que esta conta não faz.',
   )
 
+  const percentualTexto = Math.round(percentual * 100)
+  const anosBase = mulher ? 15 : 20
+  const conferencia: PassoConferencia[] = [
+    anosAcima > 0
+      ? passo(
+          'Percentual da média',
+          `São 60% mais 2% por ano completo acima de ${anosBase} (aqui, ${anosAcima}): ${percentualTexto}%.`,
+          conta(anosAcima, '×', 2, '+', 60),
+        )
+      : passo(
+          'Percentual da média',
+          `São 60%. Cada ano completo acima de ${anosBase} somaria mais 2%, e aqui não há nenhum.`,
+        ),
+    passo(
+      temDireito ? 'Valor da aposentadoria' : 'Valor, se cumprisse o tempo mínimo',
+      `${mediaUsada < params.mediaSalarios ? `A média passa do teto do INSS, então entra o teto, ${formatarBRL(teto)}. Multiplique pelo percentual` : 'A média dos salários vezes o percentual'}: ${formatarBRL(bruto)}.`,
+      conta(mediaUsada, '×', percentual),
+    ),
+    ...(bruto < salarioMinimo
+      ? [
+          passo(
+            'Piso',
+            `A aposentadoria nunca fica abaixo do salário mínimo. Vale ${formatarBRL(salarioMinimo)}.`,
+          ),
+        ]
+      : []),
+    ...(bruto > teto
+      ? [passo('Teto', `A aposentadoria não passa do teto do INSS. Vale ${formatarBRL(teto)}.`)]
+      : []),
+  ]
+
   return {
     sucesso: true,
     dados: {
@@ -368,6 +404,7 @@ export function calcularAposentadoria(params: AposentadoriaParams): ResultadoOuE
       ...(temDireito ? {} : { resultadoTexto: `Faltam ${textoTempo(faltamMeses)}` }),
       avisos,
       detalhamento,
+      conferencia,
       baseCalculo: `${Math.round(percentual * 100)}% da média dos salários de contribuição (60% + 2% por ano acima de ${mulher ? 15 : 20} anos), entre o salário mínimo e o teto do INSS`,
       fonteJuridica: 'EC 103/2019, arts. 18, 19 e 26 | Lei 8.213/1991, arts. 25 e 33',
       dataReferencia: tabelas.vigenciaInicio,

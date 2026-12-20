@@ -15,8 +15,9 @@
  *  - IOF nos primeiros 30 dias
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, comConferencia, hojeISO } from '../utils'
+import { passoFatorAno, passoFatorIPCA, passosResgate } from './conferencia'
 import {
   ALIQUOTAS_IR_REGRESSIVO,
   diasDoPrazo,
@@ -158,11 +159,35 @@ export function calcularTesouroDireto(
     },
   ]
 
+  const passos: PassoConferencia[] = [
+    params.tipo === 'ipca_plus' || params.tipo === 'ipca_cupom'
+      ? passoFatorIPCA(params.ipcaAnual ?? IPCA_REFERENCIA_2026, params.taxaAnual)
+      : passoFatorAno(
+          taxaAnualEfetiva,
+          params.tipo === 'selic' ? 'A Selic do ano' : 'A taxa do ano',
+        ),
+    ...passosResgate({
+      valor: params.valorInicial,
+      fatorAno: 1 + taxaAnualEfetiva,
+      prazo: params.prazoMeses,
+      porAno: 12,
+      montanteBruto,
+      rendimentoBruto,
+      ir,
+      aliquotaIR,
+      custodia,
+      baseCustodia,
+      taxaCustodia: TAXA_CUSTODIA_B3,
+      montanteLiquido,
+    }),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: montanteLiquido,
       detalhamento,
+      ...comConferencia(passos, montanteBruto),
       evolucao: {
         titulo: 'Evolução mês a mês (venda em cada mês)',
         colunas: [

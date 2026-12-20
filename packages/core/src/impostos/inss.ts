@@ -8,13 +8,18 @@
  *  - MEI: 5% do salário mínimo (LC 123/2006)
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
+import type {
+  ErroValidacao,
+  ItemDetalhamento,
+  PassoConferencia,
+  ResultadoOuErro,
+} from '../types'
 import {
   type TabelasLegislativas,
   calcularINSSProgressivo,
   getTabelasVigentes,
 } from '../tabelas'
-import { arredondar, formatarBRL, validarSalario } from '../utils'
+import { arredondar, conta, formatarBRL, validarSalario } from '../utils'
 
 export type CategoriaINSS = 'empregado' | 'autonomo' | 'facultativo' | 'mei'
 
@@ -41,6 +46,80 @@ export interface INSSResultado {
 export function getTetoINSS(tabelas: TabelasLegislativas = getTabelasVigentes()): number {
   const ultima = tabelas.inss[tabelas.inss.length - 1]
   return ultima?.ate ?? Number.POSITIVE_INFINITY
+}
+
+const pct = (decimal: number) => `${arredondar(decimal * 100).toLocaleString('pt-BR')}%`
+
+/** Passo a passo para refazer a contribuição na calculadora (F107). */
+function montarConferencia(
+  params: INSSParams,
+  tabelas: TabelasLegislativas,
+  contribuicao: number,
+): PassoConferencia[] {
+  if (params.categoria === 'mei') {
+    return [
+      {
+        titulo: 'INSS do MEI',
+        texto: `5% do salário mínimo (${formatarBRL(tabelas.salarioMinimo)}): ${formatarBRL(contribuicao)}.`,
+        contas: [conta(tabelas.salarioMinimo, '×', 0.05).texto],
+      },
+    ]
+  }
+
+  const passos: PassoConferencia[] = []
+  const tetoINSS = getTetoINSS(tabelas)
+  const base = Math.min(params.salarioBruto, tetoINSS)
+  if (params.salarioBruto > tetoINSS) {
+    passos.push({
+      titulo: 'Teto',
+      texto: `O salário passa do teto do INSS. A conta usa ${formatarBRL(tetoINSS)}, e o que fica acima não paga.`,
+    })
+  }
+
+  if (params.categoria === 'empregado') {
+    const partes: number[] = []
+    tabelas.inss.forEach((faixa, i) => {
+      const fim = Math.min(base, faixa.ate ?? base)
+      if (fim <= faixa.de) return
+      const parcela = conta(fim, '−', faixa.de)
+      const valor = conta(faixa.de === 0 ? fim : parcela.valor, '×', faixa.aliquota)
+      partes.push(valor.valor)
+      passos.push({
+        titulo: `Faixa ${i + 1}: ${pct(faixa.aliquota)}`,
+        texto:
+          faixa.de === 0
+            ? `Sobre os primeiros ${formatarBRL(fim)} do salário.`
+            : `Só sobre a parte entre ${formatarBRL(faixa.de)} e ${formatarBRL(fim)}.`,
+        contas: faixa.de === 0 ? [valor.texto] : [parcela.texto, valor.texto],
+      })
+    })
+    const [primeira = 0, ...outras] = partes
+    passos.push({
+      titulo: 'INSS',
+      texto:
+        partes.length > 1
+          ? `Some as faixas sem arredondar e, no fim, arredonde para centavos: ${formatarBRL(contribuicao)}.`
+          : `Arredonde para centavos: ${formatarBRL(contribuicao)}.`,
+      ...(partes.length > 1
+        ? { contas: [conta(primeira, ...outras.flatMap((v) => ['+' as const, v])).texto] }
+        : {}),
+    })
+  } else {
+    passos.push({
+      titulo: 'INSS',
+      texto: `20% sobre ${formatarBRL(base)}: ${formatarBRL(contribuicao)}.`,
+      contas: [conta(base, '×', 0.2).texto],
+    })
+  }
+
+  if (params.salarioBruto > 0) {
+    passos.push({
+      titulo: 'Alíquota efetiva',
+      texto: 'Quanto o INSS representa do salário inteiro, em %.',
+      contas: [conta(contribuicao, '÷', params.salarioBruto, '×', 100).texto],
+    })
+  }
+  return passos
 }
 
 export function calcularINSS(params: INSSParams): ResultadoOuErro<INSSResultado> {
@@ -70,7 +149,7 @@ export function calcularINSS(params: INSSParams): ResultadoOuErro<INSSResultado>
     const { valorINSS } = calcularINSSProgressivo(baseLimitada)
     contribuicao = valorINSS
     fonteJuridica = 'Portaria Interministerial MPS/MF nº 13/2026'
-    formula = 'Tabela progressiva por faixa salarial (cap no teto)'
+    formula = 'Tabela progressiva, faixa por faixa, até o teto'
   } else {
     // autonomo / facultativo
     salarioBase = params.salarioBruto
@@ -108,6 +187,7 @@ export function calcularINSS(params: INSSParams): ResultadoOuErro<INSSResultado>
     dados: {
       resultado: contribuicao,
       detalhamento,
+      conferencia: montarConferencia(params, tabelas, contribuicao),
       baseCalculo: formula,
       fonteJuridica,
       dataReferencia: tabelas.vigenciaInicio,

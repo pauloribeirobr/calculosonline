@@ -275,6 +275,22 @@ export const QUICK_ADD_MARKUP: QuickAddButton[] = [
   { label: '150%', value: 150, modo: 'definir' },
 ]
 
+/** Ponto percentual. Taxa da maquininha ou da plataforma, sobre o preço de venda (F106). */
+export const QUICK_ADD_TAXA_VENDA: QuickAddButton[] = [
+  { label: '2%', value: 2, modo: 'definir' },
+  { label: '5%', value: 5, modo: 'definir' },
+  { label: '12%', value: 12, modo: 'definir' },
+  { label: '20%', value: 20, modo: 'definir' },
+]
+
+/** Frete, embalagem e outros custos de UMA venda: valores pequenos (F106). */
+export const QUICK_ADD_CUSTO_VENDA: QuickAddButton[] = [
+  { label: '+1', value: 1 },
+  { label: '+5', value: 5 },
+  { label: '+10', value: 10 },
+  { label: '+50', value: 50 },
+]
+
 /**
  * Ponto percentual. O `select` do formulário já oferece 60/70/80/100, então
  * este campo só aparece em "Outro percentual…" — os chips cobrem o que o

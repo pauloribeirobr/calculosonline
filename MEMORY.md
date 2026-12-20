@@ -16,6 +16,13 @@ que não cabe em nenhum dos outros três.
 
 ## Ao voltar (resumo rápido)
 
+- **19/12/2026 — v0.60.0 testada pelo Paulo e commitada; falta o deploy (F106 e F107).** INSS 2027 sem previsão, margem de lucro com frete, embalagem,
+  outros custos e taxa, e "Confira este cálculo na sua calculadora" nas 27 calculadoras (pedido do Paulo). O bloco também entrou
+  no Tesouro Direto, que está parado até 30/12 por causa da leitura: texto, título e `dataAtualizacao` de lá não mudaram. **Dois erros achados no caminho:** a base legal
+  do INSS citava o decreto da cesta básica (11.936/2024) desde o começo do site; e a notícia do INSS usada como fonte da portaria passou
+  a pedir login. **Decreto do mínimo de 2027: não publicado em 19/12** (só anúncio na imprensa). **No Recibo Fácil (F346), falta corrigir:**
+  o passo a passo soma as faixas do INSS já arredondadas e a última linha não fecha em 910 de 1.031 salários testados (1 centavo; o INSS
+  em si está certo). Aqui a soma é sem arredondar. Ficou anotado lá como **F350, urgente** (19/12); nenhum código de lá foi mexido.
 - **Vídeo é opção em toda estratégia (Paulo, 19/12/2026):** *"Agora estamos com o highsfield mcp. Então criar videos não é problema. Se
   precisar criar videos como estratégia é só a gente faz"*. Em 19/12 o MCP ainda não aparecia nas ferramentas da sessão do assistente.
 - **19/12/2026 — Raio-X com computador × celular (F105), `docs/semanas/2026-12-19.md`.** 228 sessões de gente (176), 308 cálculos

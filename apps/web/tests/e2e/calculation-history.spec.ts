@@ -11,7 +11,7 @@ test.describe('histórico local de cálculos', () => {
   }) => {
     await page.goto('/calculadora/margem-lucro')
 
-    await page.getByLabel('Custo total').fill('10000')
+    await page.getByLabel('Custo do produto ou serviço').fill('10000')
     await page.getByLabel('Preço de venda').fill('15000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
 
@@ -32,7 +32,7 @@ test.describe('histórico local de cálculos', () => {
   }) => {
     await page.goto('/calculadora/margem-lucro')
 
-    await page.getByLabel('Custo total').fill('20000')
+    await page.getByLabel('Custo do produto ou serviço').fill('20000')
     await page.getByLabel('Preço de venda').fill('25000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
     await page.getByRole('button', { name: 'Salvar cálculo' }).click()
@@ -49,7 +49,7 @@ test.describe('histórico local de cálculos', () => {
     const resultado = page.getByRole('region', { name: 'Resultado do cálculo' })
     await expect(resultado).toBeVisible()
     await expect(resultado).toContainText('R$ 250,00')
-    await expect(page.getByLabel('Custo total')).toHaveValue('200,00')
+    await expect(page.getByLabel('Custo do produto ou serviço')).toHaveValue('200,00')
 
     // Já chega marcado como salvo — sem oferecer "Salvar cálculo" de novo —
     // e com a opção de excluir.
@@ -62,7 +62,7 @@ test.describe('histórico local de cálculos', () => {
     page,
   }) => {
     await page.goto('/calculadora/margem-lucro')
-    await page.getByLabel('Custo total').fill('20000')
+    await page.getByLabel('Custo do produto ou serviço').fill('20000')
     await page.getByLabel('Preço de venda').fill('25000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
     await page.getByRole('button', { name: 'Salvar cálculo' }).click()
@@ -86,7 +86,7 @@ test.describe('histórico local de cálculos', () => {
 
   test('excluir direto da página de resultado remove o cálculo salvo', async ({ page }) => {
     await page.goto('/calculadora/margem-lucro')
-    await page.getByLabel('Custo total').fill('20000')
+    await page.getByLabel('Custo do produto ou serviço').fill('20000')
     await page.getByLabel('Preço de venda').fill('25000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
     await page.getByRole('button', { name: 'Salvar cálculo' }).click()
@@ -108,7 +108,7 @@ test.describe('histórico local de cálculos', () => {
 
   test('remover um cálculo salvo tira ele da lista', async ({ page }) => {
     await page.goto('/calculadora/margem-lucro')
-    await page.getByLabel('Custo total').fill('10000')
+    await page.getByLabel('Custo do produto ou serviço').fill('10000')
     await page.getByLabel('Preço de venda').fill('15000')
     await page.getByRole('button', { name: 'Calcular Margem' }).click()
     await page.getByRole('button', { name: 'Salvar cálculo' }).click()

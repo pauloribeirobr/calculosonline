@@ -14,8 +14,8 @@
  *  - > 40,0:    Obesidade grau III (muito alto)
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, conta, hojeISO, numeroBR, passo } from '../utils'
 
 export type SexoBiologico = 'masculino' | 'feminino'
 
@@ -78,11 +78,32 @@ export function calcularIMC(params: IMCParams): ResultadoOuErro<IMCResultado> {
     { descricao: 'Peso ideal (máx)', valor: pesoMaxIdeal, tipo: 'neutro' },
   ]
 
+  const alturaAoQuadrado = conta(params.altura, '×', params.altura)
+  const conferencia: PassoConferencia[] = [
+    passo('Altura ao quadrado', 'A altura, em metros, vezes ela mesma.', alturaAoQuadrado),
+    passo(
+      'IMC',
+      `O peso dividido por esse número: ${numeroBR(imc)}.`,
+      conta(params.peso, '÷', alturaAoQuadrado.valor),
+    ),
+    passo(
+      'Menor peso da faixa normal',
+      `18,5 é o menor IMC da faixa. Em quilos: ${numeroBR(pesoMinIdeal)}.`,
+      conta(18.5, '×', params.altura, '×', params.altura),
+    ),
+    passo(
+      'Maior peso da faixa normal',
+      `24,9 é o maior IMC da faixa. Em quilos: ${numeroBR(pesoMaxIdeal)}.`,
+      conta(24.9, '×', params.altura, '×', params.altura),
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: imc,
       detalhamento,
+      conferencia,
       baseCalculo: 'IMC = peso (kg) ÷ altura² (m)',
       fonteJuridica: 'OMS — World Health Organization (Classificação 1997)',
       dataReferencia: hojeISO(),

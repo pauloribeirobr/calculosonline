@@ -79,3 +79,5 @@ export function validarSalario(salario: number, campo = 'salario'): ErroValidaca
 export function formatarBRL(valor: number): string {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
+
+export * from './conferencia'

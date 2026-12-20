@@ -12,8 +12,18 @@
  *  - CCT/ACT pode definir adicional maior — sempre prevalece o mais favorável
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, formatarBRL, hojeISO, validarSalario } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import {
+  arredondar,
+  conta,
+  contaSoma,
+  formatarBRL,
+  hojeISO,
+  numeroBR,
+  passo,
+  porcento,
+  validarSalario,
+} from '../utils'
 import {
   MAX_LANCAMENTOS_HORAS as MAX_LANCAMENTOS_POR_DIA,
   formatarHorasMinutos,
@@ -334,11 +344,74 @@ export function calcularHoraExtra(params: HoraExtraParams): ResultadoOuErro<Hora
     })
   }
 
+  const adicionalTexto = porcento(adicionalAplicado)
+  const contaDasHoras = somadas
+    ? conta(totalSomado, '÷', 60)
+    : minutos > 0
+      ? conta(minutos, '÷', 60, '+', horas)
+      : null
+  const conferencia: PassoConferencia[] = [
+    passo(
+      'Valor da hora extra',
+      ehNoturna
+        ? `Divida o salário pelas horas do mês (${numeroBR(jornadaMensal)}). Multiplique por 1,2, do adicional noturno, e pelo adicional de ${adicionalTexto}: ${formatarBRL(valorPorHora)}.`
+        : `Divida o salário pelas horas do mês (${numeroBR(jornadaMensal)}) e some o adicional de ${adicionalTexto}: ${formatarBRL(valorPorHora)}.`,
+      ehNoturna
+        ? conta(
+            params.salarioBruto,
+            '÷',
+            jornadaMensal,
+            '×',
+            1 + adicionalNoturnoAplicado,
+            '×',
+            1 + adicionalAplicado,
+          )
+        : conta(params.salarioBruto, '÷', jornadaMensal, '×', 1 + adicionalAplicado),
+    ),
+    ...(somadas && somadas.minutos.length > 1
+      ? [passo('Horas somadas', 'Some todos os dias, em minutos.', contaSoma(somadas.minutos))]
+      : []),
+    ...(contaDasHoras || fatorHoraReduzida > 1
+      ? [
+          passo(
+            'Horas em decimal',
+            fatorHoraReduzida > 1
+              ? `A hora noturna tem 52,5 minutos, então cada hora do relógio vale mais. Arredonde para 2 casas: ${numeroBR(horasTotais)}.`
+              : `Divida os minutos por 60 e arredonde para 2 casas: ${numeroBR(horasTotais)}.`,
+            ...(contaDasHoras ? [contaDasHoras] : []),
+            ...(fatorHoraReduzida > 1
+              ? [conta(contaDasHoras?.valor ?? horas, '×', 60, '÷', MINUTOS_HORA_NOTURNA)]
+              : []),
+          ),
+        ]
+      : []),
+    passo(
+      'Total das horas extras',
+      `O valor de cada hora vezes as horas: ${formatarBRL(valorTotal)}.`,
+      conta(valorPorHora, '×', horasTotais),
+    ),
+    ...(params.dsr
+      ? [
+          passo(
+            'Reflexo no descanso (DSR)',
+            `Divida pelos dias úteis (${params.dsr.diasUteis}) e multiplique pelos domingos e feriados (${params.dsr.diasDescanso}): ${formatarBRL(valorDsr)}.`,
+            conta(valorTotal, '÷', params.dsr.diasUteis, '×', params.dsr.diasDescanso),
+          ),
+          passo(
+            'Total com o DSR',
+            `Some os dois: ${formatarBRL(valorTotalComDsr)}.`,
+            conta(valorTotal, '+', valorDsr),
+          ),
+        ]
+      : []),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: valorTotalComDsr,
       detalhamento,
+      conferencia,
       baseCalculo:
         '(Salário ÷ Jornada Mensal) × (1 + Adicional Noturno) × (1 + Adicional) × Horas Extras + DSR',
       fonteJuridica: 'CLT arts. 59 e 73 | CF/88 art. 7º, XVI | Súmula 172 do TST',

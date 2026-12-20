@@ -19,8 +19,9 @@
  * que o Tesouro Selic do site usa e mantém os dois resultados iguais.
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, comConferencia, hojeISO } from '../utils'
+import { passoFatorAno, passosResgate } from './conferencia'
 import { ALIQUOTAS_IR_REGRESSIVO, diasDoPrazo, getPrazoIR, rotuloIR } from './cdb'
 import { calcularPoupanca } from './poupanca'
 import { REFERENCIAS_MERCADO } from './referencias'
@@ -232,6 +233,26 @@ export function calcularTesouroReserva(
     },
   )
 
+  const conferencia: PassoConferencia[] = [
+    passoFatorAno(selic, 'A Selic do ano'),
+    ...passosResgate({
+      valor,
+      fatorAno: 1 + selic,
+      prazo: params.prazo,
+      porAno: emMeses ? 12 : 365,
+      montanteBruto: reserva.montanteBruto,
+      rendimentoBruto: reserva.rendimentoBruto,
+      iof: reserva.iof,
+      aliquotaIOF: reserva.aliquotaIOF,
+      ir: reserva.ir,
+      aliquotaIR: reserva.aliquotaIR,
+      custodia: reserva.custodia,
+      baseCustodia,
+      taxaCustodia: TAXA_CUSTODIA_B3,
+      montanteLiquido: reserva.montanteLiquido,
+    }),
+  ]
+
   return {
     sucesso: true,
     dados: {
@@ -256,6 +277,7 @@ export function calcularTesouroReserva(
             },
           }
         : {}),
+      ...comConferencia(conferencia, reserva.montanteBruto),
       baseCalculo: `${brl(valor)} por ${rotuloPrazo} a 100% da Selic (${pct(selic * 100)}% a.a., Banco Central em ${REFERENCIAS_MERCADO.dataConsulta.split('-').reverse().join('/')})`,
       fonteJuridica:
         'Lei 11.033/2004 (IR regressivo) | Decreto 6.306/2007 (IOF) | B3 (custódia do Tesouro Reserva)',

@@ -65,6 +65,8 @@ export interface CalculatorResultProps {
    * caso; o callback só diz o quê (`alvo`) e de qual linha (`descricao`).
    */
   onCopiar?: ((alvo: AlvoCopia, descricao: string) => void) | undefined
+  /** Chamado quando a pessoa abre "Confira este cálculo na sua calculadora" (F107). */
+  onAbrirConferencia?: (() => void) | undefined
   /**
    * Ref da região do resultado, para quem abre a página conseguir levar
    * scroll **e foco** até aqui (F59). A região é `tabIndex={-1}`: focável por
@@ -181,8 +183,10 @@ export function CalculatorResult({
   onExcluirCalculo,
   onEditarCalculo,
   onCopiar,
+  onAbrirConferencia,
   ref,
 }: CalculatorResultProps) {
+  const [conferenciaAberta, setConferenciaAberta] = useState(false)
   const [estadoSalvar, setEstadoSalvar] = useState<EstadoSalvar>(salvo ? 'salvo' : 'idle')
   const [excluindo, setExcluindo] = useState(false)
   const { copiado, copiar } = useCopiarValor()
@@ -222,6 +226,8 @@ export function CalculatorResult({
   }
 
   const evolucao = resultado.evolucao
+  const conferencia = resultado.conferencia
+  const temPotencia = conferencia?.some((p) => p.contas?.some((c) => c.includes(' ^ ')))
   const textoHeadline = resultado.resultadoTexto ?? formatarValor(resultado.resultado, formato)
 
   return (
@@ -428,6 +434,57 @@ export function CalculatorResult({
               </tbody>
             </table>
           </div>
+        </details>
+      )}
+
+      {/* Ideia que veio do Recibo Fácil (F107): a conta escrita do jeito que se digita. */}
+      {conferencia && conferencia.length > 0 && (
+        <details
+          className="group border-t border-gray-100"
+          onToggle={(e) => {
+            setConferenciaAberta(e.currentTarget.open)
+            if (e.currentTarget.open) onAbrirConferencia?.()
+          }}
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-brand-700 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+            <span>Confira este cálculo na sua calculadora</span>
+            <ChevronDownIcon
+              className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180"
+              aria-hidden
+            />
+          </summary>
+          {/* Só monta aberto: os valores repetem os do detalhamento, e a lista chega a 25 contas. */}
+          {conferenciaAberta && (
+            <ol
+              className="space-y-3 border-t border-gray-100 px-4 py-3 text-sm text-gray-600"
+              aria-label="Passo a passo na calculadora"
+            >
+              {conferencia.map((passo, i) => (
+                <li key={i}>
+                  <p>
+                    <strong className="font-medium text-gray-900">
+                      {i + 1}. {passo.titulo}.
+                    </strong>{' '}
+                    {passo.texto}
+                  </p>
+                  {passo.contas?.map((linha, j) => (
+                    <p
+                      key={j}
+                      className="mt-1 break-words rounded bg-gray-50 px-2 py-1 font-mono text-[13px] tabular-nums text-gray-800"
+                    >
+                      {linha}
+                    </p>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          )}
+          {conferenciaAberta && temPotencia && (
+            <p className="px-4 pb-3 text-xs text-gray-500">
+              O sinal ^ é a tecla de potência (xʸ) da calculadora científica. No celular, ela costuma
+              aparecer ao virar a tela de lado.
+            </p>
+          )}
         </details>
       )}
 

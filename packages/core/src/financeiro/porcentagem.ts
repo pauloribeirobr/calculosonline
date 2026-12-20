@@ -10,8 +10,8 @@
  *  - porcentagem_inversa:  se `valorA` é `valorB`% de X, retorna X
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, comConferencia, conta, contaSoma, hojeISO, numeroBR, passo } from '../utils'
 
 export type TipoPorcentagem =
   | 'percentual_de'
@@ -104,11 +104,56 @@ export function calcularPorcentagem(
     { descricao, valor: resultado, tipo: 'neutro', formula },
   ]
 
+  const { valorA: a, valorB: b } = params
+  const mostrado = numeroBR(resultado)
+  const pedaco = conta(a, '×', b, '÷', 100)
+  const diferenca = contaSoma([b, -a])
+  const passos: Record<TipoPorcentagem, () => PassoConferencia[]> = {
+    percentual_de: () => [
+      passo(
+        'Quantos por cento é',
+        `Divida o primeiro pelo segundo e multiplique por 100: ${mostrado}%.`,
+        conta(a, '÷', b, '×', 100),
+      ),
+    ],
+    valor_de_percent: () => [
+      passo(
+        `${numeroBR(b, 6)}% do valor`,
+        `Multiplique pelo percentual e divida por 100: ${mostrado}.`,
+        pedaco,
+      ),
+    ],
+    variacao_percentual: () => [
+      passo('A diferença', 'O valor final menos o inicial.', diferenca),
+      passo(
+        'A variação',
+        `Divida a diferença pelo valor inicial e multiplique por 100: ${mostrado}%.`,
+        conta(diferenca.valor, '÷', a, '×', 100),
+      ),
+    ],
+    valor_acrescimo: () => [
+      passo('O acréscimo', `${numeroBR(b, 6)}% do valor.`, pedaco),
+      passo('Com o acréscimo', `Some ao valor: ${mostrado}.`, contaSoma([a, pedaco.valor])),
+    ],
+    valor_desconto: () => [
+      passo('O desconto', `${numeroBR(b, 6)}% do valor.`, pedaco),
+      passo('Com o desconto', `Tire do valor: ${mostrado}.`, contaSoma([a, -pedaco.valor])),
+    ],
+    porcentagem_inversa: () => [
+      passo(
+        'O valor inteiro',
+        `Divida pelo percentual e multiplique por 100: ${mostrado}.`,
+        conta(a, '÷', b, '×', 100),
+      ),
+    ],
+  }
+
   return {
     sucesso: true,
     dados: {
       resultado,
       detalhamento,
+      ...comConferencia(passos[params.tipo](), a, b, resultado),
       baseCalculo: formula,
       fonteJuridica: 'Matemática básica',
       dataReferencia: hojeISO(),

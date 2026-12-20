@@ -13,8 +13,9 @@
  * Isenta de IR para pessoa física (Lei 8.981/1995, art. 68, III).
  */
 
-import type { ErroValidacao, ItemDetalhamento, ResultadoOuErro } from '../types'
-import { arredondar, hojeISO } from '../utils'
+import type { ErroValidacao, ItemDetalhamento, PassoConferencia, ResultadoOuErro } from '../types'
+import { arredondar, comConferencia, conta, hojeISO, passo } from '../utils'
+import { passoJuros, passosMontante } from '../financeiro/conferencia'
 import { REFERENCIAS_MERCADO } from './referencias'
 
 export const SELIC_REFERENCIA_2026 = REFERENCIAS_MERCADO.selicAnual
@@ -41,6 +42,8 @@ export interface PoupancaResultado {
 
 const pct = (decimal: number) =>
   (decimal * 100).toLocaleString('pt-BR', { maximumFractionDigits: 4 })
+
+const arredondarFator = (v: number) => Math.round(v * 1e6) / 1e6
 
 export function calcularPoupanca(params: PoupancaParams): ResultadoOuErro<PoupancaResultado> {
   const erros: ErroValidacao[] = []
@@ -119,11 +122,46 @@ export function calcularPoupanca(params: PoupancaParams): ResultadoOuErro<Poupan
     },
   ]
 
+  const daSelic = conta(selic, '×', 0.7, '+', 1)
+  const fator = arredondarFator(1 + taxaMensal)
+  const fatorTexto = fator.toLocaleString('pt-BR', { maximumFractionDigits: 6 })
+  const passos: PassoConferencia[] = [
+    regra === 'antiga'
+      ? passo(
+          'Fator do mês',
+          `Com a Selic acima de 8,5%, a poupança rende 0,5% mais a TR, de ${pct(tr)}%. Arredonde para 6 casas: ${fatorTexto}.`,
+          conta(1.005, '×', 1 + tr),
+        )
+      : passo(
+          'Fator do mês',
+          `Com a Selic até 8,5%, rende 70% dela, passada para o mês, mais a TR, de ${pct(tr)}%. Arredonde para 6 casas: ${fatorTexto}.`,
+          daSelic,
+          conta(daSelic.valor, '^', 1 / 12, '×', 1 + tr),
+        ),
+    ...passosMontante({
+      capital: params.valorInicial,
+      aporte,
+      fator,
+      expoente: linhas.length,
+      taxaMensal,
+      montante: montanteFinal,
+    }),
+    passoJuros(
+      'Só o rendimento',
+      params.valorInicial,
+      aporte,
+      linhas.length,
+      montanteFinal,
+      rendimentoTotal,
+    ),
+  ]
+
   return {
     sucesso: true,
     dados: {
       resultado: montanteFinal,
       detalhamento,
+      ...comConferencia(passos, montanteFinal),
       evolucao: {
         titulo: 'Evolução mês a mês',
         colunas: [
